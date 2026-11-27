@@ -45,6 +45,11 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Theorem 5.5 (ii)**, sufficiency (`γ = ∞`, endpoint conditions (21)) | `GM.thesis_theorem_5_5_ii` | Space/Corollaries |
 | **Theorem 5.5 (i)**, sufficiency (`γ < ∞`, condition (23) at `0` only; via the gauge `ψ(t)+t` and equivalent norms) | `GM.thesis_theorem_5_5_i`, `MSp.equivOfComparable` | Space/Corollaries |
 | **Theorem 4.3** (weak `Lᵖ(0,γ)`, `1<p<∞`, every `γ ∈ (0,∞]`) | `GM.thesis_theorem_4_3` | Space/Corollaries |
+| Hardy–Littlewood `∫_S |f| ≤ ∫₀^{μ(S)} f*`; integral functionals on `M_ψ` | `setLIntegral_le_lintegral_rearr`, `MSp.setIntegralL` | Space/Necessity |
+| **Lemma 5.2** (both endpoints; explicit functionals instead of `ℓ¹`) | `thesis_lemma_5_2_zero`, `thesis_lemma_5_2_top` | Space/Necessity |
+| Disjoint equimeasurable copies in `M_ψ(0,∞)` | `exists_copy`, `piece` | Space/Prop53 |
+| **Proposition 5.3** | `GM.thesis_prop_5_3` | Space/Prop53 |
+| **Theorem 5.5 (ii)**: `M_ψ(0,∞)` Grothendieck ⇔ (21) | `GM.thesis_theorem_5_5_ii_iff` | Space/Prop53 |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
@@ -56,7 +61,8 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 | Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
 | Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
 | Theorem 2.7 (i) ⇔ (ii): dual order continuity ⇔ bounded disjoint sequences weakly null | `GM.Imported.Theorem27` | Theorem 5.1 |
-| Isomorphism theorem: measurable subsets of `ℝ` of equal measure are isomorphic mod null sets (Royden 15.12) | `GM.Imported.IsoTheorem` | Lemma 4.2 |
+| Isomorphism theorem: measurable subsets of `ℝ` of equal measure are isomorphic mod null sets (Royden 15.12) | `GM.Imported.IsoTheorem` | Lemma 4.2, Prop 5.3 |
+| Symmetric functionals on `M_ψ(0,∞)` when (20) fails ([19, Thm 3.4], as used in the thesis; wording not checked against the source) | `GM.Imported.SymmetricFunctional` | Prop 5.3 |
 
 ## Deviations from the thesis
 

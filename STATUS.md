@@ -42,6 +42,9 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | `ψ(t)/t` nonincreasing; `u₀ = ψ(t)/t ∈ M_ψ` under (20); `|u|* ≤ u₀` on the unit ball | `IsGauge.div_anti`, `u0`, `rearr_le_U0_of_norm_le_one` | Space/Theorem55 |
 | Conditions 1 and 2 of Theorem 2.34 for `M_ψ(0,γ)` | `cond1`, `cond2` | Space/Theorem55 |
 | **Theorem 5.5, sufficiency, every `γ ∈ (0,∞]`** (under (20)) | `GM.thesis_theorem_5_5_sufficiency` | Space/Theorem55 |
+| **Theorem 5.5 (ii)**, sufficiency (`γ = ∞`, endpoint conditions (21)) | `GM.thesis_theorem_5_5_ii` | Space/Corollaries |
+| **Theorem 5.5 (i)**, sufficiency (`γ < ∞`, condition (23) at `0` only; via the gauge `ψ(t)+t` and equivalent norms) | `GM.thesis_theorem_5_5_i`, `MSp.equivOfComparable` | Space/Corollaries |
+| **Theorem 4.3** (weak `Lᵖ(0,γ)`, `1<p<∞`, every `γ ∈ (0,∞]`) | `GM.thesis_theorem_4_3` | Space/Corollaries |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)

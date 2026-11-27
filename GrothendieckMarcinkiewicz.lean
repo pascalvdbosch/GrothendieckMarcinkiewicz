@@ -20,3 +20,5 @@ import GrothendieckMarcinkiewicz.Space.Theorem55
 import GrothendieckMarcinkiewicz.Space.Corollaries
 import GrothendieckMarcinkiewicz.Space.Necessity
 import GrothendieckMarcinkiewicz.Space.Prop53
+import GrothendieckMarcinkiewicz.Space.CompMP
+import GrothendieckMarcinkiewicz.Space.Product

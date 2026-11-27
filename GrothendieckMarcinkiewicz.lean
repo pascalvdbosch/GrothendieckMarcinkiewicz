@@ -5,3 +5,4 @@ import GrothendieckMarcinkiewicz.Gauge.Packing
 import GrothendieckMarcinkiewicz.Lattice.Basic
 import GrothendieckMarcinkiewicz.Lattice.Dual
 import GrothendieckMarcinkiewicz.Lattice.Lotz
+import GrothendieckMarcinkiewicz.Rearrangement.Basic

@@ -18,8 +18,9 @@ namespace GM
 
 namespace Imported
 
-/-- **Dodds, de Pagter, Semenov, Sukochev, *Symmetric functionals and singular traces*,
-Theorem 3.4, in the form used in the thesis (proof of Proposition 5.3).** If `ψ(0+) = 0`,
+/-- **Dodds, de Pagter, Sedaev, Semenov, Sukochev, *Singular symmetric functionals and Banach
+limits with additional invariance properties* (Izvestiya Math. 67, 2003), Theorem 3.4, in the
+form used in the thesis (proof of Proposition 5.3).** If `ψ(0+) = 0`,
 `ψ(∞) = ∞` and (20) fails, then `M_ψ(0, ∞)` carries a nonzero positive functional taking equal
 values on positive elements with equal rearrangements. (The exact formulation in [19] has not
 been checked against the source.) -/

@@ -1,1 +1,2 @@
 import GrothendieckMarcinkiewicz.Gauge.Basic
+import GrothendieckMarcinkiewicz.Gauge.Doubling

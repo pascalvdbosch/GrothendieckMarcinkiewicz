@@ -29,6 +29,8 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 3.16 (`f* ≤ f**`), Lemma 3.17 (subadditivity of `∫₀ᵗ f*` and of `f**`) | `rearr_le_maxFun`, `thesis_lemma_3_17`, `maxFun_add_le` | Rearrangement/Truncation |
 | Definition 3.28: Marcinkiewicz norm is a function norm (3.1) with the Fatou property (3.3); Lemma 3.18 | `marcNorm_add_le`, `marcNorm_const_mul`, `marcNorm_mono_ae`, `marcNorm_eq_zero_iff`, `rearr_iSup`, `marcNorm_iSup` | Rearrangement/Marcinkiewicz |
 | Lemma 3.31 (both directions; explicit constant) | `weakNorm_le_marcNorm`, `marcNorm_le_weakNorm` | Rearrangement/Marcinkiewicz |
+| Definition 3.28 / Lemma 3.2: `M_ψ(μ)` as a real normed lattice with solid norm (`MSp μ ψ`) | `GM.MSp`, instances | Space/Basic |
+| Lemma 3.4 for `M_ψ(μ)`: completeness via the Fatou property | `GM.MSp.instCompleteSpace` | Space/Complete |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)

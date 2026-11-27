@@ -1,6 +1,6 @@
 # Status
 
-Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry`, no `axiom` so far.
+Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and no `axiom`; literature theorems enter as explicit hypotheses (below).
 
 ## Proved
 
@@ -20,10 +20,19 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry`, no
 | Corollary 1.29, isomorphism invariance, finite products | `of_retract`, `quotient`, `of_equiv`, `prod` | Banach/Grothendieck |
 | Lemma 2.5 (disjoint order bounded ⇒ weakly null; no positivity of the functional needed) | `GM.thesis_lemma_2_5` | Lattice/Basic |
 | Lemma 2.6 (sliding hump) | `GM.thesis_lemma_2_6` | Lattice/Basic |
+| Norm monotone on positive functionals; `|f x| ≤ f |x|` | `IsPosFun.norm_mono`, `IsPosFun.le_abs` | Lattice/Dual |
+| Proposition 2.22 (with Lemma 2.4 in the dual, by Hahn–Banach separation) | `GM.thesis_prop_2_22` | Lattice/Dual |
+| Lemma 2.32, in the form used for Theorem 2.34 (finite-dimensional separation instead of Goldstine) | `GM.exists_norming` | Lattice/Dual |
+| **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
 
-None yet.
+Imported results are `Prop`-valued definitions in `Imported/`, passed as explicit hypotheses.
+
+| Statement | Lean | Used by |
+|---|---|---|
+| Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
+| Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
 
 ## Deviations from the thesis
 

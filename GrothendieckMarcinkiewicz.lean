@@ -18,3 +18,4 @@ import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Space.Composition
 import GrothendieckMarcinkiewicz.Space.Theorem55
 import GrothendieckMarcinkiewicz.Space.Corollaries
+import GrothendieckMarcinkiewicz.Space.Necessity

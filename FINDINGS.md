@@ -37,3 +37,8 @@ Consequence for Theorems 4.3 and 5.5 with `γ = ∞`: the first condition of The
 Also: Lemma 4.2 assumes `f` strictly positive. For Theorem 2.34 only `‖u‖ ≤ 1 ⇒ |u| ≤ T u₀` up to a fixed constant is used, so `f` can be replaced by a strictly positive majorant of slightly larger norm.
 
 **Repair (formalized in `Measure/Lemma42.lean`).** Only `f ≤ 2 f*∘Φ` is needed. Let `mᵢ = μ{f > 2ⁱ}`. Map the band `{2ⁱ < f ≤ 2ⁱ⁺¹}` onto `[mᵢ₊₁, mᵢ)` whenever `mᵢ < ∞`; there `f* > 2ⁱ`. If some `mᵢ = ∞`, let `L` be the least index with `m_L < ∞`; all remaining points satisfy `f ≤ 2^L` (a.e.), form a set of infinite measure, and are mapped onto `[m_L, ∞)`, where `f* > 2^{L-1}` because `m_{L-1} = ∞`. For Theorem 2.34 apply this to `|u| + ψ(t)/t`, which is strictly positive and has rearrangement at most `4ψ(t)/t` on the unit ball (Lemma 3.13); this gives `|u| ≤ 8 (ψ/t)∘Φ`. With this, Theorem 5.5 (sufficiency under (20)) holds for every `γ ∈ (0, ∞]`, including `lim ψ(t)/t > 0`.
+
+## Chapter 6
+
+- Lemma 6.6 (contractivity of conditional expectations on `M_ψ`) follows from the truncation formula and Jensen's inequality, `∫ (|E f| - c)⁺ ≤ ∫ (|f| - c)⁺`, without the embedding into `L¹ + L^∞`.
+- Step 3 of Proposition 6.7 can be done by factoring a sequence through one measurable map into the standard Borel space `(ℕ ⊕ Unit) → ℝ` (values of representatives, plus the index of the first spanning set to keep the pushforward σ-finite) instead of a countably generated sub-σ-algebra; then Theorem 6.4 is needed only in its point-map form for standard Borel spaces.

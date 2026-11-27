@@ -53,6 +53,9 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Composition with measure-preserving maps between spaces | `MSp.compMPL` | Space/CompMP |
 | Proposition 6.7 step 2 / Lemma 6.6: `M_ψ(μ)` is a retract of `M_ψ(μ ⊗ λ|(0,1])` (averaging is contractive by the truncation formula) | `MSp.avgL`, `MSp.isGrothendieck_of_prodI` | Space/Product |
 | **Theorem 6.8** (both cases) and **Corollary 6.9**, for σ-finite measures on standard Borel spaces | `thesis_theorem_6_8`, `thesis_theorem_6_8_finite`, `thesis_corollary_6_9` | Space/Theorem68 |
+| **Lemma 1.30** (from Theorem 1.27) | `GM.thesis_lemma_1_30` | Banach/Lemma130 |
+| Proposition 6.7 step 3: reduction of an arbitrary σ-finite space to standard Borel pushforwards | `MSp.isGrothendieck_of_standard` | Space/Theorem68General |
+| **Theorem 6.8** (both cases) and **Corollary 6.9**, every σ-finite measure space | `thesis_theorem_6_8_general`, `thesis_theorem_6_8_general_finite`, `thesis_corollary_6_9_general` | Space/Theorem68General |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
@@ -65,6 +68,7 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 | Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
 | Theorem 2.7 (i) ⇔ (ii): dual order continuity ⇔ bounded disjoint sequences weakly null | `GM.Imported.Theorem27` | Theorem 5.1 |
 | Isomorphism theorem: measurable subsets of `ℝ` of equal measure are isomorphic mod null sets (Royden 15.12) | `GM.Imported.IsoTheorem` | Lemma 4.2, Prop 5.3 |
+| Theorem 1.27 (i) ⇔ (iii): Grothendieck ⇔ every operator into `c₀` weakly (sequentially) compact | `GM.Imported.Theorem127` | Lemma 1.30 |
 | Atomless σ-finite measures on standard Borel spaces are isomorphic to Lebesgue measure on an interval (Kechris 17.41; thesis Theorem 6.4) | `GM.Imported.IsoTheoremStd` | Theorem 6.8 |
 | Symmetric functionals on `M_ψ(0,∞)` when (20) fails ([19, Thm 3.4], as used in the thesis; wording not checked against the source) | `GM.Imported.SymmetricFunctional` | Prop 5.3 |
 

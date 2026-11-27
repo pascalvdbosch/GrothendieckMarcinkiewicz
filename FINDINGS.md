@@ -27,3 +27,11 @@ Lemmas 3.29, 3.30 (sufficiency), 3.32 and 1.25–1.29 went through as written.
 - Theorem 5.1 holds on every s-finite measure space, with atoms: the disjoint-sum bound `∫₀ᵗ (u+v)* ≤ 2ψ(t/2)` follows from the truncation formula at the level of a supergradient of `ψ` at `t/2`, without the non-atomic resonance of Proposition 3.24 used for Lemma 3.27.
 - Lemma 2.8 needs neither positivity of the elements nor normalization: summing over dyadic blocks and changing the sign of the functional suffices.
 - Proof of Proposition 5.3, first line: "Suppose that the condition in Equation (20) is satisfied" should read "is not satisfied" (the argument derives a contradiction from its failure via the symmetric functional of [19]).
+
+## Lemma 4.2 for γ = ∞ (open issue)
+
+Lemma 4.2 maps each level band `Ω^f_i = f⁻¹[aⁱ, aⁱ⁺¹)` onto the band `Ω^{f*}_i` of the same measure. On `(0, ∞)` these bands can have infinite measure and need not match: for `f = 1_A + 2·1_B` with `A`, `B` of infinite measure, `f* ≡ 2`, so `Ω^{f*}` for the value `1` is empty while `Ω^f` is not. The lemma is fine when `d_f(λ) < ∞` for all `λ > 0` (`f*(∞) = 0`), in particular for finite `γ`.
+
+Consequence for Theorems 4.3 and 5.5 with `γ = ∞`: the first condition of Theorem 2.34 is verified only for `f` with `f*(∞) = 0`. Every `f ∈ M_ψ(0, ∞)` has this property when `ψ(t)/t → 0` (since `f* ≤ ‖f‖ ψ(t)/t`), which covers weak `L^p`. When `lim ψ(t)/t > 0` (e.g. `ψ(t) = t`, `M_ψ = L^∞`), constants lie in the space and a different matching argument is needed (map bands of `f` into regions where `u₀` is larger, using `μ{f ≥ c} ≤ λ{u₀ ≥ c/‖f‖}`).
+
+Also: Lemma 4.2 assumes `f` strictly positive. For Theorem 2.34 only `‖u‖ ≤ 1 ⇒ |u| ≤ T u₀` up to a fixed constant is used, so `f` can be replaced by a strictly positive majorant of slightly larger norm.

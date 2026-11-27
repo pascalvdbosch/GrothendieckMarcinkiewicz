@@ -31,6 +31,11 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 3.31 (both directions; explicit constant) | `weakNorm_le_marcNorm`, `marcNorm_le_weakNorm` | Rearrangement/Marcinkiewicz |
 | Definition 3.28 / Lemma 3.2: `M_ψ(μ)` as a real normed lattice with solid norm (`MSp μ ψ`) | `GM.MSp`, instances | Space/Basic |
 | Lemma 3.4 for `M_ψ(μ)`: completeness via the Fatou property | `GM.MSp.instCompleteSpace` | Space/Complete |
+| Countable interpolation property of `M_ψ(μ)` | `GM.MSp.countableInterpolation` | Space/Interpolation |
+| Supergradients of gauges; Legendre bound `∫(u-λ)⁺ ≤ ψ(a) - λa` | `IsGauge.exists_supergradient`, `lintegral_tsub_le_legendre` | Space/Disjoint |
+| Lemma 3.27 / estimate of Theorem 5.1 on any s-finite measure space: `∫₀ᵗ(u+v)* ≤ 2ψ(t/2)` for disjoint `u, v` | `lintegral_rearr_add_le_of_disjoint`, `MSp.norm_add_le_of_disjoint` | Space/Disjoint |
+| Lemma 2.8 (conclusion: bounded disjoint sequences weakly null) | `GM.thesis_lemma_2_8` | Lattice/QuasiConvex |
+| **Theorem 5.1, for every s-finite measure** (dual order continuity under (20); uses Theorem 2.7) | `MSp.disjointWeaklyNull`, `MSp.dualOrderContinuous` | Space/DualOC |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
@@ -41,6 +46,7 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 |---|---|---|
 | Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
 | Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
+| Theorem 2.7 (i) ⇔ (ii): dual order continuity ⇔ bounded disjoint sequences weakly null | `GM.Imported.Theorem27` | Theorem 5.1 |
 
 ## Deviations from the thesis
 

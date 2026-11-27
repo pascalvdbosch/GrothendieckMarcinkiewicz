@@ -1,4 +1,4 @@
-import GrothendieckMarcinkiewicz.Lattice.Dual
+import GrothendieckMarcinkiewicz.Lattice.QuasiConvex
 
 /-!
 # Imported results on Banach lattices
@@ -44,5 +44,10 @@ def Prop233 : Prop :=
     ∃ (ν : ℕ → ℕ) (v : ℕ → E) (ε : ℝ), 0 < ε ∧ StrictMono ν ∧
       (∀ m, 0 ≤ v m ∧ v m ≤ u₀) ∧ Pairwise (fun i j => LDisjoint (v i) (v j)) ∧
       ∀ m, ε ≤ g (ν m) (v m)
+
+/-- **Thesis, Theorem 2.7, (i) ⇔ (ii)** (Meyer-Nieberg, Theorem 2.4.14; Aliprantis–Burkinshaw,
+Theorem 4.69). The dual of a Banach lattice has order continuous norm if and only if every
+bounded disjoint sequence is weakly null. -/
+def Theorem27 : Prop := DualOrderContinuous E ↔ DisjointWeaklyNull E
 
 end GM.Imported

@@ -21,3 +21,9 @@ Lemmas 3.29, 3.30 (sufficiency), 3.32 and 1.25–1.29 went through as written.
 
 - Lemma 3.17 (subadditivity of `∫₀ᵗ f*`), cited in the thesis from Bennett–Sharpley, follows on every s-finite measure space (atoms allowed) from the truncation formula `∫₀ᵗ f* = inf_λ (∫ (|f| - λ)⁺ dμ + tλ)`, with infimum attained at `λ = f*(t)`. This covers measures with atoms (Chapter 6) without a reduction to the non-atomic case.
 - The trivial kernel of the Marcinkiewicz norm does not need any property of `ψ` beyond finiteness.
+
+## Chapter 5
+
+- Theorem 5.1 holds on every s-finite measure space, with atoms: the disjoint-sum bound `∫₀ᵗ (u+v)* ≤ 2ψ(t/2)` follows from the truncation formula at the level of a supergradient of `ψ` at `t/2`, without the non-atomic resonance of Proposition 3.24 used for Lemma 3.27.
+- Lemma 2.8 needs neither positivity of the elements nor normalization: summing over dyadic blocks and changing the sign of the functional suffices.
+- Proof of Proposition 5.3, first line: "Suppose that the condition in Equation (20) is satisfied" should read "is not satisfied" (the argument derives a contradiction from its failure via the symmetric functional of [19]).

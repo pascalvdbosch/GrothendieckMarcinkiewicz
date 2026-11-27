@@ -11,7 +11,9 @@ with `Ψ (gₙ) ≥ ε` and use `exists_norming`, which needs no lattice structu
 The blocks `F_N` of the thesis are the intervals `[N², (N+1)²)`.
 
 The adjoints of the operators in `G` are only required to preserve disjointness of positive
-functionals, which is weaker than being lattice homomorphisms.
+functionals, which is weaker than being lattice homomorphisms. The first condition is used in
+the normalized form `‖u‖ ≤ 1 ⇒ |u| ≤ T u₀` (the thesis states `|u| ≤ ‖u‖ T u₀`, which implies
+it when the order is compatible with scalars).
 -/
 
 open Filter Topology Finset
@@ -19,7 +21,22 @@ open Filter Topology Finset
 namespace GM
 
 variable {E : Type*} [NormedAddCommGroup E] [Lattice E] [IsOrderedAddMonoid E] [HasSolidNorm E]
-  [NormedSpace ℝ E] [PosSMulMono ℝ E]
+  [NormedSpace ℝ E]
+
+omit [HasSolidNorm E] in
+/-- The adjoint of a positive operator with a positive inverse preserves disjointness of
+functionals (Riesz–Kantorovich form). -/
+theorem fDisjoint_comp_of_inverse (T S : E →L[ℝ] E) (hTpos : ∀ x, 0 ≤ x → 0 ≤ T x)
+    (hSpos : ∀ x, 0 ≤ x → 0 ≤ S x) (hST : ∀ x, S (T x) = x) (hTS : ∀ x, T (S x) = x)
+    {f g : StrongDual ℝ E} (h : FDisjoint f g) : FDisjoint (f.comp T) (g.comp T) := by
+  intro u hu ε hε
+  obtain ⟨y, hy0, hyu, hlt⟩ := h (T u) (hTpos u hu) ε hε
+  refine ⟨S y, hSpos y hy0, ?_, ?_⟩
+  · have := hSpos _ (sub_nonneg.2 hyu)
+    rw [map_sub, hST] at this
+    exact sub_nonneg.1 this
+  · simp only [ContinuousLinearMap.comp_apply, map_sub, hTS]
+    rwa [map_sub] at hlt
 
 omit [HasSolidNorm E] in
 /-- **Thesis, Theorem 2.34.** The solid-norm axiom is not used in this step (it enters through
@@ -30,7 +47,7 @@ theorem thesis_theorem_2_34 (hK : Imported.KuehnSufficiency E) (h233 : Imported.
     (hGdis : ∀ T ∈ G, ∀ f g : StrongDual ℝ E, IsPosFun f → IsPosFun g → FDisjoint f g →
       FDisjoint (f.comp T) (g.comp T))
     (u₀ : E) (hu₀ : 0 ≤ u₀)
-    (h1 : ∀ u : E, ∃ T ∈ G, |u| ≤ ‖u‖ • T u₀)
+    (h1 : ∀ u : E, ‖u‖ ≤ 1 → ∃ T ∈ G, |u| ≤ T u₀)
     (h2 : ∀ (u : ℕ → E) (T : ℕ → E →L[ℝ] E), (∀ n, 0 ≤ u n ∧ u n ≤ u₀) →
       Pairwise (fun i j => LDisjoint (u i) (u j)) → (∀ n, T n ∈ G) →
       ∃ v, 0 ≤ v ∧ ∀ n, T n (u n) ≤ v) :
@@ -68,13 +85,7 @@ theorem thesis_theorem_2_34 (hK : Imported.KuehnSufficiency E) (h233 : Imported.
   obtain ⟨δ, hδ, hnorm⟩ := exists_norming g Ψ hε hΨ
   set B : ℕ → Finset ℕ := fun N => Ico (N ^ 2) ((N + 1) ^ 2) with hB
   choose x hx1 hx2 using fun N => hnorm (B N)
-  choose S hSG hS using fun N => h1 (x N)
-  have hSu : ∀ N, |x N| ≤ S N u₀ := by
-    intro N
-    have hpos' : 0 ≤ S N u₀ := hGpos _ (hSG N) _ hu₀
-    calc |x N| ≤ ‖x N‖ • S N u₀ := hS N
-      _ ≤ (1 : ℝ) • S N u₀ := smul_le_smul_of_nonneg_right (hx1 N) hpos'
-      _ = S N u₀ := one_smul _ _
+  choose S hSG hSu using fun N => h1 (x N) (hx1 N)
   have hmemB : ∀ n, n ∈ B (Nat.sqrt n) := by
     intro n
     simp only [hB, mem_Ico]

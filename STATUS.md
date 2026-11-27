@@ -18,6 +18,8 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry`, no
 | Lemma 1.26 | `IsGrothendieck.weaklySeqComplete_dual` | Banach/Grothendieck |
 | Lemma 1.28 (direct proof via Hahn–Banach, without Theorem 1.27) | `IsGrothendieck.of_surjective` | Banach/Grothendieck |
 | Corollary 1.29, isomorphism invariance, finite products | `of_retract`, `quotient`, `of_equiv`, `prod` | Banach/Grothendieck |
+| Lemma 2.5 (disjoint order bounded ⇒ weakly null; no positivity of the functional needed) | `GM.thesis_lemma_2_5` | Lattice/Basic |
+| Lemma 2.6 (sliding hump) | `GM.thesis_lemma_2_6` | Lattice/Basic |
 
 ## Imported (assumed, with reference)
 

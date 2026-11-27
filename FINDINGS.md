@@ -28,10 +28,12 @@ Lemmas 3.29, 3.30 (sufficiency), 3.32 and 1.25–1.29 went through as written.
 - Lemma 2.8 needs neither positivity of the elements nor normalization: summing over dyadic blocks and changing the sign of the functional suffices.
 - Proof of Proposition 5.3, first line: "Suppose that the condition in Equation (20) is satisfied" should read "is not satisfied" (the argument derives a contradiction from its failure via the symmetric functional of [19]).
 
-## Lemma 4.2 for γ = ∞ (open issue)
+## Lemma 4.2 for γ = ∞ (repaired)
 
 Lemma 4.2 maps each level band `Ω^f_i = f⁻¹[aⁱ, aⁱ⁺¹)` onto the band `Ω^{f*}_i` of the same measure. On `(0, ∞)` these bands can have infinite measure and need not match: for `f = 1_A + 2·1_B` with `A`, `B` of infinite measure, `f* ≡ 2`, so `Ω^{f*}` for the value `1` is empty while `Ω^f` is not. The lemma is fine when `d_f(λ) < ∞` for all `λ > 0` (`f*(∞) = 0`), in particular for finite `γ`.
 
 Consequence for Theorems 4.3 and 5.5 with `γ = ∞`: the first condition of Theorem 2.34 is verified only for `f` with `f*(∞) = 0`. Every `f ∈ M_ψ(0, ∞)` has this property when `ψ(t)/t → 0` (since `f* ≤ ‖f‖ ψ(t)/t`), which covers weak `L^p`. When `lim ψ(t)/t > 0` (e.g. `ψ(t) = t`, `M_ψ = L^∞`), constants lie in the space and a different matching argument is needed (map bands of `f` into regions where `u₀` is larger, using `μ{f ≥ c} ≤ λ{u₀ ≥ c/‖f‖}`).
 
 Also: Lemma 4.2 assumes `f` strictly positive. For Theorem 2.34 only `‖u‖ ≤ 1 ⇒ |u| ≤ T u₀` up to a fixed constant is used, so `f` can be replaced by a strictly positive majorant of slightly larger norm.
+
+**Repair (formalized in `Measure/Lemma42.lean`).** Only `f ≤ 2 f*∘Φ` is needed. Let `mᵢ = μ{f > 2ⁱ}`. Map the band `{2ⁱ < f ≤ 2ⁱ⁺¹}` onto `[mᵢ₊₁, mᵢ)` whenever `mᵢ < ∞`; there `f* > 2ⁱ`. If some `mᵢ = ∞`, let `L` be the least index with `m_L < ∞`; all remaining points satisfy `f ≤ 2^L` (a.e.), form a set of infinite measure, and are mapped onto `[m_L, ∞)`, where `f* > 2^{L-1}` because `m_{L-1} = ∞`. For Theorem 2.34 apply this to `|u| + ψ(t)/t`, which is strictly positive and has rearrangement at most `4ψ(t)/t` on the unit ball (Lemma 3.13); this gives `|u| ≤ 8 (ψ/t)∘Φ`. With this, Theorem 5.5 (sufficiency under (20)) holds for every `γ ∈ (0, ∞]`, including `lim ψ(t)/t > 0`.

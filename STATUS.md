@@ -36,6 +36,12 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 3.27 / estimate of Theorem 5.1 on any s-finite measure space: `∫₀ᵗ(u+v)* ≤ 2ψ(t/2)` for disjoint `u, v` | `lintegral_rearr_add_le_of_disjoint`, `MSp.norm_add_le_of_disjoint` | Space/Disjoint |
 | Lemma 2.8 (conclusion: bounded disjoint sequences weakly null) | `GM.thesis_lemma_2_8` | Lattice/QuasiConvex |
 | **Theorem 5.1, for every s-finite measure** (dual order continuity under (20); uses Theorem 2.7) | `MSp.disjointWeaklyNull`, `MSp.dualOrderContinuous` | Space/DualOC |
+| Measure-preserving isomorphisms mod null sets; countable gluing | `GM.AEIso`, `AEIso.exists_glue` | Measure/AEIso |
+| **Lemma 4.2, repaired** (one-sided, all `γ ∈ (0,∞]`, bands of infinite measure handled) | `GM.thesis_lemma_4_2` | Measure/Lemma42 |
+| Composition operators `T_Φ`: positive isometries with positive inverse; adjoints preserve disjointness | `MSp.compL`, `fDisjoint_comp_of_inverse` | Space/Composition, Lattice/Lotz |
+| `ψ(t)/t` nonincreasing; `u₀ = ψ(t)/t ∈ M_ψ` under (20); `|u|* ≤ u₀` on the unit ball | `IsGauge.div_anti`, `u0`, `rearr_le_U0_of_norm_le_one` | Space/Theorem55 |
+| Conditions 1 and 2 of Theorem 2.34 for `M_ψ(0,γ)` | `cond1`, `cond2` | Space/Theorem55 |
+| **Theorem 5.5, sufficiency, every `γ ∈ (0,∞]`** (under (20)) | `GM.thesis_theorem_5_5_sufficiency` | Space/Theorem55 |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
@@ -47,6 +53,7 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 | Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
 | Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
 | Theorem 2.7 (i) ⇔ (ii): dual order continuity ⇔ bounded disjoint sequences weakly null | `GM.Imported.Theorem27` | Theorem 5.1 |
+| Isomorphism theorem: measurable subsets of `ℝ` of equal measure are isomorphic mod null sets (Royden 15.12) | `GM.Imported.IsoTheorem` | Lemma 4.2 |
 
 ## Deviations from the thesis
 

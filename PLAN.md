@@ -1,0 +1,102 @@
+# Lean formalization plan
+
+Goal: a Lean 4 + Mathlib formalization of van den Bosch's thesis *(Grothendieck property of weak \(L^p\) and Marcinkiewicz spaces)* and of the research notes in `../research/`, built from elementary real analysis up to the noncommutative results.
+
+## Ground rules
+
+- **One Lean declaration per numbered statement.** Names carry their source, e.g. `Thesis.lemma_3_29`, `Notes.AtomicPacking.packing_iff_power`. The docstring quotes the number or the note anchor.
+- **No `sorry` in finished stages.** Established theorems from the literature that Mathlib lacks (Eberlein–Šmulian, Grothendieck's \(C(K)\) theorem, Kakutani representation, Maharam, Kosaki interpolation, …) go in `Imported/` as explicitly named hypotheses (`structure … : Prop` passed as arguments, or clearly marked `axiom`s in one file), each with its reference. `STATUS.md` lists every one of them; replacing them by proofs is a later stage.
+- **Statements first, proofs after.** Each stage starts by writing all statements with `sorry`, checks that they typecheck and say what the thesis says, then removes the sorries one by one.
+- **Discrepancies are recorded.** If a proof in the thesis or a note fails as written (missing hypothesis, wrong constant), it goes in `FINDINGS.md` with the fix, and the note itself gets corrected.
+- The `lean/` folder gets its own local git repository; each stage that builds cleanly is committed.
+
+## What Mathlib already provides
+
+Normed spaces, duals, `WeakSpace`/`WeakDual`, Banach–Alaoglu, Hahn–Banach, `NormedLatticeAddCommGroup`, measures, \(L^p\), weak-type seminorms (`wnorm`, `MemWLp`), concavity (`ConcaveOn`), real Riesz–Markov–Kakutani, \(C^*\)-algebras, matrices and their spectral theorem, a minimal `VonNeumannAlgebra`.
+
+Not in Mathlib: the Grothendieck property, Eberlein–Šmulian, the Dunford–Pettis criterion, L-/M-space representation, decreasing rearrangements and Marcinkiewicz spaces, measure-algebra isomorphisms, traces on von Neumann algebras, noncommutative \(L^p\), real interpolation (\(K\)-functional), Kosaki/Haagerup \(L^p\).
+
+## Stages
+
+### Stage 0 – setup
+Install elan and Mathlib (cache ≈ 6 GB), build an empty project `GrothendieckMarcinkiewicz`, check that the build fits the memory cap.
+
+### Stage 1 – gauges (real analysis only; fully provable)
+Concave gauges \(\psi\), dilation function \(M_\psi(s,t)\), lower and upper doubling gaps, slowly varying gauges.
+- Thesis: Lemmas 3.29, 3.30, 3.32 (the numerical conditions; equivalence of the \(\liminf\) forms).
+- `atomic-packing.md`: equivalence of the packing conditions (1) ⇔ (2); polygonal concave interpolation and the slope-drop representation (6); the shell sum (8).
+- `tolerance-scales.md`: the Abel-summation pointwise criterion (S); concavity of \(\log\psi(e^{-u})\) for the standard gauges.
+- `noncommuting-density-changes.md`: the scalar side of the sharpness condition \(\max(\eta,1-\eta)(1-\alpha)<1/2\).
+- Lower power estimate ⇔ lower doubling gap (Matuszewska-type indices).
+
+### Stage 2 – Banach spaces (thesis ch. 1)
+`GrothendieckSpace E`: weak\* null sequences in \(E'\) are weakly null.
+- Lemmas 1.9, 1.10, 1.25, 1.26, 1.28, 1.29, 1.30; reflexive ⇒ Grothendieck; Theorem 1.23 (reflexivity characterizations), via Goldstine.
+- Imported: Eberlein–Šmulian (1.15), Gantmacher (1.19), Theorem 1.27, Grothendieck's \(C(K)\) theorem (1.31).
+
+### Stage 3 – Banach lattices and Lotz's theorem (ch. 2)
+- Lemmas 2.4–2.8, 2.27, 2.31, 2.32; Corollary 2.29; Proposition 2.33.
+- L-spaces/M-spaces, principal ideals; `ca(Σ)` is an L-space (2.17).
+- Imported at first: Kakutani–Bohnenblust–Nakano (2.13–2.15), Dunford–Pettis (2.26), Grothendieck's weak compactness criterion (2.24), Theorem 2.21.
+- Targets: Proposition 2.22 and **Lotz's Theorem 2.34** (sufficient conditions for a Banach lattice to be Grothendieck).
+
+### Stage 4 – rearrangement-invariant function spaces (ch. 3)
+- Function norms, Fatou property ⇒ completeness (3.1–3.4).
+- Distribution function, decreasing rearrangement \(f^*\), maximal function \(f^{**}\) and their properties (3.7–3.18); first check what the Marcinkiewicz-interpolation work in Mathlib already supplies.
+- Weak \(L^p\): quasi-norm, normability, equivalence of norms (3.6, 3.14, 3.19, 3.20); Proposition 3.24 (non-atomic sets of prescribed measure), Theorem 3.25, Lemmas 3.26–3.27.
+- Marcinkiewicz spaces \(M_\psi\) (3.28), Lemma 3.31.
+
+### Stage 5 – the Lebesgue interval (ch. 4–5)
+- Lemma 4.2 (measure-preserving rearrangement maps), **Theorem 4.3**: \(L^{p,\infty}(0,\gamma)\) is Grothendieck.
+- Lemmas 5.2, 5.4, Proposition 5.3, **Theorem 5.5**: characterization of Grothendieck \(M_\psi(0,\gamma)\).
+- Imported: the existence result on symmetric functionals ([19] in the thesis) and Theorem 5.1 (Lozanovskii).
+
+### Stage 6 – arbitrary measure spaces (ch. 6)
+- Fréchet–Nikodym metric, measure algebras, Boolean isomorphisms (6.1–6.5); Lemma 6.6.
+- Imported first, proved later: Maharam/Carathéodory classification (6.2, 6.4).
+- Proposition 6.7, **Theorem 6.8**, **Corollary 6.9**.
+- End of thesis formalization.
+
+### Stage 7 – commutative and atomic generalizations
+- Atomic measures and sequence spaces: `atomic-packing.md`, `atomic-classification.md` (commutative part), clipping estimate (3), Lorentz-predual factorization, complemented \(\ell_1\) obstructions.
+- Real interpolation: \(K\)-functional, weak interpolation spaces, `little-space.md` (M-ideal and bidual theorem).
+- `quantitative.md`, `quantitative-kernels.md` (commutative case): quantitative Grothendieck constants, uniformly superreflexive products, Bochner \(L^\infty\).
+
+### Stage 8 – finite-dimensional noncommutative theory
+Matrix algebras with a weighted trace; singular values; matrix Marcinkiewicz spaces.
+- `atomic-block-products.md` (finite blocks, rank-growth, diagonal equivalence).
+- The \(2\times2\) sharpness example in `noncommuting-density-changes.md`.
+- The finite corner statements of `spectral-corners.md`, `weighted-spectral-bands.md`, `clustered-spectra.md`, `matching-mass-stability.md`.
+
+### Stage 9 – semifinite von Neumann algebras
+Library development: normal semifinite traces, \(\tau\)-measurable operators, generalized singular values, noncommutative \(L^p\) and Marcinkiewicz spaces.
+- `atomic-packing.md` and `atomic-classification.md` in full, `semifinite-matching-stability.md`, `logarithmic-density-stability.md`, `modular-bands.md` (semifinite parts).
+- Imported: Gao–Huang–Xu results (Theorem 1.1, Lemma 2.4, Proposition 3.16), Pfitzner's theorem that \(C^*\)-algebras are Grothendieck where needed.
+
+### Stage 10 – states, Kosaki spaces, type III
+Requires Haagerup \(L^p\) and Kosaki interpolation, which do not exist in any proof assistant. They are imported as hypotheses on an abstract interpolation couple, so the arguments of the notes can still be checked:
+`one-sided-classification.md`, `two-state-obstruction.md`, `interpolation.md`, `logarithmic-state-spaces.md`, `diffuse-state-obstruction.md`, `state-endpoint-factorization.md`, `noncommuting-density-changes.md`, `centralizer-perturbations.md`, `tolerance-scales.md` (operator parts).
+
+### Stage 11 – removing imports
+Replace imported theorems by proofs, cheapest first: Eberlein–Šmulian, Dunford–Pettis, Kakutani representation, Grothendieck's \(C(K)\) theorem, Maharam, then the operator-algebraic inputs.
+
+## Order and size estimate
+
+Stages 1–2 are the right first milestone: they are self-contained and fully provable, and they establish the conventions. Stages 3–6 complete the thesis modulo the imported classical theorems. Stages 7–8 are mostly provable with Mathlib's existing tools. Stages 9–10 need new library foundations and will rely on imported hypotheses for a long time. Stage 11 is open-ended.
+
+## Files
+
+```
+lean/
+  PLAN.md  STATUS.md  FINDINGS.md
+  lakefile.toml  lean-toolchain
+  GrothendieckMarcinkiewicz/
+    Gauge/ …          stage 1
+    Banach/ …         stage 2
+    Lattice/ …        stage 3
+    FunctionSpace/ …  stages 4–6
+    Atomic/ … Interpolation/ …   stage 7
+    Matrix/ …         stage 8
+    Semifinite/ … State/ …       stages 9–10
+    Imported/ …       named external theorems
+```

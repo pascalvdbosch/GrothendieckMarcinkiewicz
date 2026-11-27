@@ -1,3 +1,4 @@
 import GrothendieckMarcinkiewicz.Gauge.Basic
 import GrothendieckMarcinkiewicz.Gauge.Doubling
 import GrothendieckMarcinkiewicz.Banach.Grothendieck
+import GrothendieckMarcinkiewicz.Gauge.Packing

@@ -13,6 +13,8 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 3.32 (γ = ∞) | `IsGauge.thesis_lemma_3_32` | Gauge/Doubling |
 | (20) ⇔ lower power estimate (used throughout the notes) | `IsGauge.lowerGap_iff_lowerPower` | Gauge/Doubling |
 | `atomic-packing.md`: packing condition (1) ⇔ power condition (2) | `GM.AtomicPacking.packing_iff_powerPacking` | Gauge/Packing |
+| `atomic-packing.md`: greedy grouping; clipping estimate (3) `d_s ≤ 3A^q (Φ(d)/Φ(s))^q s` | `AtomicPacking.exists_grouping`, `AtomicPacking.clip_le` | Gauge/Clipping |
+| `atomic-packing.md`: shell summation (8) | `GM.shell_sum` | Gauge/Shell |
 | Definition 1.24, Lemma 1.25 | `GM.IsGrothendieck`, `isGrothendieck_iff_convergent` | Banach/Grothendieck |
 | Reflexive ⇒ Grothendieck | `IsReflexive.isGrothendieck` | Banach/Grothendieck |
 | Lemma 1.26 | `IsGrothendieck.weaklySeqComplete_dual` | Banach/Grothendieck |

@@ -42,3 +42,9 @@ Also: Lemma 4.2 assumes `f` strictly positive. For Theorem 2.34 only `‖u‖ �
 
 - Lemma 6.6 (contractivity of conditional expectations on `M_ψ`) follows from the truncation formula and Jensen's inequality, `∫ (|E f| - c)⁺ ≤ ∫ (|f| - c)⁺`, without the embedding into `L¹ + L^∞`.
 - Step 3 of Proposition 6.7 can be done by factoring a sequence through one measurable map into the standard Borel space `(ℕ ⊕ Unit) → ℝ` (values of representatives, plus the index of the first spanning set to keep the pushforward σ-finite) instead of a countably generated sub-σ-algebra; then Theorem 6.4 is needed only in its point-map form for standard Borel spaces.
+
+## Theorem 5.5 (i), necessity (Lemma 5.4): gap and repair
+
+The thesis reduces to `(0, ∞)` via `M_ψ(0,γ) ≅ M_{ψ_δ}(0,γ) ↪ M_{ψ_δ}(0,∞)` and invokes Proposition 5.3. For necessity this is incomplete: (1) Proposition 5.3 needs order continuity of the dual of all of `M_{ψ_δ}(0,∞)`, but the hypothesis gives it only for the band of functions supported in `(0,γ)` — the property passes from a lattice to its bands, not upwards; (2) the copies in Proposition 5.3 need infinite measure; (3) on a finite interval `f ↦ ∫ f` is a nonzero positive symmetric functional for every `ψ`, so a *singular* symmetric functional (vanishing on `L^∞`) is what is needed.
+
+Repair (formalized in `Space/Necessity55i.lean`): with a nonzero positive singular symmetric functional `φ` on `M_ψ(0,γ)` (imported) and `u ≥ 0`, `φ(u) > 0`, one has `φ(u 1_{u>c}) = φ(u)` for all `c ≥ 0`. Choosing `cₙ` with `μ{u > cₙ} ≤ γ/2^{n+2}` and moving `u 1_{u>cₙ}` into `(γ/2^{n+1}, γ/2^n]` with the same rearrangement gives a bounded disjoint sequence on which `φ ≡ φ(u)`, so the dual is not order continuous.

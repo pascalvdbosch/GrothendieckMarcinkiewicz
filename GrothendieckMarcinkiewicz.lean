@@ -7,3 +7,4 @@ import GrothendieckMarcinkiewicz.Lattice.Dual
 import GrothendieckMarcinkiewicz.Lattice.Lotz
 import GrothendieckMarcinkiewicz.Rearrangement.Basic
 import GrothendieckMarcinkiewicz.Rearrangement.Truncation
+import GrothendieckMarcinkiewicz.Rearrangement.Marcinkiewicz

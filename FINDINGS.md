@@ -16,3 +16,8 @@ Lemmas 3.29, 3.30 (sufficiency), 3.32 and 1.25–1.29 went through as written.
 - Theorem 2.34 does not need Lemma 2.31 or `ℓ¹`-basic sequences. A functional `Ψ` on the dual with `Ψ(gₙ) ≥ ε` along a subsequence suffices for the norming vectors of Lemma 2.32, which can be proved by finite-dimensional Hahn–Banach separation instead of Goldstine's theorem.
 - In Theorem 2.34 it is enough that the adjoints of the operators in `G` preserve disjointness of positive functionals.
 - The thesis takes order continuity of the dual norm for sequences ("for Dedekind complete Banach lattices it suffices to check this for sequences"). The formal definition `DualOrderContinuous` follows this; the imported form of Kühn's theorem is stated with it.
+
+## Chapter 3
+
+- Lemma 3.17 (subadditivity of `∫₀ᵗ f*`), cited in the thesis from Bennett–Sharpley, follows on every s-finite measure space (atoms allowed) from the truncation formula `∫₀ᵗ f* = inf_λ (∫ (|f| - λ)⁺ dμ + tλ)`, with infimum attained at `λ = f*(t)`. This also covers the non-σ-finite-free setting of Chapter 6 without the non-atomic reduction.
+- The trivial kernel of the Marcinkiewicz norm does not need any property of `ψ` beyond finiteness.

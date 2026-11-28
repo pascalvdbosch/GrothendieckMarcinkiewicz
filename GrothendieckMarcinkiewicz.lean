@@ -25,6 +25,7 @@ import GrothendieckMarcinkiewicz.Space.Prop53Free
 import GrothendieckMarcinkiewicz.Space.CompMP
 import GrothendieckMarcinkiewicz.Space.Product
 import GrothendieckMarcinkiewicz.Space.Theorem68
+import GrothendieckMarcinkiewicz.Banach.Theorem127
 import GrothendieckMarcinkiewicz.Banach.Lemma130
 import GrothendieckMarcinkiewicz.Space.Theorem68General
 import GrothendieckMarcinkiewicz.Gauge.Clipping

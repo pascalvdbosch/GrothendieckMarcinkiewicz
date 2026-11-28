@@ -13,6 +13,14 @@ compactness coincide.
   the points of `Y`. A diagonal subsequence makes every `g_m(x_{φ k})` converge. Its weak cluster
   points (which exist by compactness) lie in `Y` (Mazur) and agree on all `g_m`, so there is just
   one, and the subsequence converges to it.
+* **Eberlein** (`isRelWeaklyCompact_of_isRelWeaklySeqCompact`), Whitley's proof. The set is bounded
+  (Banach–Steinhaus), so the weak* closure `C` of `j(A)` in `E''` is weak* compact (Alaoglu). For
+  `Φ ∈ C`, choose recursively `xₙ ∈ A` with `|f(xₙ) - Φ(f)| < 1/(n+1)` on finite sets of norm one
+  functionals that norm (up to `2`) the spans of `Φ, j x₁, …, j xₙ` (`exists_norming_finset`).
+  A weak limit `y` of a subsequence satisfies `Φ(f) = f(y)` on all those functionals and lies in
+  the closed span of the `xₙ` (Mazur), so `Φ = j y`. Hence `C ⊆ j(E)`, and the weak closure of `A`
+  is the preimage of `C` under the weak–weak* embedding `j`, which is compact.
+* `thesis_theorem_1_15`: the equivalence.
 -/
 
 open Filter Topology Set
@@ -194,5 +202,200 @@ theorem exists_norming_finset {W : Type*} [NormedAddCommGroup W] [NormedSpace �
     exact h
   rw [inv_mul_eq_div, lt_div_iff₀ hn] at this
   linarith
+
+/-- Weak convergence of a sequence, from convergence against every functional. -/
+theorem tendsto_toWeakSpace_iff' {u : ℕ → E} {y : E}
+    (hu : ∀ f : StrongDual ℝ E, Tendsto (fun n => f (u n)) atTop (𝓝 (f y))) :
+    Tendsto (fun n => toWeakSpace ℝ E (u n)) atTop (𝓝 (toWeakSpace ℝ E y)) := by
+  have hB : Function.Injective (topDualPairing ℝ E).flip := fun x y hxy =>
+    SeparatingDual.eq_iff_forall_dual_eq.2 fun g => by
+      have := LinearMap.congr_fun hxy g
+      simpa using this
+  refine (WeakBilin.tendsto_iff_forall_eval_tendsto (B := (topDualPairing ℝ E).flip) hB).2
+    fun f => ?_
+  exact hu f
+
+/-- A relatively weakly sequentially compact set is bounded (Banach–Steinhaus). -/
+theorem bounded_of_isRelWeaklySeqCompact {A : Set E} (hA : IsRelWeaklySeqCompact A) :
+    ∃ R, ∀ x ∈ A, ‖x‖ ≤ R := by
+  by_contra h
+  push Not at h
+  choose x hxA hx using fun n : ℕ => h n
+  obtain ⟨φ, y, hφ, hy⟩ := hA x hxA
+  have hb : ∀ f : StrongDual ℝ E, ∃ C, ∀ k,
+      ‖NormedSpace.inclusionInDoubleDual ℝ E (x (φ k)) f‖ ≤ C := by
+    intro f
+    obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1 (Metric.isBounded_range_of_tendsto _ (hy f))
+    exact ⟨C, fun k => hC _ ⟨k, rfl⟩⟩
+  obtain ⟨C, hC⟩ := banach_steinhaus hb
+  set k := ⌈C⌉₊
+  have h1 := hC k
+  rw [norm_inclusionInDoubleDual] at h1
+  have h2 := hx (φ k)
+  have h3 : (k : ℝ) ≤ φ k := by exact_mod_cast hφ.id_le k
+  have h4 : C ≤ k := Nat.le_ceil C
+  linarith
+
+/-- A point of the weak* closure of `j(A)` is approximated by `A` on finitely many functionals. -/
+theorem approx_of_mem_closure {A : Set E} {Ψ : WeakDual ℝ (StrongDual ℝ E)}
+    (hΨ : Ψ ∈ closure (StrongDual.toWeakDual ∘ NormedSpace.inclusionInDoubleDual ℝ E '' A))
+    (T : Finset (StrongDual ℝ E)) (η : ℝ) (hη : 0 < η) :
+    ∃ x ∈ A, ∀ f ∈ T, |f x - Ψ f| < η := by
+  set U : Set (WeakDual ℝ (StrongDual ℝ E)) := ⋂ f ∈ T, {Ψ' | |Ψ' f - Ψ f| < η}
+  have hU : IsOpen U := isOpen_biInter_finset fun f _ =>
+    isOpen_lt ((WeakDual.eval_continuous f).sub continuous_const).abs continuous_const
+  have hΨU : Ψ ∈ U := mem_iInter₂.2 fun f _ => by simp [hη]
+  obtain ⟨_, hV, x, hx, rfl⟩ := mem_closure_iff.1 hΨ U hU hΨU
+  refine ⟨x, hx, fun f hf => ?_⟩
+  have := mem_iInter₂.1 hV f hf
+  exact this
+
+/-- **Whitley's construction.** If `A` is relatively weakly sequentially compact and `Φ ∈ E''` is
+approximated by `A` on every finite set of functionals, then `Φ` lies in the range of `E`. -/
+theorem exists_eq_of_approx {A : Set E} (hA : IsRelWeaklySeqCompact A)
+    {Φ : StrongDual ℝ (StrongDual ℝ E)}
+    (hΦ : ∀ (T : Finset (StrongDual ℝ E)) (η : ℝ), 0 < η → ∃ x ∈ A, ∀ f ∈ T, |f x - Φ f| < η) :
+    ∃ y : E, NormedSpace.inclusionInDoubleDual ℝ E y = Φ := by
+  classical
+  set j := NormedSpace.inclusionInDoubleDual ℝ E
+  have hj : ∀ z f, j z f = f z := fun z f => rfl
+  -- finite norming sets for the spans of `Φ, j x₁, …, j xₙ`
+  have hnorm : ∀ X : Finset E, ∃ S : Finset (StrongDual ℝ E), (∀ f ∈ S, ‖f‖ ≤ 1) ∧
+      ∀ Ψ ∈ Submodule.span ℝ (↑(insert Φ (X.image j)) : Set (StrongDual ℝ (StrongDual ℝ E))),
+        ∃ f ∈ S, ‖Ψ‖ ≤ 2 * |Ψ f| := fun X => exists_norming_finset (Submodule.span ℝ _)
+  choose N hN1 hN using hnorm
+  choose nx hnxA hnx using fun (n : ℕ) (T : Finset (StrongDual ℝ E)) =>
+    hΦ T (1 / (n + 1)) (by positivity)
+  -- the recursion: the chosen points `X n` and the functionals `T n` used so far
+  let st : ℕ → Finset E × Finset (StrongDual ℝ E) := fun n =>
+    Nat.rec (motive := fun _ => Finset E × Finset (StrongDual ℝ E)) (∅, ∅)
+      (fun n p => (insert (nx n (p.2 ∪ N p.1)) p.1, p.2 ∪ N p.1)) n
+  set X := fun n => (st n).1
+  set T := fun n => (st n).2
+  set x : ℕ → E := fun n => nx n (T n ∪ N (X n))
+  have hX : ∀ n, X (n + 1) = insert (x n) (X n) := fun n => rfl
+  have hT : ∀ n, T (n + 1) = T n ∪ N (X n) := fun n => rfl
+  have hxA : ∀ n, x n ∈ A := fun n => hnxA _ _
+  have hxT : ∀ n, ∀ f ∈ T (n + 1), |f (x n) - Φ f| < 1 / (n + 1) := fun n f hf =>
+    hnx n _ f (by rw [← hT]; exact hf)
+  have hTmono : Monotone T := monotone_nat_of_le_succ fun n => by
+    rw [hT]; exact Finset.subset_union_left
+  have hXmem : ∀ n, ∀ k < n, x k ∈ X n := by
+    intro n
+    induction n with
+    | zero => intro k hk; omega
+    | succ n ih =>
+      intro k hk
+      rw [hX]
+      rcases Nat.lt_succ_iff_lt_or_eq.1 hk with hk | rfl
+      · exact Finset.mem_insert_of_mem (ih k hk)
+      · exact Finset.mem_insert_self _ _
+  -- a weakly convergent subsequence
+  obtain ⟨φ, y, hφ, hy⟩ := hA x hxA
+  have hzero : ∀ m, ∀ f ∈ T m, f y = Φ f := by
+    intro m f hf
+    have hlim : Tendsto (fun k => f (x (φ k))) atTop (𝓝 (Φ f)) := by
+      have h0 : Tendsto (fun k => f (x (φ k)) - Φ f) atTop (𝓝 0) := by
+        refine squeeze_zero_norm' ?_ tendsto_one_div_add_atTop_nhds_zero_nat
+        filter_upwards [eventually_ge_atTop m] with k hk
+        have hφk : k ≤ φ k := hφ.id_le k
+        have hfk : f ∈ T (φ k + 1) := hTmono (show m ≤ φ k + 1 by omega) hf
+        rw [Real.norm_eq_abs]
+        refine (hxT _ f hfk).le.trans ?_
+        gcongr
+      simpa using h0.add_const (Φ f)
+    exact tendsto_nhds_unique (hy f) hlim
+  -- `y` lies in the closed span of the `x n` (Mazur)
+  set Y := Submodule.span ℝ (range x)
+  have hyY : y ∈ closure (Y : Set E) := by
+    have hw := tendsto_toWeakSpace_iff' (u := fun k => x (φ k)) hy
+    have hmem : toWeakSpace ℝ E y ∈ closure (toWeakSpace ℝ E '' (Y : Set E)) :=
+      mem_closure_of_tendsto hw (Eventually.of_forall fun k =>
+        ⟨x (φ k), Submodule.subset_span ⟨_, rfl⟩, rfl⟩)
+    rw [← Y.convex.toWeakSpace_closure ℝ] at hmem
+    obtain ⟨z, hz, hzy⟩ := hmem
+    rwa [(toWeakSpace ℝ E).injective hzy] at hz
+  -- `Φ - j y` vanishes
+  set Ψ₀ := Φ - j y
+  have hsmall : ∀ ε > 0, ‖Ψ₀‖ ≤ 3 * ε := by
+    intro ε hε
+    obtain ⟨z, hzY, hyz⟩ := Metric.mem_closure_iff.1 hyY ε hε
+    obtain ⟨s, hsx, hzs⟩ := Submodule.mem_span_finite_of_mem_span hzY
+    have hidx : ∀ a ∈ s, ∃ k, x k = a := fun a ha => hsx ha
+    choose! idx hidx using hidx
+    set n := s.sup idx + 1
+    have hsX : (s : Set E) ⊆ X n := fun a ha => by
+      rw [← hidx a ha]
+      exact hXmem n _ (Nat.lt_succ_of_le (Finset.le_sup ha))
+    have hzX : z ∈ Submodule.span ℝ (X n : Set E) := Submodule.span_mono hsX hzs
+    set Ψ := Φ - j z
+    have hΨ : Ψ ∈ Submodule.span ℝ
+        (↑(insert Φ ((X n).image j)) : Set (StrongDual ℝ (StrongDual ℝ E))) := by
+      show Φ - j z ∈ Submodule.span ℝ
+        (↑(insert Φ ((X n).image j)) : Set (StrongDual ℝ (StrongDual ℝ E)))
+      refine Submodule.sub_mem _ (Submodule.subset_span
+        (Finset.mem_insert_self Φ ((X n).image j))) ?_
+      refine Submodule.span_mono ?_ (Submodule.apply_mem_span_image_of_mem_span j.toLinearMap hzX)
+      rintro _ ⟨a, ha, rfl⟩
+      exact Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ ha)
+    obtain ⟨f, hfN, hf⟩ := hN (X n) Ψ hΨ
+    have hfT : f ∈ T (n + 1) := by rw [hT]; exact Finset.mem_union_right _ hfN
+    have hΨf : Ψ f = f (y - z) := by
+      show Φ f - j z f = f (y - z)
+      rw [hj, map_sub, hzero (n + 1) f hfT]
+    have hfyz : |f (y - z)| ≤ ε := by
+      rw [← Real.norm_eq_abs]
+      calc ‖f (y - z)‖ ≤ ‖f‖ * ‖y - z‖ := f.le_opNorm _
+        _ ≤ 1 * ε := by
+          gcongr
+          · exact hN1 _ f hfN
+          · rw [← dist_eq_norm]; exact hyz.le
+        _ = ε := one_mul ε
+    have hΨ₀ : Ψ₀ = Ψ + j (z - y) := by
+      simp only [Ψ₀, Ψ, map_sub]; abel
+    calc ‖Ψ₀‖ = ‖Ψ + j (z - y)‖ := by rw [hΨ₀]
+      _ ≤ ‖Ψ‖ + ‖j (z - y)‖ := ContinuousLinearMap.opNorm_add_le _ _
+      _ ≤ 2 * ε + ε := by
+          gcongr
+          · rw [hΨf] at hf; linarith
+          · rw [norm_inclusionInDoubleDual, ← dist_eq_norm, dist_comm]; exact hyz.le
+      _ = 3 * ε := by ring
+  have h0 : ‖Ψ₀‖ = 0 := le_antisymm (le_of_forall_pos_le_add fun ε hε => by
+    have := hsmall (ε / 3) (by positivity); linarith) (ContinuousLinearMap.opNorm_nonneg _)
+  refine ⟨y, ?_⟩
+  have : Ψ₀ = 0 := (ContinuousLinearMap.opNorm_zero_iff Ψ₀).1 h0
+  exact (sub_eq_zero.1 this).symm
+
+/-- **Thesis, Theorem 1.15 (Eberlein's half), Whitley's proof.** -/
+theorem isRelWeaklyCompact_of_isRelWeaklySeqCompact {A : Set E} (hA : IsRelWeaklySeqCompact A) :
+    IsRelWeaklyCompact A := by
+  obtain ⟨R, hR⟩ := bounded_of_isRelWeaklySeqCompact hA
+  set j := NormedSpace.inclusionInDoubleDual ℝ E
+  set C := closure (StrongDual.toWeakDual ∘ j '' A)
+  have hball := WeakDual.isCompact_closedBall (𝕜 := ℝ) (0 : StrongDual ℝ (StrongDual ℝ E)) R
+  have hCcomp : IsCompact C := by
+    refine hball.of_isClosed_subset isClosed_closure (closure_minimal ?_ hball.isClosed)
+    rintro _ ⟨x, hx, rfl⟩
+    simp only [mem_preimage, Function.comp_apply, Metric.mem_closedBall, dist_zero_right]
+    show ‖j x‖ ≤ R
+    rw [norm_inclusionInDoubleDual]; exact hR x hx
+  have hCrange : C ⊆ range (evalWeak E) := by
+    intro Ψ hΨ
+    obtain ⟨y, hy⟩ := exists_eq_of_approx hA (Φ := WeakDual.toStrongDual Ψ)
+      (approx_of_mem_closure hΨ)
+    exact ⟨toWeakSpace ℝ E y, by simp [evalWeak, hy]⟩
+  have hinj : Function.Injective (evalWeak E) := fun a b hab => by
+    have h := congrArg WeakDual.toStrongDual hab
+    simp only [evalWeak] at h
+    exact (toWeakSpace ℝ E).symm.injective
+      ((NormedSpace.inclusionInDoubleDualLi (𝕜 := ℝ) (E := E)).injective h)
+  have hemb : IsEmbedding (evalWeak E) := ⟨isInducing_evalWeak, hinj⟩
+  unfold IsRelWeaklyCompact
+  rw [hemb.closure_eq_preimage_closure_image, image_image]
+  exact (isInducing_evalWeak.isCompact_preimage_iff hCrange).2 hCcomp
+
+/-- **Thesis, Theorem 1.15 (Eberlein–Šmulian).** -/
+theorem thesis_theorem_1_15 {A : Set E} : IsRelWeaklyCompact A ↔ IsRelWeaklySeqCompact A :=
+  ⟨isRelWeaklySeqCompact_of_isRelWeaklyCompact, isRelWeaklyCompact_of_isRelWeaklySeqCompact⟩
 
 end GM

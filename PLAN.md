@@ -134,3 +134,24 @@ Remaining imports and the route to remove them (thesis route, dependencies first
    - Chapter 6: Lemmas 6.2, 6.5.
 
 Order: 1 (bottom-up), then 2, then 3.
+
+#### Route for Proposition 2.33 (worked out 2026-11-28)
+
+Work in `C(K)` after Kakutani (`thesis_theorem_2_14`, done), with the Riesz–Markov measures
+(`RealRMK`) of the positive functionals.
+
+1. **Finite block lemma (lattice, elementary).** Pairwise disjoint positive `h_1..h_N` and `w ≥ 0`
+   give disjoint `v_i ∈ [0, w]` with `h_i(v_i) ≥ h_i(w) - η`. Take `x_ij` from `FDisjoint` and
+   `y_j = inf_{i≠j} x_ij`, then disjointify by `v_j = (y_j - Σ_{k≠j} y_k)⁺`.
+2. **Infinite extraction in `C(K)`.**
+   - Fix blocks `P_j` of mutually disjoint functionals with `|P_j| → ∞`. Let `ρ_j` be the block
+     averages and `ρ` their ultralimit, a probability measure via Riesz–Markov.
+   - For closed `Z`, `limsup_U ρ_j(Z) ≤ ρ(Z)`, by outer regularity and Urysohn.
+   - Step `m`: the excluded closed set `Z_m` has `ρ(Z_m) ≤ 1/8`. So for U-many `j`, half of
+     `P_j` has mass `≥ 1/2` in `K \ Z_m`. Take a Urysohn function `w`, zero on `Z_m`, carrying
+     that mass on a compact set.
+   - Apply the finite block lemma below `w`. Among the pieces, the closed sets
+     `D_i = {v_i ≥ 1/4}` are disjoint, so some `i` has `ρ(D_i) ≤ 1/N`. Select `i` and
+     `h = (v_i - 1/4)⁺`, and set `Z_{m+1} = Z_m ∪ D_i`.
+   - The selected `h`'s are disjoint, and each is charged at least `1/8` by its owner functional.
+3. Transfer back to `E` by `S⁻¹` and the inclusion `E_u → E`.

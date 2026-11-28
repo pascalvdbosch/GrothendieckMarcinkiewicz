@@ -30,6 +30,7 @@ import GrothendieckMarcinkiewicz.Banach.Lemma130
 import GrothendieckMarcinkiewicz.Space.Theorem68General
 import GrothendieckMarcinkiewicz.Gauge.Clipping
 import GrothendieckMarcinkiewicz.Gauge.Shell
+import GrothendieckMarcinkiewicz.Gauge.Dyadic
 import GrothendieckMarcinkiewicz.Space.NecessityZero
 import GrothendieckMarcinkiewicz.Measure.Royden
 import GrothendieckMarcinkiewicz.Measure.RoydenGeneral

@@ -32,6 +32,7 @@ import GrothendieckMarcinkiewicz.Gauge.Clipping
 import GrothendieckMarcinkiewicz.Gauge.Shell
 import GrothendieckMarcinkiewicz.Gauge.Dyadic
 import GrothendieckMarcinkiewicz.Gauge.Tolerance
+import GrothendieckMarcinkiewicz.Matrix.RudinShapiro
 import GrothendieckMarcinkiewicz.Space.NecessityZero
 import GrothendieckMarcinkiewicz.Measure.Royden
 import GrothendieckMarcinkiewicz.Measure.RoydenGeneral

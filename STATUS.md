@@ -17,6 +17,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | `atomic-packing.md`: shell summation (8) | `GM.shell_sum` | Gauge/Shell |
 | `atomic-packing.md`: dyadic slope-drop representation (6) `F(t) = c∞ t + Σ bₖ min(t, 2ᵏ)` with `ψ/2 ≤ F ≤ ψ`; packing bound `Σ_{ψ(2ᵏ) ≤ r} bₖ 2ᵏ ≤ r`; estimate (8) for the drops | `GM.rep`, `half_le_poly`, `poly_le`, `sum_drop_le`, `dyadic_shell` | Gauge/Dyadic |
 | `tolerance-scales.md`, pointwise criterion: (S) `ψ(s) ≤ K ψ(g(s))` and a lower power estimate give `Σₖ bₖ min(t, g(2⁻ᵏ)) ≤ (2 + 3K + 2K/(cα)) Φ(t)`, inequality (4) (Abel summation, Riemann sums of `ψ`) | `GM.tolerance_sum`, `tolerance_sum_range`, `integral_psi_le`, `abel_le` | Gauge/Tolerance |
+| `noncommuting-density-changes.md`, threshold construction: Rudin–Shapiro polynomials (`±1` coefficients, `|P|² + |Q|² = 2^{n+1}` on the circle, `|P_n| ≤ √(2^{n+1})`), and the Wiener–`H^∞` gap | `GM.rs_norm_sq`, `rsP_norm_le`, `rs_coeff`, `rsP_coeff_abs_sum`, `wiener_gap` | Matrix/RudinShapiro |
 | Definition 1.24, Lemma 1.25 | `GM.IsGrothendieck`, `isGrothendieck_iff_convergent` | Banach/Grothendieck |
 | Reflexive ⇒ Grothendieck | `IsReflexive.isGrothendieck` | Banach/Grothendieck |
 | Lemma 1.26 | `IsGrothendieck.weaklySeqComplete_dual` | Banach/Grothendieck |

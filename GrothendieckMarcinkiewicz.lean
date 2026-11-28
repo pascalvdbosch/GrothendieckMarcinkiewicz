@@ -20,6 +20,7 @@ import GrothendieckMarcinkiewicz.Space.Composition
 import GrothendieckMarcinkiewicz.Space.Theorem55
 import GrothendieckMarcinkiewicz.Space.Corollaries
 import GrothendieckMarcinkiewicz.Space.Necessity
+import GrothendieckMarcinkiewicz.Space.Obstruction
 import GrothendieckMarcinkiewicz.Space.Prop53
 import GrothendieckMarcinkiewicz.Space.Prop53Free
 import GrothendieckMarcinkiewicz.Space.CompMP
@@ -27,6 +28,7 @@ import GrothendieckMarcinkiewicz.Space.Product
 import GrothendieckMarcinkiewicz.Space.Theorem68
 import GrothendieckMarcinkiewicz.Banach.Theorem127
 import GrothendieckMarcinkiewicz.Banach.Lemma130
+import GrothendieckMarcinkiewicz.Banach.L1
 import GrothendieckMarcinkiewicz.Space.Theorem68General
 import GrothendieckMarcinkiewicz.Gauge.Clipping
 import GrothendieckMarcinkiewicz.Gauge.Shell
@@ -35,6 +37,7 @@ import GrothendieckMarcinkiewicz.Gauge.Tolerance
 import GrothendieckMarcinkiewicz.Gauge.ToleranceScale
 import GrothendieckMarcinkiewicz.Gauge.RegularIncrements
 import GrothendieckMarcinkiewicz.Matrix.RudinShapiro
+import GrothendieckMarcinkiewicz.Matrix.TensorTransition
 import GrothendieckMarcinkiewicz.Space.NecessityZero
 import GrothendieckMarcinkiewicz.Measure.Royden
 import GrothendieckMarcinkiewicz.Measure.RoydenGeneral

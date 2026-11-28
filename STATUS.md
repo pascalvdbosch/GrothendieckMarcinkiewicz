@@ -79,6 +79,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Definitions 2.9, 2.10 (M-/L-spaces); `|x + y| = |x| + |y|` for disjoint `x, y`; `|c x| = |c| |x|` | `GM.IsMSpace`, `IsLSpace`, `abs_add_of_disjoint`, `abs_smul'`, `abs_sum_smul_of_disjoint` | Lattice/LSpace |
 | **Lemma 2.27** (disjoint norm one elements of `[-u, u] + ε ball` in an L-space) | `GM.thesis_lemma_2_27` | Lattice/LSpace |
 | **Lemma 2.31** (bounded disjoint sequences: weakly convergent or `ℓ¹`-basic subsequence; Definition 2.30) | `GM.thesis_lemma_2_31`, `IsL1Basic` | Lattice/LSpace |
+| Definition 2.11 and **Lemma 2.12**: the principal ideal `E_u` with the order unit norm is a Banach lattice and an M-space; `‖v‖_u ≤ 1 ↔ |v| ≤ u` | `GM.PIdeal`, `PIdeal.norm_sup`, `PIdeal.norm_le_one_iff`, `PIdeal.instCompleteSpace` | Lattice/PrincipalIdeal |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)

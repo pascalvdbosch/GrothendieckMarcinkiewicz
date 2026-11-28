@@ -132,4 +132,67 @@ theorem isRelWeaklySeqCompact_of_isRelWeaklyCompact {A : Set E} (hA : IsRelWeakl
   have := ((continuous_weakSpace_eval f).tendsto y0).comp hwt
   simpa [w, Function.comp_def] using this
 
+/-! ### Eberlein's half (Whitley's proof) -/
+
+/-- Finite-dimensional subspaces of a dual are normed, up to the factor `2`, by finitely many
+functionals of norm at most one. -/
+theorem exists_norming_finset {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (F : Submodule ℝ (StrongDual ℝ W)) [FiniteDimensional ℝ F] :
+    ∃ S : Finset W, (∀ f ∈ S, ‖f‖ ≤ 1) ∧ ∀ Ψ ∈ F, ∃ f ∈ S, ‖Ψ‖ ≤ 2 * |Ψ f| := by
+  classical
+  haveI : ProperSpace F := FiniteDimensional.proper_real F
+  set K : Set F := {Ψ | ‖(Ψ : StrongDual ℝ W)‖ = 1}
+  have hK : IsCompact K := by
+    refine Metric.isCompact_of_isClosed_isBounded
+      (isClosed_eq ((continuous_norm (E := StrongDual ℝ W)).comp continuous_subtype_val)
+        continuous_const) ?_
+    refine (isBounded_iff_forall_norm_le (E := F)).2 ⟨1, fun Ψ hΨ => ?_⟩
+    show ‖(Ψ : StrongDual ℝ W)‖ ≤ 1
+    exact le_of_eq hΨ
+  set ι := {f : W // ‖f‖ ≤ 1}
+  set U : ι → Set F := fun f => {Ψ | 1 / 2 < |(Ψ : StrongDual ℝ W) f.1|}
+  have hU : ∀ f, IsOpen (U f) := fun f =>
+    isOpen_lt continuous_const ((ContinuousLinearMap.apply ℝ ℝ f.1).continuous.comp
+      continuous_subtype_val).abs
+  have hcover : K ⊆ ⋃ f, U f := by
+    intro Ψ hΨ
+    have hn : ‖(Ψ : StrongDual ℝ W)‖ = 1 := by
+      exact hΨ
+    obtain ⟨f, hf, hfΨ⟩ := ContinuousLinearMap.exists_lt_apply_of_lt_opNorm
+      (Ψ : StrongDual ℝ W) (r := 3 / 4) (by rw [hn]; norm_num)
+    refine mem_iUnion.2 ⟨⟨f, hf.le⟩, ?_⟩
+    show 1 / 2 < |(Ψ : StrongDual ℝ W) f|
+    rw [← Real.norm_eq_abs]; linarith
+  obtain ⟨t, ht⟩ := hK.elim_finite_subcover U hU hcover
+  refine ⟨insert 0 (t.image Subtype.val), fun f hf => ?_, fun Ψ hΨ => ?_⟩
+  · rcases Finset.mem_insert.1 hf with rfl | hf
+    · simp
+    · obtain ⟨g, -, rfl⟩ := Finset.mem_image.1 hf; exact g.2
+  rcases eq_or_ne Ψ 0 with rfl | hne
+  · exact ⟨0, Finset.mem_insert_self _ _, by simp⟩
+  have hn : 0 < ‖Ψ‖ := lt_of_le_of_ne (norm_nonneg Ψ)
+    (fun h => hne ((ContinuousLinearMap.opNorm_zero_iff Ψ).1 h.symm))
+  set Ψ₁ : F := ‖Ψ‖⁻¹ • ⟨Ψ, hΨ⟩
+  have hΨ₁ : Ψ₁ ∈ K := by
+    show ‖‖Ψ‖⁻¹ • Ψ‖ = 1
+    have hc : 0 < ‖Ψ‖⁻¹ := inv_pos.2 hn
+    apply le_antisymm
+    · calc ‖‖Ψ‖⁻¹ • Ψ‖ ≤ ‖‖Ψ‖⁻¹‖ * ‖Ψ‖ := ContinuousLinearMap.opNorm_smul_le _ _
+        _ = 1 := by rw [Real.norm_of_nonneg hc.le, inv_mul_cancel₀ hn.ne']
+    · have h1 : Ψ = ‖Ψ‖ • (‖Ψ‖⁻¹ • Ψ) := by rw [smul_smul, mul_inv_cancel₀ hn.ne', one_smul]
+      have h2 : ‖Ψ‖ ≤ ‖Ψ‖ * ‖‖Ψ‖⁻¹ • Ψ‖ := by
+        calc ‖Ψ‖ = ‖‖Ψ‖ • (‖Ψ‖⁻¹ • Ψ)‖ := by rw [← h1]
+          _ ≤ ‖‖Ψ‖‖ * ‖‖Ψ‖⁻¹ • Ψ‖ := ContinuousLinearMap.opNorm_smul_le _ _
+          _ = ‖Ψ‖ * ‖‖Ψ‖⁻¹ • Ψ‖ := by rw [Real.norm_of_nonneg (norm_nonneg _)]
+      nlinarith
+  obtain ⟨f, hft, hfU⟩ := mem_iUnion₂.1 (ht hΨ₁)
+  refine ⟨f.1, Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hft), ?_⟩
+  have : 1 / 2 < ‖Ψ‖⁻¹ * |Ψ f.1| := by
+    have h := hfU
+    simp only [U, Ψ₁, mem_ofPred_eq, Submodule.coe_smul, smul_apply,
+      smul_eq_mul, abs_mul, abs_inv, abs_norm] at h
+    exact h
+  rw [inv_mul_eq_div, lt_div_iff₀ hn] at this
+  linarith
+
 end GM

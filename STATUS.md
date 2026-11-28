@@ -32,6 +32,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 2.6 (sliding hump) | `GM.thesis_lemma_2_6` | Lattice/Basic |
 | Norm monotone on positive functionals; `|f x| ≤ f |x|` | `IsPosFun.norm_mono`, `IsPosFun.le_abs` | Lattice/Dual |
 | Proposition 2.22 (with Lemma 2.4 in the dual, by Hahn–Banach separation) | `GM.thesis_prop_2_22` | Lattice/Dual |
+| **Lemma 2.4** (Dini, via Mazur's theorem as in the thesis; cone version for the dual) and **Proposition 2.22 by the thesis's proof** (Lemma 2.4 in the dual); used downstream | `GM.thesis_lemma_2_4`, `dini_cone`, `thesis_prop_2_22_via_lemma_2_4` | Lattice/Dini |
 | Lemma 2.32, in the form used for Theorem 2.34 (finite-dimensional separation instead of Goldstine) | `GM.exists_norming` | Lattice/Dual |
 | Definitions 3.7, 3.10; Lemmas 3.8, 3.11, 3.12 (equimeasurability), 3.13 | `distrib`, `rearr`, `distrib_anti`, `distrib_eq_iSup`, `rearr_anti`, `distrib_rearr`, `thesis_lemma_3_13` | Rearrangement/Basic |
 | Basic duality `f*(t) ≤ s ↔ d_f(s) ≤ t`; layer cake for `ℝ≥0∞`-valued functions; `∫f* = ∫f` | `rearr_le_iff`, `lintegral_eq_lintegral_distrib`, `lintegral_rearr` | Rearrangement/Basic |

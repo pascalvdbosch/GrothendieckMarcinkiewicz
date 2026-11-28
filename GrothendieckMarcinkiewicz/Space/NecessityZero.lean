@@ -1,3 +1,4 @@
+import GrothendieckMarcinkiewicz.Lattice.Dini
 import GrothendieckMarcinkiewicz.Space.Necessity
 import GrothendieckMarcinkiewicz.Gauge.Profile
 import GrothendieckMarcinkiewicz.Space.Theorem55
@@ -417,7 +418,7 @@ theorem lowerGapAtZero_of_disjointWeaklyNull (hψ : IsGauge ψ)
 theorem thesis_theorem_5_5_i_necessity (hψ : IsGauge ψ)
     (hG : IsGrothendieck (MSp (μγ (ENNReal.ofReal γr)) ψ)) : ∃ s > 1, LowerGapAtZero ψ s :=
   lowerGapAtZero_of_disjointWeaklyNull hγr hψ
-    (disjointWeaklyNull_of_dualOrderContinuous (thesis_prop_2_22 hG))
+    (disjointWeaklyNull_of_dualOrderContinuous (thesis_prop_2_22_via_lemma_2_4 hG))
 
 /-- **Thesis, Theorem 5.5 (i)**: the characterization for finite `γ`. -/
 theorem thesis_theorem_5_5_i_iff

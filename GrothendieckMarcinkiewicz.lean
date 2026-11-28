@@ -15,6 +15,7 @@ import GrothendieckMarcinkiewicz.Space.Disjoint
 import GrothendieckMarcinkiewicz.Lattice.QuasiConvex
 import GrothendieckMarcinkiewicz.Lattice.Theorem27
 import GrothendieckMarcinkiewicz.Lattice.LSpace
+import GrothendieckMarcinkiewicz.Lattice.Dini
 import GrothendieckMarcinkiewicz.Lattice.PrincipalIdeal
 import GrothendieckMarcinkiewicz.Lattice.Kakutani
 import GrothendieckMarcinkiewicz.Lattice.FiniteBlock

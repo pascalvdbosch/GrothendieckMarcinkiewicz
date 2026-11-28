@@ -155,3 +155,22 @@ Work in `C(K)` after Kakutani (`thesis_theorem_2_14`, done), with the Riesz–Ma
      `h = (v_i - 1/4)⁺`, and set `Z_{m+1} = Z_m ∪ D_i`.
    - The selected `h`'s are disjoint, and each is charged at least `1/8` by its owner functional.
 3. Transfer back to `E` by `S⁻¹` and the inclusion `E_u → E`.
+
+### Stage 13 – the thesis's own proof route (requested 2026-11-28)
+
+Formalize the background statements and make the formal proofs use them as the thesis does,
+keeping the current proofs as alternatives (`*_via_*` names for the thesis route).
+
+1. Lemma 2.4 (Mazur) → Proposition 2.22. Done.
+2. Chapter 1: Lemmas 1.8–1.10, 1.14, Alaoglu 1.16 / Corollary 1.17 (Mathlib), Goldstine 1.22,
+   Theorem 1.23, Eberlein–Šmulian 1.15, Lemma 1.20, Gantmacher 1.19; then Theorem 1.27 along the
+   thesis and Lemma 1.30 from it.
+3. Chapter 2, measures:
+   - Definition 2.16, Lemma 2.17 (`ca(Σ)` is an L-space).
+   - Theorem 2.19, signed (`rca(K) ≅ C(K)'`), Corollary 2.20, Lemma 2.23.
+   - Theorem 2.13; Dunford–Pettis 2.26 and Corollary 2.29; Grothendieck's criterion 2.24.
+   - Then Proposition 2.33 along the thesis (keeping the extraction proof).
+4. Theorem 2.15 (Kakutani–Bohnenblust–Nakano), Theorem 1.31 (Grothendieck: `C(K)`, `K` Stonean).
+5. Chapter 3: Lemmas 3.2, 3.5, 3.9, 3.14, 3.20, 3.22, 3.23, Proposition 3.24, Theorem 3.25,
+   Lemma 3.26.
+6. Chapter 6: Lemmas 6.2, 6.5 (measure algebras), and Theorem 6.8 along the thesis.

@@ -425,7 +425,7 @@ omit hψ h0 in
 theorem thesis_theorem_5_5_ii_necessity (hψ : IsGauge ψ)
     (hG : IsGrothendieck (MSp (μγ ∞) ψ)) :
     ∃ s > 1, LowerGap ψ s :=
-  thesis_prop_5_3 hψ (disjointWeaklyNull_of_dualOrderContinuous (thesis_prop_2_22 hG))
+  thesis_prop_5_3 hψ (disjointWeaklyNull_of_dualOrderContinuous (thesis_prop_2_22_via_lemma_2_4 hG))
 
 omit hψ h0 in
 /-- **Thesis, Theorem 5.5 (ii)**: the characterization for `γ = ∞`. -/

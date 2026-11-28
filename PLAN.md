@@ -169,7 +169,8 @@ keeping the current proofs as alternatives (`*_via_*` names for the thesis route
 3. Chapter 2, measures:
    - Definition 2.16, Lemma 2.17 (`ca(Σ)` is an L-space).
    - Theorem 2.19, signed (`rca(K) ≅ C(K)'`), Corollary 2.20, Lemma 2.23.
-   - Theorem 2.13; Dunford–Pettis 2.26 and Corollary 2.29; Grothendieck's criterion 2.24.
+   - Theorem 2.13 (done, functional form), dual Banach lattice `LDual` (done), dual of `E_u` is an
+     L-space (done); Dunford–Pettis 2.26 and Corollary 2.29; Grothendieck's criterion 2.24.
    - Then Proposition 2.33 along the thesis (keeping the extraction proof).
 4. Theorem 2.15 (Kakutani–Bohnenblust–Nakano), Theorem 1.31 (Grothendieck: `C(K)`, `K` Stonean).
 5. Chapter 3: Lemmas 3.2, 3.5, 3.9, 3.14, 3.20, 3.22, 3.23, Proposition 3.24, Theorem 3.25,

@@ -58,7 +58,8 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Lemma 1.30** (from Theorem 1.27) | `GM.thesis_lemma_1_30` | Banach/Lemma130 |
 | Proposition 6.7 step 3: reduction of an arbitrary σ-finite space to standard Borel pushforwards | `MSp.isGrothendieck_of_standard` | Space/Theorem68General |
 | **Theorem 6.8** (both cases) and **Corollary 6.9**, every σ-finite measure space | `thesis_theorem_6_8_general`, `thesis_theorem_6_8_general_finite`, `thesis_corollary_6_9_general` | Space/Theorem68General |
-| **Theorem 5.5 (i), necessity** (repaired: localization at `0` with a singular symmetric functional and truncated copies in shrinking disjoint intervals) | `thesis_theorem_5_5_i_necessity`, `thesis_theorem_5_5_i_iff` | Space/Necessity55i |
+| Dyadic profile of a gauge (decreasing stand-in for `ψ'` with `∫₀ᵗ ≤ 2ψ(t)`, `∫₀^τ ≥ ψ(τ)/2`) | `GM.prof`, `lintegral_prof_le`, `le_lintegral_prof` | Gauge/Profile |
+| **Theorem 5.5 (i), necessity**, repaired and without symmetric functionals (translated profiles; convex combinations have norm `≥ 1/4`; Hahn–Banach separation) | `lowerGapAtZero_of_disjointWeaklyNull`, `thesis_theorem_5_5_i_necessity`, `thesis_theorem_5_5_i_iff` | Space/NecessityZero |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
@@ -71,7 +72,6 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 | Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
 | Theorem 2.7 (i) ⇔ (ii): dual order continuity ⇔ bounded disjoint sequences weakly null | `GM.Imported.Theorem27` | Theorem 5.1 |
 | Isomorphism theorem: measurable subsets of `ℝ` of equal measure are isomorphic mod null sets (Royden 15.12) | `GM.Imported.IsoTheorem` | Lemma 4.2, Prop 5.3 |
-| Singular symmetric functionals on `M_ψ(0,γ)`, `γ < ∞`, when (23) fails (Dodds–de Pagter–Semenov–Sukochev 1998, as recalled; not checked against the source) | `GM.Imported.SingularSymmetricFunctional` | Theorem 5.5 (i), necessity |
 | Theorem 1.27 (i) ⇔ (iii): Grothendieck ⇔ every operator into `c₀` weakly (sequentially) compact | `GM.Imported.Theorem127` | Lemma 1.30 |
 | Atomless σ-finite measures on standard Borel spaces are isomorphic to Lebesgue measure on an interval (Kechris 17.41; thesis Theorem 6.4) | `GM.Imported.IsoTheoremStd` | Theorem 6.8 |
 | Symmetric functionals on `M_ψ(0,∞)` when (20) fails ([19, Thm 3.4], as used in the thesis; wording not checked against the source) | `GM.Imported.SymmetricFunctional` | Prop 5.3 |

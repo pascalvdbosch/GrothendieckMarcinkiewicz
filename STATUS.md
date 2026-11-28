@@ -29,6 +29,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Definition 1.18, Lemma 1.20** (weak*-to-weak* continuous ⇔ adjoint; weak* continuous functionals on `F'` are evaluations), **Theorem 1.19 (Gantmacher)**: `T` weakly compact ⇔ `T'` weakly compact ⇔ `T'` weak*-to-weak continuous; weakly compact operators agree with the sequential notion | `GM.adj`, `thesis_lemma_1_20`, `exists_eq_eval_of_continuous`, `thesis_theorem_1_19`, `isWeaklyCompactOperator_iff` | Banach/Gantmacher |
 | **Theorem 1.27 (i) ⇔ (ii) ⇔ (iii), thesis proof** (Gantmacher, Lemma 1.20, Corollary 1.17, Eberlein–Šmulian, Lemma 1.10); `c₀` separable | `GM.thesis_theorem_1_27_via_gantmacher`, `c0_separableSpace` | Banach/Theorem127Thesis |
 | **Lemma 1.28, Corollary 1.29, Lemma 1.30, thesis proofs** (through Theorem 1.27 and the open mapping theorem) | `IsGrothendieck.of_surjective_via_theorem_1_27`, `of_retract_via_theorem_1_27`, `quotient_via_theorem_1_27`, `thesis_lemma_1_30_via_gantmacher` | Banach/Ch1Thesis |
+| **Lemma 1.25, set form** (weak* sequentially relatively compact ⇒ weakly relatively compact, via Eberlein–Šmulian and Lemma 1.10) | `GM.thesis_lemma_1_25_sets`, `tendsto_weak_of_isRelWeaklyCompact` | Banach/Ch1Thesis |
 | Definition 1.24, Lemma 1.25 | `GM.IsGrothendieck`, `isGrothendieck_iff_convergent` | Banach/Grothendieck |
 | Reflexive ⇒ Grothendieck | `IsReflexive.isGrothendieck` | Banach/Grothendieck |
 | Lemma 1.26 | `IsGrothendieck.weaklySeqComplete_dual` | Banach/Grothendieck |

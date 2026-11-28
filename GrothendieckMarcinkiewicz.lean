@@ -16,6 +16,7 @@ import GrothendieckMarcinkiewicz.Lattice.QuasiConvex
 import GrothendieckMarcinkiewicz.Lattice.Theorem27
 import GrothendieckMarcinkiewicz.Lattice.LSpace
 import GrothendieckMarcinkiewicz.Lattice.Theorem213
+import GrothendieckMarcinkiewicz.Lattice.DualLattice
 import GrothendieckMarcinkiewicz.Lattice.Dini
 import GrothendieckMarcinkiewicz.Lattice.PrincipalIdeal
 import GrothendieckMarcinkiewicz.Lattice.Kakutani

@@ -80,7 +80,7 @@ Requires Haagerup \(L^p\) and Kosaki interpolation, which do not exist in any pr
 `one-sided-classification.md`, `two-state-obstruction.md`, `interpolation.md`, `logarithmic-state-spaces.md`, `diffuse-state-obstruction.md`, `state-endpoint-factorization.md`, `noncommuting-density-changes.md`, `centralizer-perturbations.md`, `tolerance-scales.md` (operator parts).
 
 ### Stage 11 – removing imports
-The remaining explicit literature inputs in the current thesis build are Kühn’s sufficiency theorem and Proposition 2.33. Track the prerequisites of each separately. Consult the list in `STATUS.md` before extending this stage to operator-algebraic inputs.
+Kühn’s sufficiency theorem is the remaining explicit literature input in the thesis build. Proposition 2.33 is proved in `Lattice/Prop233.lean`. Consult `STATUS.md` before extending this stage to operator-algebraic inputs.
 
 ## Order and size estimate
 
@@ -107,9 +107,9 @@ lean/
 
 Goal: every numbered statement of the thesis proved, and no imported hypotheses.
 
-Remaining imports and the route to remove them (thesis route, dependencies first):
+Roadmap for the original imports and supporting statements (thesis route, dependencies first):
 
-1. **Proposition 2.33**:
+1. **Proposition 2.33** (proved by the extraction route below):
    - Definitions 2.9–2.10 (M-/L-spaces).
    - Lemma 2.12: the principal ideal with the order unit norm is an M-space.
    - Lemma 2.27 and Corollary 2.29: finitely disjoint normalized sets in L-spaces.

@@ -85,3 +85,14 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
   bounded `(xₙ)` is an element of `E''`; Grothendieck puts its values on the coordinate
   functionals in `c₀`, and a coordinatewise convergent bounded sequence in `c₀` converges weakly
   (gliding hump, without identifying `c₀'` with `ℓ¹`).
+
+## tolerance-scales.md, regular increments (G)
+
+- The proposition under (G) is proved for the summation estimate (4), which is what the abstract
+  theorem uses, through the pointwise criterion: the ratio bound (5) and the upper half of (G)
+  give (S) for `g_C` directly (no inverse of `V` is needed), and for unbounded `w` the upper half
+  gives a lower power estimate. Neither the Lipschitz bound on `w` nor property 2 is needed. For
+  bounded `w`, `g_C(s) ≤ R s` and the polygon bound `Σ bₖ min(t, 2⁻ᵏ) ≤ 3Φ(t)` suffice.
+- The power-comparable corollary's claim that `ψ(u²) ≤ c₂ψ(u)` gives a lower power estimate for
+  every `α < 1` holds with a uniform constant on all of `(0, 1]`: it is the upper half of (G) with
+  `w(u) = u`, and the region near `u = 0` costs only the factor `ψ(e^{-U})/ψ(1)`.

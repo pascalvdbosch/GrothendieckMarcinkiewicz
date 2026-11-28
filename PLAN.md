@@ -164,7 +164,8 @@ keeping the current proofs as alternatives (`*_via_*` names for the thesis route
 1. Lemma 2.4 (Mazur) → Proposition 2.22. Done.
 2. Chapter 1: Lemmas 1.8–1.10, 1.14, Alaoglu 1.16 / Corollary 1.17 (Mathlib), Goldstine 1.22,
    Theorem 1.23, Eberlein–Šmulian 1.15, Lemma 1.20, Gantmacher 1.19; then Theorem 1.27 along the
-   thesis and Lemma 1.30 from it.
+   thesis and Lemma 1.30 from it. Done (2026-11-28), also Lemma 1.28 / Corollary 1.29 via 1.27.
+   Remaining in chapter 1: Lemma 1.25 in its compact-set form, Theorem 1.31 (item 4).
 3. Chapter 2, measures:
    - Definition 2.16, Lemma 2.17 (`ca(Σ)` is an L-space).
    - Theorem 2.19, signed (`rca(K) ≅ C(K)'`), Corollary 2.20, Lemma 2.23.

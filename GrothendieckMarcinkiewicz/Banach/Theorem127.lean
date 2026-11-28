@@ -199,13 +199,14 @@ theorem c0_weak_tendsto_zero {z : ℕ → C₀} {M : ℝ} (hM : ∀ k, ‖z k‖
 
 /-! ### A Helly-type approximation in the bidual -/
 
-/-- An element of `E''` is approximated on finitely many functionals by an element of the ball
-of radius `‖Φ‖ + 1`. -/
-theorem exists_approx_bidual {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (Φ : StrongDual ℝ (StrongDual ℝ E)) (f : ℕ → StrongDual ℝ E) (A : Finset ℕ) {η : ℝ}
-    (hη : 0 < η) : ∃ x : E, ‖x‖ ≤ ‖Φ‖ + 1 ∧ ∀ n ∈ A, |f n x - Φ (f n)| < η := by
-  set r := ‖Φ‖ + 1
-  have hr : 0 < r := by positivity
+/-- **Helly's approximation.** An element of `E''` is approximated on finitely many functionals by
+an element of the ball of any radius `r > ‖Φ‖`. -/
+theorem exists_approx_bidual_gen {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {ι : Type*} (Φ : StrongDual ℝ (StrongDual ℝ E)) (f : ι → StrongDual ℝ E) (A : Finset ι)
+    {η : ℝ} (hη : 0 < η) {r : ℝ} (hrΦ : ‖Φ‖ < r) :
+    ∃ x : E, ‖x‖ ≤ r ∧ ∀ n ∈ A, |f n x - Φ (f n)| < η := by
+  classical
+  have hr : 0 < r := (norm_nonneg Φ).trans_lt hrΦ
   let L : E →L[ℝ] (A → ℝ) := ContinuousLinearMap.pi fun n : A => f n
   set t : Set (A → ℝ) := L '' Metric.closedBall 0 r
   set s : Set (A → ℝ) := {y | ∀ n : A, |y n - Φ (f n)| < η}
@@ -281,14 +282,21 @@ theorem exists_approx_bidual {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   have hG0 : ‖G‖ = 0 := by
     rw [le_div_iff₀ hr] at hGn
     have : ‖G‖ * (r - ‖Φ‖) ≤ 0 := by nlinarith
-    have hr' : r - ‖Φ‖ = 1 := by simp [r]
-    rw [hr', mul_one] at this
-    exact le_antisymm this (norm_nonneg _)
+    refine le_antisymm ?_ (norm_nonneg _)
+    by_contra h; push Not at h
+    nlinarith [mul_pos h (sub_pos.2 hrΦ)]
   have hG' : G = 0 := norm_eq_zero.1 hG0
   have h0 : u ≤ G 0 := hgt _ ⟨0, by simp [hr.le], rfl⟩
   rw [hG', map_zero] at hlt
   rw [map_zero] at h0
   linarith
+
+/-- An element of `E''` is approximated on finitely many functionals by an element of the ball
+of radius `‖Φ‖ + 1`. -/
+theorem exists_approx_bidual {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (Φ : StrongDual ℝ (StrongDual ℝ E)) (f : ℕ → StrongDual ℝ E) (A : Finset ℕ) {η : ℝ}
+    (hη : 0 < η) : ∃ x : E, ‖x‖ ≤ ‖Φ‖ + 1 ∧ ∀ n ∈ A, |f n x - Φ (f n)| < η :=
+  exists_approx_bidual_gen Φ f A hη (lt_add_one _)
 
 /-! ### (iii) ⇒ (i) -/
 

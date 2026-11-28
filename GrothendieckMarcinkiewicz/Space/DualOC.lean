@@ -27,8 +27,8 @@ theorem MSp.disjointWeaklyNull (hψ : IsGauge ψ) (hgap : ∃ s > 1, LowerGap ψ
   exact MSp.norm_add_le_of_disjoint hψ (by linarith) hgap' huv
 
 /-- **Thesis, Theorem 5.1** (for every s-finite measure space), using Theorem 2.7. -/
-theorem MSp.dualOrderContinuous (h27 : Imported.Theorem27 (MSp μ ψ)) (hψ : IsGauge ψ)
+theorem MSp.dualOrderContinuous (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : DualOrderContinuous (MSp μ ψ) :=
-  h27.2 (MSp.disjointWeaklyNull hψ hgap)
+  dualOrderContinuous_of_disjointWeaklyNull (MSp.disjointWeaklyNull hψ hgap)
 
 end GM

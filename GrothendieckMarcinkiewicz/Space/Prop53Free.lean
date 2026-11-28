@@ -423,21 +423,20 @@ theorem thesis_prop_5_3 (hψ : IsGauge ψ) (hD : DisjointWeaklyNull (MSp (μγ �
 omit hψ h0 in
 /-- **Thesis, Theorem 5.5 (ii), necessity.** -/
 theorem thesis_theorem_5_5_ii_necessity (hψ : IsGauge ψ)
-    (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) (hG : IsGrothendieck (MSp (μγ ∞) ψ)) :
+    (hG : IsGrothendieck (MSp (μγ ∞) ψ)) :
     ∃ s > 1, LowerGap ψ s :=
-  thesis_prop_5_3 hψ (h27.1 (thesis_prop_2_22 hG))
+  thesis_prop_5_3 hψ (disjointWeaklyNull_of_dualOrderContinuous (thesis_prop_2_22 hG))
 
 omit hψ h0 in
 /-- **Thesis, Theorem 5.5 (ii)**: the characterization for `γ = ∞`. -/
 theorem thesis_theorem_5_5_ii_iff (hψ : IsGauge ψ)
-    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) (h233 : Imported.Prop233 (MSp (μγ ∞) ψ))
-    (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) :
+    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) (h233 : Imported.Prop233 (MSp (μγ ∞) ψ)) :
     IsGrothendieck (MSp (μγ ∞) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s ∧ LowerGapAtTop ψ s := by
   constructor
   · intro hG
-    obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity hψ h27 hG
+    obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity hψ hG
     exact ⟨s, hs, (hψ.thesis_lemma_3_32 hs).1 h⟩
   · rintro ⟨s, hs, h0, htop⟩
-    exact thesis_theorem_5_5_ii hK h233 h27 hψ hs h0 htop
+    exact thesis_theorem_5_5_ii hK h233 hψ hs h0 htop
 
 end GM

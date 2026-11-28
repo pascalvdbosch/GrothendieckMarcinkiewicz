@@ -415,20 +415,19 @@ theorem lowerGapAtZero_of_disjointWeaklyNull (hψ : IsGauge ψ)
 
 /-- **Thesis, Theorem 5.5 (i), necessity**, without symmetric functionals. -/
 theorem thesis_theorem_5_5_i_necessity (hψ : IsGauge ψ)
-    (h27 : Imported.Theorem27 (MSp (μγ (ENNReal.ofReal γr)) ψ))
     (hG : IsGrothendieck (MSp (μγ (ENNReal.ofReal γr)) ψ)) : ∃ s > 1, LowerGapAtZero ψ s :=
-  lowerGapAtZero_of_disjointWeaklyNull hγr hψ (h27.1 (thesis_prop_2_22 hG))
+  lowerGapAtZero_of_disjointWeaklyNull hγr hψ
+    (disjointWeaklyNull_of_dualOrderContinuous (thesis_prop_2_22 hG))
 
 /-- **Thesis, Theorem 5.5 (i)**: the characterization for finite `γ`. -/
 theorem thesis_theorem_5_5_i_iff
     (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (h233 : Imported.Prop233 (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
-    (h27' : Imported.Theorem27 (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
-    (h27 : Imported.Theorem27 (MSp (μγ (ENNReal.ofReal γr)) ψ)) (hψ : IsGauge ψ) :
+    (hψ : IsGauge ψ) :
     IsGrothendieck (MSp (μγ (ENNReal.ofReal γr)) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s := by
   constructor
-  · exact thesis_theorem_5_5_i_necessity hγr hψ h27
+  · exact thesis_theorem_5_5_i_necessity hγr hψ
   · rintro ⟨s, hs, h0⟩
-    exact thesis_theorem_5_5_i hγr hK h233 h27' hψ hs h0
+    exact thesis_theorem_5_5_i hγr hK h233 hψ hs h0
 
 end GM

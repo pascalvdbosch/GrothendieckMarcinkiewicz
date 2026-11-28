@@ -13,6 +13,7 @@ import GrothendieckMarcinkiewicz.Space.Complete
 import GrothendieckMarcinkiewicz.Space.Interpolation
 import GrothendieckMarcinkiewicz.Space.Disjoint
 import GrothendieckMarcinkiewicz.Lattice.QuasiConvex
+import GrothendieckMarcinkiewicz.Lattice.Theorem27
 import GrothendieckMarcinkiewicz.Space.DualOC
 import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Space.Composition

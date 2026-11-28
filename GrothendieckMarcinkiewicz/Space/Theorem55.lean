@@ -286,7 +286,7 @@ Marcinkiewicz space `M_ψ(0, γ)` is Grothendieck. Imported: the isomorphism the
 of `ℝ`, Kühn's theorem, Proposition 2.33, and Theorem 2.7. -/
 theorem thesis_theorem_5_5_sufficiency
     (hK : Imported.KuehnSufficiency (MSp (μγ γ) ψ)) (h233 : Imported.Prop233 (MSp (μγ γ) ψ))
-    (h27 : Imported.Theorem27 (MSp (μγ γ) ψ)) (hψ : IsGauge ψ)
+    (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : IsGrothendieck (MSp (μγ γ) ψ) := by
   set G : Set (MSp (μγ γ) ψ →L[ℝ] MSp (μγ γ) ψ) := {T | ∃ e, T = MSp.compL e}
   set w₀ : MSp (μγ γ) ψ := (8 : ℝ) • u0 γ hψ hgap
@@ -298,7 +298,7 @@ theorem thesis_theorem_5_5_sufficiency
     rw [h1, h0, Pi.smul_apply, h2, smul_eq_mul]
     exact mul_nonneg (by norm_num) (div_nonneg (hψ.pos ht.2).le ht.2.le)
   refine thesis_theorem_2_34 hK h233 MSp.countableInterpolation
-    (MSp.dualOrderContinuous h27 hψ hgap) G ?_ ?_ w₀ hw₀ ?_ ?_
+    (MSp.dualOrderContinuous hψ hgap) G ?_ ?_ w₀ hw₀ ?_ ?_
   · rintro T ⟨e, rfl⟩ x hx; exact MSp.compL_nonneg e hx
   · rintro T ⟨e, rfl⟩ f g - - hfg
     exact fDisjoint_comp_of_inverse (MSp.compL e) (MSp.compL e.symm)

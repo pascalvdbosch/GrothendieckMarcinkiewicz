@@ -64,6 +64,8 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Royden's isomorphism theorem for subsets of `(0,∞)`** (distribution map, generalized inverse; replaces the former import) | `GM.isoTheorem_pos`, `isoTgt`, `AEIso.trans` | Measure/Royden |
 | Isomorphism theorem on the line: an atomless measure on `(0,∞)`, finite on each `(-∞,x]`, is isomorphic to Lebesgue measure on `[0, ν(ℝ))` (cumulative function and its generalized inverse) | `GM.isoCum` | Measure/RoydenGeneral |
 | **Thesis Theorem 6.4** (point-map form; Kechris 17.41): a nonempty standard Borel space with an atomless σ-finite measure is isomorphic to `(0, ρ(Z))`; replaces the former import `IsoTheoremStd` | `GM.isoTheoremStd` | Measure/IsoStd |
+| **Theorem 2.7 (i) ⇔ (ii)**: dual order continuity ⇔ bounded disjoint sequences weakly null (restriction of functionals to ideals; disjointification); replaces the former import | `GM.thesis_theorem_2_7`, `idealFun`, `exists_pos_sub` | Lattice/Theorem27 |
+| Scalar compatibility of the order (`c ≥ 0`, `x ≥ 0` ⇒ `c x ≥ 0`), derived from the closed cone | `GM.smul_nonneg_of_nonneg` | Lattice/Theorem27 |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
@@ -74,7 +76,6 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 |---|---|---|
 | Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
 | Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
-| Theorem 2.7 (i) ⇔ (ii): dual order continuity ⇔ bounded disjoint sequences weakly null | `GM.Imported.Theorem27` | Theorem 5.1 |
 | Theorem 1.27 (i) ⇔ (iii): Grothendieck ⇔ every operator into `c₀` weakly (sequentially) compact | `GM.Imported.Theorem127` | Lemma 1.30 |
 
 ## Deviations from the thesis

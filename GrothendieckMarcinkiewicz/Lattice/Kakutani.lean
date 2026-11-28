@@ -311,4 +311,116 @@ theorem exists_latHom_eq_norm {y : F} (hy : 0 ≤ y) (hy0 : y ≠ 0) :
     exact (mem_extremePoints.1 hh).2 x₁ ⟨hx₁, h1⟩ x₂ ⟨hx₂, h2⟩ ⟨a, b, ha, hb, hab, hcomb⟩
   exact ⟨h, isLatHom_of_extreme hunit hhS, hh.1.2⟩
 
+/-! ### The representation `F ≅ C(K)` -/
+
+omit hunit in
+/-- The representation `x ↦ (h ↦ h x)` on `K`. -/
+noncomputable def kakS (e : F) (x : F) : C(latHomSet e, ℝ) :=
+  ⟨fun h => (h : WeakDual ℝ F) x, (WeakDual.eval_continuous x).comp continuous_subtype_val⟩
+
+omit hunit in
+@[simp] theorem kakS_apply (x : F) (h : latHomSet e) : kakS e x h = (h : WeakDual ℝ F) x := rfl
+
+omit hunit in
+/-- The representation as a linear map. -/
+noncomputable def kakL (e : F) : F →ₗ[ℝ] C(latHomSet e, ℝ) where
+  toFun := kakS e
+  map_add' x y := by ext h; simp
+  map_smul' c x := by ext h; simp
+
+omit hunit in
+theorem kakS_sup (a b : F) : kakS e (a ⊔ b) = kakS e a ⊔ kakS e b := by
+  ext h; simp only [kakS_apply, ContinuousMap.sup_apply]; exact h.2.2 a b
+
+omit hunit in
+theorem kakS_inf (a b : F) : kakS e (a ⊓ b) = kakS e a ⊓ kakS e b := by
+  have h1 : a ⊓ b = -((-a) ⊔ (-b)) := by rw [neg_sup, neg_neg, neg_neg]
+  have h2 : kakS e (-a) = -kakS e a := (kakL e).map_neg a
+  have h3 : kakS e (-b) = -kakS e b := (kakL e).map_neg b
+  rw [h1, show kakS e (-((-a) ⊔ (-b))) = -kakS e ((-a) ⊔ (-b)) from (kakL e).map_neg _,
+    kakS_sup, h2, h3, neg_sup, neg_neg, neg_neg]
+
+omit hunit in
+theorem kakS_unit : kakS e e = 1 := by
+  ext h; simp only [kakS_apply, ContinuousMap.one_apply]; exact h.2.1.2
+
+theorem compactSpace_latHomSet : CompactSpace (latHomSet e) :=
+  isCompact_iff_compactSpace.1 (isCompact_latHomSet hunit)
+
+section Representation
+
+variable [CompactSpace (latHomSet e)]
+
+omit hunit in
+theorem latHom_abs (h : latHomSet e) (x : F) : (h : WeakDual ℝ F) |x| = |(h : WeakDual ℝ F) x| := by
+  show (h : WeakDual ℝ F) (x ⊔ -x) = _
+  rw [h.2.2, map_neg]; rfl
+
+/-- The representation is isometric. -/
+theorem norm_kakS (x : F) : ‖kakS e x‖ = ‖x‖ := by
+  apply le_antisymm
+  · refine (ContinuousMap.norm_le _ (norm_nonneg x)).2 fun h => ?_
+    rw [kakS_apply, Real.norm_eq_abs]
+    exact state_abs_le hunit h.2.1 x
+  · rcases eq_or_ne x 0 with rfl | hx
+    · simp
+    obtain ⟨h, hh, hhy⟩ := exists_latHom_eq_norm hunit (abs_nonneg x) (by
+      intro h0; exact hx (by
+        have hp : x⁺ = 0 := le_antisymm ((posPart_le_abs' x).trans h0.le) (posPart_nonneg x)
+        have hn : x⁻ = 0 := le_antisymm ((negPart_le_abs' x).trans h0.le) (negPart_nonneg x)
+        rw [← posPart_sub_negPart x, hp, hn, sub_zero]))
+    have := (kakS e x).norm_coe_le_norm ⟨h, hh⟩
+    rw [kakS_apply, Real.norm_eq_abs, ← latHom_abs ⟨h, hh⟩ x] at this
+    rw [norm_abs_eq_norm] at hhy
+    simpa [hhy] using this
+
+/-- The range separates points strongly. -/
+theorem kakS_separates : (range (kakS e)).SeparatesPointsStrongly := by
+  intro v x y
+  by_cases hxy : x = y
+  · subst hxy
+    refine ⟨kakS e (v x • e), ⟨_, rfl⟩, ?_, ?_⟩ <;>
+      simp only [kakS_apply, map_smul, smul_eq_mul, x.2.1.2, mul_one]
+  have hne : (x : WeakDual ℝ F) ≠ (y : WeakDual ℝ F) := fun h => hxy (Subtype.ext h)
+  obtain ⟨z, hz⟩ := DFunLike.ne_iff.1 hne
+  have hd : (x : WeakDual ℝ F) z - (y : WeakDual ℝ F) z ≠ 0 := sub_ne_zero.2 hz
+  set α := (v x - v y) / ((x : WeakDual ℝ F) z - (y : WeakDual ℝ F) z)
+  set β := v x - α * (x : WeakDual ℝ F) z
+  refine ⟨kakS e (α • z + β • e), ⟨_, rfl⟩, ?_, ?_⟩
+  · simp only [kakS_apply, map_add, map_smul, smul_eq_mul, x.2.1.2, mul_one, β]; ring
+  · simp only [kakS_apply, map_add, map_smul, smul_eq_mul, y.2.1.2, mul_one, β, α]
+    field_simp
+    ring
+
+/-- The representation is onto. -/
+theorem kakS_surjective [CompleteSpace F] : Function.Surjective (kakS e) := by
+  have hisom : Isometry (kakL e) :=
+    AddMonoidHomClass.isometry_of_norm (kakL e) fun x => norm_kakS hunit x
+  have hclosed : IsClosed (range (kakS e)) := hisom.isClosedEmbedding.isClosed_range
+  have hdense := ContinuousMap.sublattice_closure_eq_top (range (kakS e)) ⟨_, ⟨0, rfl⟩⟩
+    (by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩; exact ⟨a ⊓ b, kakS_inf a b⟩)
+    (by rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩; exact ⟨a ⊔ b, kakS_sup a b⟩)
+    (kakS_separates hunit)
+  rw [hclosed.closure_eq] at hdense
+  intro f
+  have : f ∈ range (kakS e) := by rw [hdense]; trivial
+  exact this
+
+end Representation
+
 end GM
+
+universe uF
+
+/-- **Thesis, Theorem 2.14 (Kakutani).** An M-space `F` with order unit `e` and the order unit
+norm (`‖x‖ ≤ 1 ↔ |x| ≤ e`) is isometrically lattice isomorphic to `C(K)` for a compact Hausdorff
+space `K`, with `e ↦ 1`. -/
+theorem GM.thesis_theorem_2_14 {F : Type uF} [NormedAddCommGroup F] [Lattice F]
+    [IsOrderedAddMonoid F] [HasSolidNorm F] [NormedSpace ℝ F] [CompleteSpace F] {e : F}
+    (hunit : ∀ x : F, ‖x‖ ≤ 1 ↔ |x| ≤ e) :
+    ∃ (K : Type uF) (_ : TopologicalSpace K) (_ : CompactSpace K) (_ : T2Space K)
+      (S : F →ₗ[ℝ] C(K, ℝ)), (∀ x, ‖S x‖ = ‖x‖) ∧ (∀ a b, S (a ⊔ b) = S a ⊔ S b) ∧
+        S e = 1 ∧ Function.Surjective S := by
+  haveI := GM.compactSpace_latHomSet hunit
+  exact ⟨GM.latHomSet e, inferInstance, inferInstance, inferInstance, GM.kakL e,
+    GM.norm_kakS hunit, GM.kakS_sup, GM.kakS_unit, GM.kakS_surjective hunit⟩

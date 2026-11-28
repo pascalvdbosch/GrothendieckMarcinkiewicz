@@ -40,6 +40,7 @@ import GrothendieckMarcinkiewicz.Banach.Reflexive
 import GrothendieckMarcinkiewicz.Banach.EberleinSmulian
 import GrothendieckMarcinkiewicz.Banach.Gantmacher
 import GrothendieckMarcinkiewicz.Banach.Theorem127Thesis
+import GrothendieckMarcinkiewicz.Banach.Ch1Thesis
 import GrothendieckMarcinkiewicz.Banach.Lemma130
 import GrothendieckMarcinkiewicz.Banach.L1
 import GrothendieckMarcinkiewicz.Space.Theorem68General

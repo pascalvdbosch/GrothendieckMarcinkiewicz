@@ -210,4 +210,124 @@ theorem extraction_step (ψ : ℕ → StrongDual ℝ C(X, ℝ)) (hpos : ∀ n, I
   · calc νρ.real (D t) ≤ 1 / (L : ℝ) := ht
       _ = (1 / 2) ^ (k + 4) := by simp [L, one_div, inv_pow]
 
+/-- **Infinite disjoint extraction in `C(X)`.** A finitely disjoint sequence of positive
+functionals with `ψ_n(1) = 1` has a subsequence `ψ_{σ m}` and pairwise disjoint `h_m ∈ [0, 1]`
+with `ψ_{σ m}(h_m) ≥ 1/8`. -/
+theorem exists_disjoint_extraction (ψ : ℕ → StrongDual ℝ C(X, ℝ)) (hpos : ∀ n, IsPosFun (ψ n))
+    (hone : ∀ n, ψ n 1 = 1) (hfd : FinitelyDisjoint ψ) :
+    ∃ (σ : ℕ → ℕ) (h : ℕ → C(X, ℝ)), StrictMono σ ∧ (∀ m x, 0 ≤ h m x ∧ h m x ≤ 1) ∧
+      (∀ i j, i ≠ j → h i ⊓ h j = 0) ∧ ∀ m, 1 / 8 ≤ ψ (σ m) (h m) := by
+  classical
+  -- blocks
+  choose P hPcard hPdis using fun j : ℕ => hfd (j + 1)
+  -- measures of the `ψ n`
+  choose μ hμfin hμreg hμrep using fun n => exists_regular_rep (ψ n) (hpos n)
+  haveI : ∀ n, IsFiniteMeasure (μ n) := hμfin
+  have hμ1 : ∀ n, (μ n).real univ = 1 := fun n => by
+    have := hμrep n 1
+    rw [hone] at this
+    rw [this]
+    show (μ n).real univ = ∫ _x, (1 : ℝ) ∂μ n
+    rw [integral_const, smul_eq_mul, mul_one]
+  -- block averages and their ultralimit
+  set ρseq : ℕ → StrongDual ℝ C(X, ℝ) := fun j => (1 / ((j : ℝ) + 1)) • ∑ i ∈ P j, ψ i
+  have hρseq : ∀ j f, ρseq j f = (1 / ((j : ℝ) + 1)) * ∑ i ∈ P j, ψ i f := fun j f => by
+    simp [ρseq]
+  have hρb : ∀ j f, |ρseq j f| ≤ 1 * ‖f‖ := by
+    intro j f
+    rw [hρseq, abs_mul, abs_of_pos (by positivity), one_mul]
+    have hj : (0 : ℝ) < (j : ℝ) + 1 := by positivity
+    calc 1 / ((j : ℝ) + 1) * |∑ i ∈ P j, ψ i f|
+        ≤ 1 / ((j : ℝ) + 1) * ∑ i ∈ P j, |ψ i f| := by
+          gcongr; exact Finset.abs_sum_le_sum_abs _ _
+      _ ≤ 1 / ((j : ℝ) + 1) * ∑ _i ∈ P j, ‖f‖ := by
+          gcongr with i _; exact abs_apply_le_of_pos (hpos i) (hone i) f
+      _ = ‖f‖ := by
+          rw [Finset.sum_const, hPcard, nsmul_eq_mul]; push_cast; field_simp
+  obtain ⟨ρ, hρ⟩ := exists_weakStar_ultralimit ρseq hρb
+  have hρ' : ∀ f, Tendsto (fun j : ℕ => (1 / ((j : ℝ) + 1)) * ∑ i ∈ P j, ψ i f)
+      (hyperfilter ℕ : Filter ℕ) (𝓝 (ρ f)) := fun f => by
+    have := hρ f; simp only [hρseq] at this; exact this
+  have hρpos : IsPosFun ρ := fun f hf =>
+    ge_of_tendsto (hρ' f) (Eventually.of_forall fun j => mul_nonneg (by positivity)
+      (Finset.sum_nonneg fun i _ => hpos i f hf))
+  have hρ1 : ρ 1 = 1 := by
+    refine tendsto_nhds_unique (hρ' 1) (tendsto_const_nhds.congr fun j => ?_)
+    simp only [hone, Finset.sum_const, hPcard, nsmul_eq_mul, mul_one]
+    push_cast; field_simp
+  obtain ⟨νρ, hνfin, hνreg, hνrep⟩ := exists_regular_rep ρ hρpos
+  haveI := hνfin
+  have hν1 : νρ.real univ = 1 := by
+    have := hνrep 1
+    rw [hρ1] at this
+    rw [this]
+    show νρ.real univ = ∫ _x, (1 : ℝ) ∂νρ
+    rw [integral_const, smul_eq_mul, mul_one]
+  -- the step as a total function
+  have step : ∀ (Z : Set X) (M k : ℕ), ∃ (n : ℕ) (h : C(X, ℝ)) (D : Set X),
+      (IsClosed Z ∧ νρ.real Z ≤ 1 / 8) → (M ≤ n ∧ IsClosed D ∧ (∀ x, 0 ≤ h x ∧ h x ≤ 1) ∧
+        1 / 8 ≤ ψ n h ∧ (∀ x ∈ Z, h x = 0) ∧ (∀ x, 0 < h x → x ∈ D) ∧ Disjoint D Z ∧
+        νρ.real D ≤ (1 / 2) ^ (k + 4)) := by
+    intro Z M k
+    by_cases hZ : IsClosed Z ∧ νρ.real Z ≤ 1 / 8
+    · obtain ⟨n, hn, h, D, hD⟩ := extraction_step ψ hpos μ hμreg hμrep hμ1 P hPcard hPdis ρ hρ'
+        νρ hνreg hνrep hν1 hZ.1 hZ.2 M k
+      exact ⟨n, h, D, fun _ => ⟨hn, hD⟩⟩
+    · exact ⟨0, 0, ∅, fun h => absurd h hZ⟩
+  choose nf hf Df hprop using step
+  set seq : ℕ → Set X × ℕ := fun m =>
+    Nat.rec ((∅ : Set X), 0) (fun m p => (p.1 ∪ Df p.1 p.2 m, nf p.1 p.2 m + 1)) m
+  have hseq0 : seq 0 = (∅, 0) := rfl
+  have hseqs : ∀ m, seq (m + 1) =
+      ((seq m).1 ∪ Df (seq m).1 (seq m).2 m, nf (seq m).1 (seq m).2 m + 1) := fun m => rfl
+  have hinv : ∀ m, IsClosed (seq m).1 ∧ νρ.real (seq m).1 ≤ 1 / 8 - (1 / 2) ^ (m + 3) := by
+    intro m
+    induction m with
+    | zero => rw [hseq0]; simp only [isClosed_empty, measureReal_empty, true_and]; norm_num
+    | succ m ih =>
+      have hZ : IsClosed (seq m).1 ∧ νρ.real (seq m).1 ≤ 1 / 8 :=
+        ⟨ih.1, ih.2.trans (by linarith [pow_pos (by norm_num : (0 : ℝ) < 1 / 2) (m + 3)])⟩
+      have hp := hprop (seq m).1 (seq m).2 m hZ
+      rw [hseqs]
+      refine ⟨ih.1.union hp.2.1, ?_⟩
+      have h1 := measureReal_union_le (μ := νρ) (seq m).1 (Df (seq m).1 (seq m).2 m)
+      have h2 : (1 / 2 : ℝ) ^ (m + 3) = 2 * (1 / 2) ^ (m + 1 + 3) := by ring
+      have h3 := hp.2.2.2.2.2.2.2
+      have h4 : (1 / 2 : ℝ) ^ (m + 4) = (1 / 2) ^ (m + 1 + 3) := by ring_nf
+      linarith
+  have hZ : ∀ m, IsClosed (seq m).1 ∧ νρ.real (seq m).1 ≤ 1 / 8 := fun m =>
+    ⟨(hinv m).1, (hinv m).2.trans (by linarith [pow_pos (by norm_num : (0 : ℝ) < 1 / 2) (m + 3)])⟩
+  set σ : ℕ → ℕ := fun m => nf (seq m).1 (seq m).2 m
+  set H : ℕ → C(X, ℝ) := fun m => hf (seq m).1 (seq m).2 m
+  set D : ℕ → Set X := fun m => Df (seq m).1 (seq m).2 m
+  have hP := fun m => hprop (seq m).1 (seq m).2 m (hZ m)
+  have hσ : StrictMono σ := strictMono_nat_of_lt_succ fun m => by
+    have h1 : (seq (m + 1)).2 ≤ σ (m + 1) := (hP (m + 1)).1
+    have h2 : (seq (m + 1)).2 = σ m + 1 := by rw [hseqs]
+    omega
+  have hZmono : Monotone fun m => (seq m).1 := monotone_nat_of_le_succ fun m => by
+    show (seq m).1 ⊆ (seq (m + 1)).1
+    rw [hseqs]; exact Set.subset_union_left
+  have hDZ : ∀ m m', m < m' → D m ⊆ (seq m').1 := fun m m' hmm' => by
+    refine subset_trans ?_ (hZmono (Nat.succ_le_of_lt hmm'))
+    show Df (seq m).1 (seq m).2 m ⊆ (seq (m + 1)).1
+    rw [hseqs]; exact Set.subset_union_right
+  refine ⟨σ, H, hσ, fun m x => (hP m).2.2.1 x, fun i j hij => ?_, fun m => (hP m).2.2.2.1⟩
+  have key : ∀ a b, a < b → ∀ x, H a x = 0 ∨ H b x = 0 := by
+    intro a b hab x
+    by_cases hx : 0 < H a x
+    · right
+      exact (hP b).2.2.2.2.1 x (hDZ a b hab ((hP a).2.2.2.2.2.1 x hx))
+    · left
+      exact le_antisymm (not_lt.1 hx) ((hP a).2.2.1 x).1
+  ext x
+  simp only [ContinuousMap.inf_apply, ContinuousMap.zero_apply]
+  rcases Nat.lt_or_gt_of_ne hij with h | h
+  · rcases key i j h x with h' | h'
+    · rw [h', min_eq_left ((hP j).2.2.1 x).1]
+    · rw [h', min_eq_right ((hP i).2.2.1 x).1]
+  · rcases key j i h x with h' | h'
+    · rw [h', min_eq_right ((hP i).2.2.1 x).1]
+    · rw [h', min_eq_left ((hP j).2.2.1 x).1]
+
 end GM

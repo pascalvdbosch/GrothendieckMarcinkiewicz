@@ -76,6 +76,9 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Thesis Theorem 6.4** (point-map form; Kechris 17.41): a nonempty standard Borel space with an atomless σ-finite measure is isomorphic to `(0, ρ(Z))`; replaces the former import `IsoTheoremStd` | `GM.isoTheoremStd` | Measure/IsoStd |
 | **Theorem 2.7 (i) ⇔ (ii)**: dual order continuity ⇔ bounded disjoint sequences weakly null (restriction of functionals to ideals; disjointification); replaces the former import | `GM.thesis_theorem_2_7`, `idealFun`, `exists_pos_sub` | Lattice/Theorem27 |
 | Scalar compatibility of the order (`c ≥ 0`, `x ≥ 0` ⇒ `c x ≥ 0`), derived from the closed cone | `GM.smul_nonneg_of_nonneg` | Lattice/Theorem27 |
+| Definitions 2.9, 2.10 (M-/L-spaces); `|x + y| = |x| + |y|` for disjoint `x, y`; `|c x| = |c| |x|` | `GM.IsMSpace`, `IsLSpace`, `abs_add_of_disjoint`, `abs_smul'`, `abs_sum_smul_of_disjoint` | Lattice/LSpace |
+| **Lemma 2.27** (disjoint norm one elements of `[-u, u] + ε ball` in an L-space) | `GM.thesis_lemma_2_27` | Lattice/LSpace |
+| **Lemma 2.31** (bounded disjoint sequences: weakly convergent or `ℓ¹`-basic subsequence; Definition 2.30) | `GM.thesis_lemma_2_31`, `IsL1Basic` | Lattice/LSpace |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)

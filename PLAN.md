@@ -64,6 +64,8 @@ Concave gauges \(\psi\), dilation function \(M_\psi(s,t)\), lower and upper doub
 
 ### Stage 8 – finite-dimensional noncommutative theory
 Matrix algebras with a weighted trace; singular values; matrix Marcinkiewicz spaces.
+
+- Fixed tensor-power transitions. `Matrix/TensorTransition.lean` checks the scalar replication bounds and counts balanced blocks. The next finite piece is to connect those blocks and a fixed prefix to the shifted tensor eigenvalues. The later operator step is the contractive corner retraction and scaling identity.
 - `atomic-block-products.md` (finite blocks, rank-growth, diagonal equivalence).
 - The \(2\times2\) sharpness example in `noncommuting-density-changes.md`.
 - The finite corner statements of `spectral-corners.md`, `weighted-spectral-bands.md`, `clustered-spectra.md`, `matching-mass-stability.md`.
@@ -78,7 +80,7 @@ Requires Haagerup \(L^p\) and Kosaki interpolation, which do not exist in any pr
 `one-sided-classification.md`, `two-state-obstruction.md`, `interpolation.md`, `logarithmic-state-spaces.md`, `diffuse-state-obstruction.md`, `state-endpoint-factorization.md`, `noncommuting-density-changes.md`, `centralizer-perturbations.md`, `tolerance-scales.md` (operator parts).
 
 ### Stage 11 – removing imports
-Replace imported theorems by proofs, cheapest first: Eberlein–Šmulian, Dunford–Pettis, Kakutani representation, Grothendieck's \(C(K)\) theorem, Maharam, then the operator-algebraic inputs.
+The remaining explicit literature inputs in the current thesis build are Kühn’s sufficiency theorem and Proposition 2.33. Track the prerequisites of each separately. Consult the list in `STATUS.md` before extending this stage to operator-algebraic inputs.
 
 ## Order and size estimate
 
@@ -100,3 +102,35 @@ lean/
     Semifinite/ … State/ …       stages 9–10
     Imported/ …       named external theorems
 ```
+
+### Stage 12 – full self-containment of the thesis (requested 2026-11-28)
+
+Goal: every numbered statement of the thesis proved, and no imported hypotheses.
+
+Remaining imports and the route to remove them (thesis route, dependencies first):
+
+1. **Proposition 2.33**:
+   - Definitions 2.9–2.10 (M-/L-spaces).
+   - Lemma 2.12: the principal ideal with the order unit norm is an M-space.
+   - Lemma 2.27 and Corollary 2.29: finitely disjoint normalized sets in L-spaces.
+   - Theorem 2.13: duals of L- and M-spaces.
+   - Theorem 2.14: Kakutani's representation of M-spaces with unit as `C(K)`. Here `K` is the
+     space of unital lattice homomorphisms; uses Krein–Milman and the lattice Stone–Weierstrass
+     theorem from Mathlib.
+   - Theorem 2.19: Riesz–Markov–Kakutani for `C(K)`. Mathlib has the positive case (`RealRMK`);
+     the signed case goes through `idealFun`.
+   - Lemma 2.23, Theorem 2.26 (Dunford–Pettis), Theorem 2.24 (Grothendieck's criterion).
+2. **Theorem 2.21 (Kühn)**: no proof in the thesis.
+   - For the interpolation property: weak* null ⇒ absolute values weak* null.
+   - In a dual with order continuous norm: disjoint extraction (band projections in `E'`),
+     weak compactness of order intervals.
+3. **Background statements** the formal proofs bypassed:
+   - Chapter 1: Lemmas 1.6–1.10, 1.14, Theorem 1.15 (Eberlein–Šmulian), Corollary 1.17,
+     Theorem 1.19 (Gantmacher), Lemma 1.20, Theorem 1.22 (Goldstine), Theorem 1.23,
+     Theorem 1.31.
+   - Chapter 2: Lemma 2.31.
+   - Chapter 3: Lemma 3.5 and 3.9, Lemmas 3.14, 3.20, 3.22, 3.23, Proposition 3.24,
+     Theorem 3.25, Lemma 3.26.
+   - Chapter 6: Lemmas 6.2, 6.5.
+
+Order: 1 (bottom-up), then 2, then 3.

@@ -81,7 +81,7 @@ theorem measurable_profZ : Measurable (profZ ψ) :=
 theorem profZ_lt_top (x : ℝ) : profZ ψ x < ∞ := by
   rcases le_or_gt x 0 with hx | hx
   · rw [profZ_of_nonpos hx]; exact ENNReal.zero_lt_top
-  obtain ⟨K, hK⟩ := exists_pow_ge (ψ := ψ) x
+  obtain ⟨K, hK⟩ := exists_pow_ge x
   rw [profZ_eq ⟨hx, hK⟩]
   have h2 : (0:ℝ) < 2 ^ K := by positivity
   obtain ⟨m, hm⟩ := exists_cell h2 ⟨hx, hK⟩
@@ -89,13 +89,13 @@ theorem profZ_lt_top (x : ℝ) : profZ ψ x < ∞ := by
 
 theorem profZ_anti (hψ : IsGauge ψ) {x y : ℝ} (hx : 0 < x) (hxy : x ≤ y) :
     profZ ψ y ≤ profZ ψ x := by
-  obtain ⟨K, hK⟩ := exists_pow_ge (ψ := ψ) y
+  obtain ⟨K, hK⟩ := exists_pow_ge y
   rw [profZ_eq ⟨lt_of_lt_of_le hx hxy, hK⟩, profZ_eq ⟨hx, hxy.trans hK⟩]
   exact prof_anti hψ (by positivity) hx hxy
 
 theorem setLIntegral_profZ {t : ℝ} (ht : 0 < t) : ∃ K : ℕ, t ≤ (2:ℝ) ^ K ∧
     ∫⁻ x in Ioc 0 t, profZ ψ x = ∫⁻ x in Ioc 0 t, prof ψ ((2:ℝ) ^ K) x := by
-  obtain ⟨K, hK⟩ := exists_pow_ge (ψ := ψ) t
+  obtain ⟨K, hK⟩ := exists_pow_ge t
   exact ⟨K, hK, setLIntegral_congr_fun measurableSet_Ioc fun x hx =>
     profZ_eq ⟨hx.1, hx.2.trans hK⟩⟩
 
@@ -168,7 +168,7 @@ theorem sum_lintegral_rearr_le {X : Type*} [MeasurableSpace X] {μ : Measure X} 
     · push Not at hz
       rw [Finset.sum_eq_zero hz, zero_tsub]
       exact (Finset.sum_eq_zero fun j hj => by rw [hz j hj, zero_tsub]).symm
-  rw [lintegral_congr_ae hsplit, lintegral_finset_sum _ fun n _ => (hm n).sub_const c,
+  rw [lintegral_congr_ae hsplit, lintegral_finsetSum F fun n _ => (hm n).sub_const c,
     ENNReal.ofReal_mul (Nat.cast_nonneg _), ENNReal.ofReal_natCast, mul_assoc]
   rw [show (F.card : ℝ≥0∞) * (ENNReal.ofReal τ * c) = ∑ _n ∈ F, ENNReal.ofReal τ * c by
     rw [Finset.sum_const, nsmul_eq_mul], ← Finset.sum_add_distrib]
@@ -259,13 +259,13 @@ theorem le_lintegral_rearr_profEl {τ : ℝ} (hτ : 0 < τ) :
     ENNReal.ofReal (ψ τ / 2) ≤ ∫⁻ r in Ioc 0 τ,
       rearr (μγ ∞) (fun x => ‖((profEl hψ h0 : MSp (μγ ∞) ψ) : ℝ →ₘ[μγ ∞] ℝ) x‖ₑ) r := by
   rw [rearr_congr_ae (enorm_profEl hψ h0)]
+  have hsub : Ioc 0 τ ⊆ Iγ ∞ := fun x (hx : x ∈ Ioc 0 τ) =>
+    (⟨ENNReal.ofReal_lt_top, hx.1⟩ : x ∈ Iγ ∞)
   have hS : (μγ ∞) (Ioc 0 τ) = ENNReal.ofReal τ := by
-    rw [measure_restrict_Iγ (fun x hx => ⟨ENNReal.ofReal_lt_top, hx.1⟩), Real.volume_Ioc,
-      sub_zero]
+    rw [measure_restrict_Iγ hsub, Real.volume_Ioc, sub_zero]
   calc ENNReal.ofReal (ψ τ / 2) ≤ ∫⁻ x in Ioc 0 τ, profZ ψ x := le_lintegral_profZ hψ h0 hτ
     _ = ∫⁻ x in Ioc 0 τ, profZ ψ x ∂(μγ ∞) := by
-        rw [Measure.restrict_restrict measurableSet_Ioc,
-          inter_eq_left.2 (fun x hx => ⟨ENNReal.ofReal_lt_top, hx.1⟩)]
+        rw [Measure.restrict_restrict measurableSet_Ioc, inter_eq_left.2 hsub]
     _ ≤ ∫⁻ r in Ioc 0 ((μγ ∞) (Ioc 0 τ)).toReal, rearr (μγ ∞) (profZ ψ) r :=
         setLIntegral_le_lintegral_rearr measurable_profZ (by rw [hS]; exact ENNReal.ofReal_lt_top)
     _ = _ := by rw [hS, ENNReal.toReal_ofReal hτ.le]
@@ -330,6 +330,7 @@ theorem lowerGap_of_disjointWeaklyNull_infty (hD : DisjointWeaklyNull (MSp (μγ
         abs_of_nonneg (Finset.sum_nonneg fun n _ => mul_nonneg (hl0 n) (h2 n).2.1),
         ENNReal.ofReal_sum_of_nonneg fun n _ => mul_nonneg (hl0 n) (h2 n).2.1]
       refine Finset.sum_congr rfl fun n _ => ?_
+      show ENNReal.ofReal (lam n * _) = ENNReal.ofReal (lam n) * (hVa n).mk _ x
       rw [ENNReal.ofReal_mul (hl0 n), ← (h2 n).2.2, Real.eNorm_eq_ofReal_abs,
         abs_of_nonneg (h2 n).2.1]
     -- disjointness of the `hₙ`
@@ -411,6 +412,32 @@ theorem lowerGap_of_disjointWeaklyNull_infty (hD : DisjointWeaklyNull (MSp (μγ
     simp only [ContinuousLinearMap.neg_apply]; linarith
   have hlim := hD v 2 (fun n => (hvnorm n).le.trans (norm_profEl_le hψ h0)) hdis (-f)
   obtain ⟨n, hn⟩ := (hlim.eventually (gt_mem_nhds (show (0:ℝ) < -u by linarith))).exists
-  exact absurd (hbig n) (not_le.2 hn.le)
+  exact absurd (hbig n) (not_lt.2 hn.le)
+
+omit hψ h0 in
+/-- **Thesis, Proposition 5.3**, without symmetric functionals. -/
+theorem thesis_prop_5_3 (hψ : IsGauge ψ) (hD : DisjointWeaklyNull (MSp (μγ ∞) ψ)) :
+    ∃ s > 1, LowerGap ψ s :=
+  lowerGap_of_disjointWeaklyNull_infty hψ hD
+
+omit hψ h0 in
+/-- **Thesis, Theorem 5.5 (ii), necessity.** -/
+theorem thesis_theorem_5_5_ii_necessity (hψ : IsGauge ψ)
+    (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) (hG : IsGrothendieck (MSp (μγ ∞) ψ)) :
+    ∃ s > 1, LowerGap ψ s :=
+  thesis_prop_5_3 hψ (h27.1 (thesis_prop_2_22 hG))
+
+omit hψ h0 in
+/-- **Thesis, Theorem 5.5 (ii)**: the characterization for `γ = ∞`. -/
+theorem thesis_theorem_5_5_ii_iff (hψ : IsGauge ψ)
+    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) (h233 : Imported.Prop233 (MSp (μγ ∞) ψ))
+    (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) :
+    IsGrothendieck (MSp (μγ ∞) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s ∧ LowerGapAtTop ψ s := by
+  constructor
+  · intro hG
+    obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity hψ h27 hG
+    exact ⟨s, hs, (hψ.thesis_lemma_3_32 hs).1 h⟩
+  · rintro ⟨s, hs, h0, htop⟩
+    exact thesis_theorem_5_5_ii hK h233 h27 hψ hs h0 htop
 
 end GM

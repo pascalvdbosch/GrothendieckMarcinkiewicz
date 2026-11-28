@@ -3,11 +3,8 @@ import GrothendieckMarcinkiewicz.Space.Necessity
 /-!
 # Proposition 5.3 and necessity in Theorem 5.5 (ii)
 
-**Thesis, Proposition 5.3.** If the dual of `M_ψ(0, ∞)` has order continuous norm, then (20)
-holds. The thesis uses the existence of a nonzero positive symmetric functional when (20)
-fails ([19, Theorem 3.4], imported as `Imported.SymmetricFunctional`), and a sequence of
-disjoint copies of one element with the same rearrangement, which here is built from the
-isomorphism theorem: `(0, ∞)` is split into the disjoint sets
+Disjoint copies of one element of `M_ψ(0, ∞)` with the same rearrangement, built from the
+isomorphism theorem (used for Proposition 5.3 in `Space/Prop53Free.lean`): `(0, ∞)` is split into the disjoint sets
 `Aₙ = {x > 0 : (unpair ⌊x⌋).1 = n}` of infinite measure, each isomorphic to `(0, ∞)`.
 -/
 
@@ -16,22 +13,6 @@ open scoped ENNReal
 
 namespace GM
 
-namespace Imported
-
-/-- **Dodds, de Pagter, Sedaev, Semenov, Sukochev, *Singular symmetric functionals and Banach
-limits with additional invariance properties* (Izvestiya Math. 67, 2003), Theorem 3.4, in the
-form used in the thesis (proof of Proposition 5.3).** If `ψ(0+) = 0`,
-`ψ(∞) = ∞` and (20) fails, then `M_ψ(0, ∞)` carries a nonzero positive functional taking equal
-values on positive elements with equal rearrangements. (The exact formulation in [19] has not
-been checked against the source.) -/
-def SymmetricFunctional (ψ : ℝ → ℝ) : Prop :=
-  (∀ L > 0, ∃ t > 0, ψ t < L) → (∀ L : ℝ, ∃ t > 0, L < ψ t) → ¬ (∃ s > 1, LowerGap ψ s) →
-    ∃ φ : StrongDual ℝ (MSp (μγ ∞) ψ), IsPosFun φ ∧ φ ≠ 0 ∧
-      ∀ f g : MSp (μγ ∞) ψ, 0 ≤ f → 0 ≤ g →
-        rearr (μγ ∞) (fun x => ‖(f : ℝ →ₘ[μγ ∞] ℝ) x‖ₑ) =
-          rearr (μγ ∞) (fun x => ‖(g : ℝ →ₘ[μγ ∞] ℝ) x‖ₑ) → φ f = φ g
-
-end Imported
 
 /-- The pieces `Aₙ = {x > 0 : (unpair ⌊x⌋).1 = n}`. -/
 def piece (n : ℕ) : Set ℝ := Iγ ∞ ∩ {x | (Nat.unpair ⌊x⌋₊).1 = n}
@@ -125,66 +106,5 @@ theorem exists_copy (u : MSp (μγ ∞) ψ) (n : ℕ) :
   · filter_upwards [hcoe] with x hx hxn
     show Vae x = 0
     rw [hx]; simp [V, hxn]
-
-/-- **Thesis, Proposition 5.3.** -/
-theorem thesis_prop_5_3 (h19 : Imported.SymmetricFunctional ψ)
-    (hψ : IsGauge ψ) (hD : DisjointWeaklyNull (MSp (μγ ∞) ψ)) : ∃ s > 1, LowerGap ψ s := by
-  by_contra hgap
-  obtain ⟨φ, hφpos, hφ0, hφsym⟩ := h19 (thesis_lemma_5_2_zero ∞ ENNReal.zero_lt_top hψ hD)
-    (thesis_lemma_5_2_top hψ hD) hgap
-  -- a positive element seen by `φ`
-  obtain ⟨u, hu0, hφu⟩ : ∃ u : MSp (μγ ∞) ψ, 0 ≤ u ∧ 0 < φ u := by
-    by_contra hcon
-    push Not at hcon
-    apply hφ0
-    ext f
-    have h1 := hcon f⁺ (posPart_nonneg f)
-    have h2 := hcon f⁻ (negPart_nonneg f)
-    have h1' := hφpos _ (posPart_nonneg f)
-    have h2' := hφpos _ (negPart_nonneg f)
-    rw [← posPart_sub_negPart f, map_sub]
-    simp only [ContinuousLinearMap.zero_apply]
-    linarith
-  choose v hv0 hvnorm hvsupp hvrearr using fun n => exists_copy u n
-  have hdis : Pairwise fun i j => LDisjoint (v i) (v j) := by
-    intro i j hij
-    apply Subtype.ext
-    rw [MSp.coe_inf, MSp.coe_abs, MSp.coe_abs, Submodule.coe_zero, AEEqFun.ext_iff]
-    filter_upwards [AEEqFun.coeFn_inf |((v i : MSp (μγ ∞) ψ) : ℝ →ₘ[μγ ∞] ℝ)|
-        |((v j : MSp (μγ ∞) ψ) : ℝ →ₘ[μγ ∞] ℝ)|,
-      AEEqFun.coeFn_abs ((v i : MSp (μγ ∞) ψ) : ℝ →ₘ[μγ ∞] ℝ),
-      AEEqFun.coeFn_abs ((v j : MSp (μγ ∞) ψ) : ℝ →ₘ[μγ ∞] ℝ), hvsupp i, hvsupp j,
-      AEEqFun.coeFn_zero (μ := μγ ∞) (β := ℝ)] with x h1 h2 h3 h4 h5 h6
-    rw [h1, h2, h3, h6]
-    simp only [Pi.zero_apply]
-    by_cases hx : x ∈ piece i
-    · have hx' : x ∉ piece j := Set.disjoint_left.1 (disjoint_piece hij) hx
-      simp [h5 hx']
-    · simp [h4 hx]
-  have hval : ∀ n, φ (v n) = φ u := fun n =>
-    hφsym _ _ (hv0 n) hu0 (hvrearr n)
-  have hlim := hD v ‖u‖ (fun n => (hvnorm n).le) hdis φ
-  simp only [hval] at hlim
-  exact hφu.ne' (tendsto_nhds_unique tendsto_const_nhds hlim)
-
-/-- **Thesis, Theorem 5.5 (ii), necessity.** If `M_ψ(0, ∞)` is Grothendieck, then (20) holds,
-equivalently the endpoint conditions (21) (Lemma 3.32). -/
-theorem thesis_theorem_5_5_ii_necessity
-    (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) (h19 : Imported.SymmetricFunctional ψ)
-    (hψ : IsGauge ψ) (hG : IsGrothendieck (MSp (μγ ∞) ψ)) : ∃ s > 1, LowerGap ψ s :=
-  thesis_prop_5_3 h19 hψ (h27.1 (thesis_prop_2_22 hG))
-
-/-- **Thesis, Theorem 5.5 (ii)**: the characterization for `γ = ∞`. -/
-theorem thesis_theorem_5_5_ii_iff
-    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) (h233 : Imported.Prop233 (MSp (μγ ∞) ψ))
-    (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) (h19 : Imported.SymmetricFunctional ψ)
-    (hψ : IsGauge ψ) :
-    IsGrothendieck (MSp (μγ ∞) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s ∧ LowerGapAtTop ψ s := by
-  constructor
-  · intro hG
-    obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity h27 h19 hψ hG
-    exact ⟨s, hs, (hψ.thesis_lemma_3_32 hs).1 h⟩
-  · rintro ⟨s, hs, h0, htop⟩
-    exact thesis_theorem_5_5_ii hK h233 h27 hψ hs h0 htop
 
 end GM

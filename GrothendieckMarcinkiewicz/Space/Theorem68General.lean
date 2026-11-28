@@ -93,29 +93,26 @@ theorem MSp.isGrothendieck_of_standard
 
 /-- **Thesis, Theorem 6.8, condition (20)**, for every σ-finite measure space. -/
 theorem thesis_theorem_6_8_general (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) ψ))
-    (h233 : Imported.Prop233 (MSp (μγ (μ univ)) ψ))
     (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : IsGrothendieck (MSp μ ψ) := by
   refine MSp.isGrothendieck_of_standard fun ν _ hν => ?_
-  rw [← hν] at hK h233
-  exact thesis_theorem_6_8 hK h233 hψ hgap
+  rw [← hν] at hK
+  exact thesis_theorem_6_8 hK hψ hgap
 
 /-- **Thesis, Theorem 6.8, finite measure**, for every finite measure space. -/
 theorem thesis_theorem_6_8_general_finite {γr : ℝ} (hγr : 0 < γr)
     (hμ : μ univ = ENNReal.ofReal γr)
     (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
-    (h233 : Imported.Prop233 (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (hψ : IsGauge ψ) {s : ℝ} (hs : 1 < s) (h0 : LowerGapAtZero ψ s) :
     IsGrothendieck (MSp μ ψ) :=
   MSp.isGrothendieck_of_standard fun _ _ hν =>
-    thesis_theorem_6_8_finite hγr (hν.trans hμ) hK h233 hψ hs h0
+    thesis_theorem_6_8_finite hγr (hν.trans hμ) hK hψ hs h0
 
 /-- **Thesis, Corollary 6.9**: weak `Lᵖ(μ)` is Grothendieck for every σ-finite measure. -/
 theorem thesis_corollary_6_9_general {p : ℝ} (hp : 1 < p)
-    (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) fun t => t ^ (1 / p)))
-    (h233 : Imported.Prop233 (MSp (μγ (μ univ)) fun t => t ^ (1 / p))) :
+    (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) fun t => t ^ (1 / p))) :
     IsGrothendieck (MSp μ fun t => t ^ (1 / p)) :=
-  thesis_theorem_6_8_general hK h233 (isGauge_rpow hp)
+  thesis_theorem_6_8_general hK (isGauge_rpow hp)
     ⟨2, one_lt_two, lowerGap_rpow hp⟩
 
 end GM

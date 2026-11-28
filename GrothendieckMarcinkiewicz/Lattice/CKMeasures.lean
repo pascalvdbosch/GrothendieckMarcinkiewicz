@@ -1,5 +1,5 @@
 import GrothendieckMarcinkiewicz.Lattice.FiniteBlock
-import GrothendieckMarcinkiewicz.Space.Obstruction
+import GrothendieckMarcinkiewicz.Banach.L1
 
 /-!
 # Positive functionals on `C(X)` and their measures

@@ -82,7 +82,10 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Definition 2.11 and **Lemma 2.12**: the principal ideal `E_u` with the order unit norm is a Banach lattice and an M-space; `‖v‖_u ≤ 1 ↔ |v| ≤ u` | `GM.PIdeal`, `PIdeal.norm_sup`, `PIdeal.norm_le_one_iff`, `PIdeal.instCompleteSpace` | Lattice/PrincipalIdeal |
 | **Theorem 2.14 (Kakutani)**: an M-space with order unit and the order unit norm is isometrically lattice isomorphic to `C(K)`, `K` compact Hausdorff (the unital real lattice homomorphisms; extreme states are lattice homomorphisms via `idealFun`; Krein–Milman; lattice Stone–Weierstrass) | `GM.thesis_theorem_2_14`, `isLatHom_of_extreme`, `exists_latHom_eq_norm`, `kakS_surjective` | Lattice/Kakutani |
 | Finite block lemma (Proposition 2.33, finite part): pairwise disjoint positive `h_1..h_N` and `w ≥ 0` give disjoint `v_i ∈ [0, w]` with `h_i(v_i) ≥ h_i(w) - η` | `GM.exists_disjoint_block` | Lattice/FiniteBlock |
-| **Theorem 2.34 (Lotz)**, assuming Kühn's theorem and Proposition 2.33 | `GM.thesis_theorem_2_34` | Lattice/Lotz |
+| Positive functionals on `C(X)` as regular measures (Riesz–Markov–Kakutani, Theorem 2.19 for positive functionals); solid norm on `C(X)` | `GM.exists_regular_rep`, `ContinuousMap.instHasSolidNorm` | Lattice/CKMeasures |
+| Infinite disjoint extraction in `C(X)` (replaces Dunford–Pettis and Grothendieck's criterion in Proposition 2.33) | `GM.exists_disjoint_extraction`, `extraction_step` | Lattice/Extraction |
+| **Proposition 2.33**, every Banach lattice; replaces the former import | `GM.thesis_prop_2_33` | Lattice/Prop233 |
+| **Theorem 2.34 (Lotz)**, assuming Kühn's theorem (Proposition 2.33 is proved) | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)
 
@@ -91,7 +94,6 @@ Imported results are `Prop`-valued definitions in `Imported/`, passed as explici
 | Statement | Lean | Used by |
 |---|---|---|
 | Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
-| Thesis Proposition 2.33 (from Kakutani representation, Dunford–Pettis, Grothendieck's criterion) | `GM.Imported.Prop233` | Theorem 2.34 |
 
 ## Deviations from the thesis
 

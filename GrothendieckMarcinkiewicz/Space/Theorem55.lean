@@ -1,3 +1,4 @@
+import GrothendieckMarcinkiewicz.Lattice.Prop233
 import GrothendieckMarcinkiewicz.Space.Composition
 import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Lattice.Lotz
@@ -285,7 +286,7 @@ variable {ψ : ℝ → ℝ} (γ : ℝ≥0∞)
 Marcinkiewicz space `M_ψ(0, γ)` is Grothendieck. Imported: the isomorphism theorem for subsets
 of `ℝ`, Kühn's theorem, Proposition 2.33, and Theorem 2.7. -/
 theorem thesis_theorem_5_5_sufficiency
-    (hK : Imported.KuehnSufficiency (MSp (μγ γ) ψ)) (h233 : Imported.Prop233 (MSp (μγ γ) ψ))
+    (hK : Imported.KuehnSufficiency (MSp (μγ γ) ψ)) 
     (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : IsGrothendieck (MSp (μγ γ) ψ) := by
   set G : Set (MSp (μγ γ) ψ →L[ℝ] MSp (μγ γ) ψ) := {T | ∃ e, T = MSp.compL e}
@@ -297,7 +298,7 @@ theorem thesis_theorem_5_5_sufficiency
       ae_restrict_mem (measurableSet_Iγ γ)] with t h1 h2 h0 ht
     rw [h1, h0, Pi.smul_apply, h2, smul_eq_mul]
     exact mul_nonneg (by norm_num) (div_nonneg (hψ.pos ht.2).le ht.2.le)
-  refine thesis_theorem_2_34 hK h233 MSp.countableInterpolation
+  refine thesis_theorem_2_34 hK thesis_prop_2_33 MSp.countableInterpolation
     (MSp.dualOrderContinuous hψ hgap) G ?_ ?_ w₀ hw₀ ?_ ?_
   · rintro T ⟨e, rfl⟩ x hx; exact MSp.compL_nonneg e hx
   · rintro T ⟨e, rfl⟩ f g - - hfg

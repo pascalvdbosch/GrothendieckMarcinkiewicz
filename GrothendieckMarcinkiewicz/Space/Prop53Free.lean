@@ -430,13 +430,13 @@ theorem thesis_theorem_5_5_ii_necessity (hψ : IsGauge ψ)
 omit hψ h0 in
 /-- **Thesis, Theorem 5.5 (ii)**: the characterization for `γ = ∞`. -/
 theorem thesis_theorem_5_5_ii_iff (hψ : IsGauge ψ)
-    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) (h233 : Imported.Prop233 (MSp (μγ ∞) ψ)) :
+    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) :
     IsGrothendieck (MSp (μγ ∞) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s ∧ LowerGapAtTop ψ s := by
   constructor
   · intro hG
     obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity hψ hG
     exact ⟨s, hs, (hψ.thesis_lemma_3_32 hs).1 h⟩
   · rintro ⟨s, hs, h0, htop⟩
-    exact thesis_theorem_5_5_ii hK h233 hψ hs h0 htop
+    exact thesis_theorem_5_5_ii hK hψ hs h0 htop
 
 end GM

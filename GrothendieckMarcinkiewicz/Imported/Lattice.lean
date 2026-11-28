@@ -32,12 +32,10 @@ def KuehnSufficiency : Prop :=
       ∀ Φ : StrongDual ℝ (StrongDual ℝ E), Tendsto (fun n => Φ (f n)) atTop (𝓝 0)) →
     IsGrothendieck E
 
-/-- **Thesis, Proposition 2.33.** A finitely disjoint sequence of positive functionals that are
-uniformly large at a positive `u₀` is uniformly large on a disjoint sequence in `[0, u₀]`,
-along a subsequence. The thesis derives it from the Kakutani representation of the principal
-ideal `E_{u₀}` as a `C(K)` (Theorems 2.13, 2.14), the Dunford–Pettis criterion in L-spaces
-(Theorem 2.26 with Lemma 2.27) and Grothendieck's weak compactness criterion in `C(K)'`
-(Theorem 2.24). Formalizing that argument is planned (Stage 11). -/
+/-- The statement of **Thesis, Proposition 2.33**: a finitely disjoint sequence of positive
+functionals that are uniformly large at a positive `u₀` is uniformly large on a disjoint sequence
+in `[0, u₀]`, along a subsequence. It is no longer an assumption: it is proved for every Banach
+lattice in `Lattice/Prop233.lean` (`thesis_prop_2_33`). -/
 def Prop233 : Prop :=
   ∀ (g : ℕ → StrongDual ℝ E) (u₀ : E) (δ : ℝ), 0 < δ → 0 ≤ u₀ → (∀ n, IsPosFun (g n)) →
     FinitelyDisjoint g → (∀ n, δ ≤ g n u₀) →

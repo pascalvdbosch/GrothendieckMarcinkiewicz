@@ -105,3 +105,16 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
   `f_n = Σ_{j ≥ n} L(P_j ·)/L(u_j)` that are not weakly null; this avoids summing the series
   `Σ αⱼ uⱼ` in `M_ψ`. The bounded-multiplicity estimate is needed only with multiplicity one
   (each column has at most one gauge value in each dyadic band), with constant `3`.
+
+## Proposition 2.33 (formerly imported)
+
+- Proved without Dunford–Pettis and without Grothendieck's weak compactness criterion. After
+  Kakutani's representation `E_{u₀} ≅ C(K)` and Riesz–Markov, disjoint pieces are extracted
+  directly. Fix blocks of mutually disjoint functionals of growing size, and let `ρ` be the
+  ultralimit of their averages, a probability measure. Closed sets `Z` with `ρ(Z) ≤ 1/8` are
+  excluded step by step. In a large block half of the functionals keep mass `1/2` off `Z`; the
+  finite block lemma below an Urysohn function vanishing on `Z` gives disjoint pieces; and one of
+  the disjoint closed level sets `{v ≥ 1/4}` has small `ρ`-measure and is added to `Z`.
+- A direct proof without the `C(K)` representation does not work. Finite blocks are elementary,
+  but gluing them needs countable additivity of the representing measures: positive functionals
+  on `E`, for instance on `M_ψ`, can be singular and only see tails.

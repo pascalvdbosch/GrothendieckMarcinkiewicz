@@ -41,6 +41,27 @@ theorem exists_ultralimit {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   refine ⟨LinearMap.mkContinuous { toFun := Λ, map_add' := hadd, map_smul' := hsmul } C'
     fun h => by rw [Real.norm_eq_abs]; exact hbd h, hΛ⟩
 
+/-- The weak* limit along a free ultrafilter of a pointwise bounded sequence of functionals. -/
+theorem exists_weakStar_ultralimit {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (ℓ : ℕ → StrongDual ℝ F) {C : ℝ} (hb : ∀ k x, |ℓ k x| ≤ C * ‖x‖) :
+    ∃ L : StrongDual ℝ F, ∀ x, Tendsto (fun k => ℓ k x) (hyperfilter ℕ : Filter ℕ) (𝓝 (L x)) := by
+  set U := hyperfilter ℕ
+  have hlim : ∀ x : F, ∃ l, Tendsto (fun k => ℓ k x) (U : Filter ℕ) (𝓝 l) := by
+    intro x
+    obtain ⟨l, -, hl⟩ := (isCompact_Icc (a := -(C * ‖x‖)) (b := C * ‖x‖)).ultrafilter_le_nhds
+      (U.map fun k => ℓ k x) (by
+        rw [Ultrafilter.coe_map, le_principal_iff]
+        exact Filter.mem_map.2 (Filter.univ_mem' fun k => abs_le.1 (hb k x)))
+    exact ⟨l, by rwa [Ultrafilter.coe_map] at hl⟩
+  choose Λ hΛ using hlim
+  have hadd : ∀ x y, Λ (x + y) = Λ x + Λ y := fun x y =>
+    tendsto_nhds_unique (hΛ (x + y)) (by simpa using (hΛ x).add (hΛ y))
+  have hsmul : ∀ (r : ℝ) x, Λ (r • x) = r • Λ x := fun r x =>
+    tendsto_nhds_unique (hΛ (r • x)) (by simpa using (hΛ x).const_mul r)
+  have hbd : ∀ x, |Λ x| ≤ C * ‖x‖ := fun x => le_of_tendsto' (hΛ x).abs fun k => hb k x
+  exact ⟨LinearMap.mkContinuous { toFun := Λ, map_add' := hadd, map_smul' := hsmul } C
+    fun x => by rw [Real.norm_eq_abs]; exact hbd x, hΛ⟩
+
 theorem l1_summable (a : ℓ¹) : Summable fun n => ‖a n‖ := by
   have := (lp.memℓp a).summable (by norm_num)
   simpa using this

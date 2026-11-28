@@ -20,6 +20,7 @@ import GrothendieckMarcinkiewicz.Lattice.Kakutani
 import GrothendieckMarcinkiewicz.Lattice.FiniteBlock
 import GrothendieckMarcinkiewicz.Lattice.CKMeasures
 import GrothendieckMarcinkiewicz.Lattice.Extraction
+import GrothendieckMarcinkiewicz.Lattice.Prop233
 import GrothendieckMarcinkiewicz.Space.DualOC
 import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Space.Composition

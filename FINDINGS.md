@@ -96,3 +96,12 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
 - The power-comparable corollary's claim that `ψ(u²) ≤ c₂ψ(u)` gives a lower power estimate for
   every `α < 1` holds with a uniform constant on all of `(0, 1]`: it is the upper half of (G) with
   `w(u) = u`, and the region near `u = 0` costs only the factor `ψ(e^{-U})/ψ(1)`.
+
+## atomic-classification.md, orthogonal projection obstruction (commutative case)
+
+- Formalized for an arbitrary s-finite measure space. Instead of complementing `ℓ¹`, the proof
+  uses the same ingredients (columns `u_j`, the ultralimit `L` of `x ↦ b_k⁻¹ ∫_{E_k} x`, the
+  multiplications `P_j` by the column supports) to write down weak* null functionals
+  `f_n = Σ_{j ≥ n} L(P_j ·)/L(u_j)` that are not weakly null; this avoids summing the series
+  `Σ αⱼ uⱼ` in `M_ψ`. The bounded-multiplicity estimate is needed only with multiplicity one
+  (each column has at most one gauge value in each dyadic band), with constant `3`.

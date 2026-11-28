@@ -105,13 +105,13 @@ theorem MSp.isGrothendieck_of_standard (h127 : Imported.Theorem127)
     rw [← AEEqFun'.mnorm_compMP hHmp, hgf]; exact (f n).2
   -- the closed subspace
   set T := MSp.compMPL (ψ := ψ) hHmp
-  have hiso : Isometry T := AddMonoidHomClass.isometry_of_norm T (MSp.norm_compMPL hHmp)
+  have hisom : Isometry T := AddMonoidHomClass.isometry_of_norm T (MSp.norm_compMPL hHmp)
   set F : Submodule ℝ (MSp μ ψ) := LinearMap.range T.toLinearMap
   have hFc : IsClosed (F : Set (MSp μ ψ)) := by
     have : (F : Set (MSp μ ψ)) = range T := by ext; simp [F]
-    rw [this]; exact hiso.isClosedEmbedding.isClosed_range
+    rw [this]; exact hisom.isClosedEmbedding.isClosed_range
   have : CompleteSpace F := hFc.completeSpace_coe
-  have hinj : Function.Injective T.toLinearMap := hiso.injective
+  have hinj : Function.Injective T.toLinearMap := hisom.injective
   set e := LinearEquiv.ofInjective T.toLinearMap hinj
   have he : ∀ x, ‖e x‖ = ‖x‖ := fun x => by
     rw [show ‖e x‖ = ‖T x‖ from rfl, MSp.norm_compMPL]
@@ -123,18 +123,18 @@ theorem MSp.isGrothendieck_of_standard (h127 : Imported.Theorem127)
 
 /-- **Thesis, Theorem 6.8, condition (20)**, for every σ-finite measure space. -/
 theorem thesis_theorem_6_8_general (h127 : Imported.Theorem127)
-    (hstd : Imported.IsoTheoremStd) (hiso : Imported.IsoTheorem)
+    (hstd : Imported.IsoTheoremStd)
     (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) ψ))
     (h233 : Imported.Prop233 (MSp (μγ (μ univ)) ψ))
     (h27 : Imported.Theorem27 (MSp (μγ (μ univ)) ψ)) (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : IsGrothendieck (MSp μ ψ) := by
   refine MSp.isGrothendieck_of_standard h127 fun ν _ hν => ?_
   rw [← hν] at hK h233 h27
-  exact thesis_theorem_6_8 hstd hiso hK h233 h27 hψ hgap
+  exact thesis_theorem_6_8 hstd hK h233 h27 hψ hgap
 
 /-- **Thesis, Theorem 6.8, finite measure**, for every finite measure space. -/
 theorem thesis_theorem_6_8_general_finite (h127 : Imported.Theorem127)
-    (hstd : Imported.IsoTheoremStd) (hiso : Imported.IsoTheorem)
+    (hstd : Imported.IsoTheoremStd)
     {γr : ℝ} (hγr : 0 < γr) (hμ : μ univ = ENNReal.ofReal γr)
     (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (h233 : Imported.Prop233 (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
@@ -142,16 +142,16 @@ theorem thesis_theorem_6_8_general_finite (h127 : Imported.Theorem127)
     (hψ : IsGauge ψ) {s : ℝ} (hs : 1 < s) (h0 : LowerGapAtZero ψ s) :
     IsGrothendieck (MSp μ ψ) :=
   MSp.isGrothendieck_of_standard h127 fun _ _ hν =>
-    thesis_theorem_6_8_finite hstd hiso hγr (hν.trans hμ) hK h233 h27 hψ hs h0
+    thesis_theorem_6_8_finite hstd hγr (hν.trans hμ) hK h233 h27 hψ hs h0
 
 /-- **Thesis, Corollary 6.9**: weak `Lᵖ(μ)` is Grothendieck for every σ-finite measure. -/
 theorem thesis_corollary_6_9_general (h127 : Imported.Theorem127)
-    (hstd : Imported.IsoTheoremStd) (hiso : Imported.IsoTheorem) {p : ℝ} (hp : 1 < p)
+    (hstd : Imported.IsoTheoremStd) {p : ℝ} (hp : 1 < p)
     (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) fun t => t ^ (1 / p)))
     (h233 : Imported.Prop233 (MSp (μγ (μ univ)) fun t => t ^ (1 / p)))
     (h27 : Imported.Theorem27 (MSp (μγ (μ univ)) fun t => t ^ (1 / p))) :
     IsGrothendieck (MSp μ fun t => t ^ (1 / p)) :=
-  thesis_theorem_6_8_general h127 hstd hiso hK h233 h27 (isGauge_rpow hp)
+  thesis_theorem_6_8_general h127 hstd hK h233 h27 (isGauge_rpow hp)
     ⟨2, one_lt_two, lowerGap_rpow hp⟩
 
 end GM

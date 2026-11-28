@@ -122,7 +122,7 @@ theorem ae_comp_mem_Iγ (e : AEIso (μγ γ) (μγ γ)) : ∀ᵐ x ∂(μγ γ),
   AEEqFun'.ae_comp e (ae_restrict_mem (measurableSet_Iγ γ))
 
 /-- **First condition of Theorem 2.34** for `M_ψ(0, γ)`, with `u₀ = 8ψ(t)/t`. -/
-theorem cond1 (hiso : Imported.IsoTheorem) (hψ : IsGauge ψ) (hgap : ∃ s > 1, LowerGap ψ s)
+theorem cond1 (hψ : IsGauge ψ) (hgap : ∃ s > 1, LowerGap ψ s)
     (u : MSp (μγ γ) ψ) (hu : ‖u‖ ≤ 1) :
     ∃ e : AEIso (μγ γ) (μγ γ), |u| ≤ MSp.compL e ((8 : ℝ) • u0 γ hψ hgap) := by
   set a : ℝ → ℝ≥0∞ := fun x => ‖(u : ℝ →ₘ[μγ γ] ℝ) x‖ₑ
@@ -165,7 +165,7 @@ theorem cond1 (hiso : Imported.IsoTheorem) (hψ : IsGauge ψ) (hgap : ∃ s > 1,
   have hr : ∃ t > 0, rearr (μγ γ) F t < ∞ :=
     ⟨1, one_pos, lt_of_le_of_lt (hbound 1 one_pos)
       (ENNReal.mul_lt_top (by norm_num) ENNReal.ofReal_lt_top)⟩
-  obtain ⟨e, he⟩ := thesis_lemma_4_2 hiso hg.measurable_mk hpos hfin hr
+  obtain ⟨e, he⟩ := thesis_lemma_4_2 hg.measurable_mk hpos hfin hr
   refine ⟨e, ?_⟩
   rw [← MSp.coe_le_coe, MSp.coe_abs, MSp.coe_compL, Submodule.coe_smul, ← AEEqFun.coeFn_le]
   filter_upwards [AEEqFun.coeFn_abs (u : ℝ →ₘ[μγ γ] ℝ),
@@ -284,7 +284,7 @@ variable {ψ : ℝ → ℝ} (γ : ℝ≥0∞)
 /-- **Thesis, Theorem 5.5, sufficiency**, for every `γ ∈ (0, ∞]`: under condition (20) the
 Marcinkiewicz space `M_ψ(0, γ)` is Grothendieck. Imported: the isomorphism theorem for subsets
 of `ℝ`, Kühn's theorem, Proposition 2.33, and Theorem 2.7. -/
-theorem thesis_theorem_5_5_sufficiency (hiso : Imported.IsoTheorem)
+theorem thesis_theorem_5_5_sufficiency
     (hK : Imported.KuehnSufficiency (MSp (μγ γ) ψ)) (h233 : Imported.Prop233 (MSp (μγ γ) ψ))
     (h27 : Imported.Theorem27 (MSp (μγ γ) ψ)) (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : IsGrothendieck (MSp (μγ γ) ψ) := by
@@ -305,7 +305,7 @@ theorem thesis_theorem_5_5_sufficiency (hiso : Imported.IsoTheorem)
       (fun x hx => MSp.compL_nonneg e hx) (fun x hx => MSp.compL_nonneg e.symm hx)
       (MSp.compL_symm_compL e) (MSp.compL_compL_symm e) hfg
   · intro u hu
-    obtain ⟨e, he⟩ := cond1 γ hiso hψ hgap u hu
+    obtain ⟨e, he⟩ := cond1 γ hψ hgap u hu
     exact ⟨_, ⟨e, rfl⟩, he⟩
   · intro u T hu hdis hT
     choose e he using hT

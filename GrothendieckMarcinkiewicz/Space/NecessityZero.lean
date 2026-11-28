@@ -420,7 +420,7 @@ theorem thesis_theorem_5_5_i_necessity (hψ : IsGauge ψ)
   lowerGapAtZero_of_disjointWeaklyNull hγr hψ (h27.1 (thesis_prop_2_22 hG))
 
 /-- **Thesis, Theorem 5.5 (i)**: the characterization for finite `γ`. -/
-theorem thesis_theorem_5_5_i_iff (hiso : Imported.IsoTheorem)
+theorem thesis_theorem_5_5_i_iff
     (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (h233 : Imported.Prop233 (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (h27' : Imported.Theorem27 (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
@@ -429,6 +429,6 @@ theorem thesis_theorem_5_5_i_iff (hiso : Imported.IsoTheorem)
   constructor
   · exact thesis_theorem_5_5_i_necessity hγr hψ h27
   · rintro ⟨s, hs, h0⟩
-    exact thesis_theorem_5_5_i hγr hiso hK h233 h27' hψ hs h0
+    exact thesis_theorem_5_5_i hγr hK h233 h27' hψ hs h0
 
 end GM

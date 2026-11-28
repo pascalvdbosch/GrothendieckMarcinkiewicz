@@ -1,4 +1,4 @@
-import GrothendieckMarcinkiewicz.Imported.Measure
+import GrothendieckMarcinkiewicz.Measure.Royden
 import GrothendieckMarcinkiewicz.Rearrangement.Basic
 
 /-!
@@ -173,7 +173,7 @@ theorem disjoint_tgt {i j : ℤ} (hij : i ≠ j) : Disjoint (tgt γ f i) (tgt γ
   · exact absurd (lt_of_lt_of_le hi2 (mlev_anti (by omega : j + 1 ≤ i))) (not_lt.2 hj1)
 
 /-- **Thesis, Lemma 4.2 (repaired, one-sided, all `γ ∈ (0, ∞]`).** -/
-theorem thesis_lemma_4_2 (hiso : Imported.IsoTheorem) (hf : Measurable f)
+theorem thesis_lemma_4_2 (hf : Measurable f)
     (hpos : ∀ᵐ x ∂(μγ γ), 0 < f x) (hfin : ∀ᵐ x ∂(μγ γ), f x < ∞)
     (hr : ∃ t > 0, rearr (μγ γ) f t < ∞) :
     ∃ e : AEIso (μγ γ) (μγ γ), ∀ᵐ x ∂(μγ γ), f x ≤ 2 * rearr (μγ γ) f (e.toFun x) := by
@@ -377,8 +377,12 @@ theorem thesis_lemma_4_2 (hiso : Imported.IsoTheorem) (hf : Measurable f)
       split_ifs with h
       · exact (volume_band hf h).trans (volume_tgt h).symm
       · rfl
+  have hAp : ∀ o, A o ⊆ Ioi 0 := fun o x hx =>
+    (show x ∈ Iγ γ from hAU ▸ mem_iUnion.2 ⟨o, hx⟩).2
+  have hBp : ∀ o, B o ⊆ Ioi 0 := fun o x hx =>
+    (show x ∈ Iγ γ from hBU ▸ mem_iUnion.2 ⟨o, hx⟩).2
   let e : ∀ o, AEIso (volume.restrict (A o)) (volume.restrict (B o)) := fun o =>
-    Classical.choice (hiso _ _ (hAm o) (hBm o) (hvol o))
+    Classical.choice (isoTheorem_pos (hAm o) (hBm o) (hAp o) (hBp o) (hvol o))
   obtain ⟨E, hE⟩ := AEIso.exists_glue A B hAm hBm hAd hBd e
   refine ⟨E.congr (by rw [hAU]) (by rw [hBU]), ?_⟩
   rw [AEIso.congr_toFun]

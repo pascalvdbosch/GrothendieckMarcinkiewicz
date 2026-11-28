@@ -70,12 +70,13 @@ theorem volume_piece (n : ℕ) : volume (piece n) = ∞ := by
 variable {ψ : ℝ → ℝ}
 
 /-- A copy of `u` supported in `Aₙ`, with the same rearrangement. -/
-theorem exists_copy (hiso : Imported.IsoTheorem) (u : MSp (μγ ∞) ψ) (n : ℕ) :
+theorem exists_copy (u : MSp (μγ ∞) ψ) (n : ℕ) :
     ∃ v : MSp (μγ ∞) ψ, 0 ≤ v ∧ ‖v‖ = ‖u‖ ∧
       (∀ᵐ x ∂(μγ ∞), x ∉ piece n → (v : ℝ →ₘ[μγ ∞] ℝ) x = 0) ∧
       rearr (μγ ∞) (fun x => ‖(v : ℝ →ₘ[μγ ∞] ℝ) x‖ₑ) =
         rearr (μγ ∞) (fun x => ‖(u : ℝ →ₘ[μγ ∞] ℝ) x‖ₑ) := by
-  obtain ⟨e⟩ := hiso (Iγ ∞) (piece n) (measurableSet_Iγ ∞) (measurableSet_piece n)
+  obtain ⟨e⟩ := isoTheorem_pos (measurableSet_Iγ ∞) (measurableSet_piece n) inter_subset_right
+    ((piece_subset n).trans inter_subset_right)
     (by rw [volume_Iγ, volume_piece])
   set U : ℝ → ℝ := fun y => |(u : ℝ →ₘ[μγ ∞] ℝ) y|
   have hU : AEStronglyMeasurable U (μγ ∞) := (u : ℝ →ₘ[μγ ∞] ℝ).aestronglyMeasurable.norm
@@ -126,7 +127,7 @@ theorem exists_copy (hiso : Imported.IsoTheorem) (u : MSp (μγ ∞) ψ) (n : �
     rw [hx]; simp [V, hxn]
 
 /-- **Thesis, Proposition 5.3.** -/
-theorem thesis_prop_5_3 (hiso : Imported.IsoTheorem) (h19 : Imported.SymmetricFunctional ψ)
+theorem thesis_prop_5_3 (h19 : Imported.SymmetricFunctional ψ)
     (hψ : IsGauge ψ) (hD : DisjointWeaklyNull (MSp (μγ ∞) ψ)) : ∃ s > 1, LowerGap ψ s := by
   by_contra hgap
   obtain ⟨φ, hφpos, hφ0, hφsym⟩ := h19 (thesis_lemma_5_2_zero ∞ ENNReal.zero_lt_top hψ hD)
@@ -144,7 +145,7 @@ theorem thesis_prop_5_3 (hiso : Imported.IsoTheorem) (h19 : Imported.SymmetricFu
     rw [← posPart_sub_negPart f, map_sub]
     simp only [ContinuousLinearMap.zero_apply]
     linarith
-  choose v hv0 hvnorm hvsupp hvrearr using fun n => exists_copy hiso u n
+  choose v hv0 hvnorm hvsupp hvrearr using fun n => exists_copy u n
   have hdis : Pairwise fun i j => LDisjoint (v i) (v j) := by
     intro i j hij
     apply Subtype.ext
@@ -168,22 +169,22 @@ theorem thesis_prop_5_3 (hiso : Imported.IsoTheorem) (h19 : Imported.SymmetricFu
 
 /-- **Thesis, Theorem 5.5 (ii), necessity.** If `M_ψ(0, ∞)` is Grothendieck, then (20) holds,
 equivalently the endpoint conditions (21) (Lemma 3.32). -/
-theorem thesis_theorem_5_5_ii_necessity (hiso : Imported.IsoTheorem)
+theorem thesis_theorem_5_5_ii_necessity
     (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) (h19 : Imported.SymmetricFunctional ψ)
     (hψ : IsGauge ψ) (hG : IsGrothendieck (MSp (μγ ∞) ψ)) : ∃ s > 1, LowerGap ψ s :=
-  thesis_prop_5_3 hiso h19 hψ (h27.1 (thesis_prop_2_22 hG))
+  thesis_prop_5_3 h19 hψ (h27.1 (thesis_prop_2_22 hG))
 
 /-- **Thesis, Theorem 5.5 (ii)**: the characterization for `γ = ∞`. -/
-theorem thesis_theorem_5_5_ii_iff (hiso : Imported.IsoTheorem)
+theorem thesis_theorem_5_5_ii_iff
     (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) (h233 : Imported.Prop233 (MSp (μγ ∞) ψ))
     (h27 : Imported.Theorem27 (MSp (μγ ∞) ψ)) (h19 : Imported.SymmetricFunctional ψ)
     (hψ : IsGauge ψ) :
     IsGrothendieck (MSp (μγ ∞) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s ∧ LowerGapAtTop ψ s := by
   constructor
   · intro hG
-    obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity hiso h27 h19 hψ hG
+    obtain ⟨s, hs, h⟩ := thesis_theorem_5_5_ii_necessity h27 h19 hψ hG
     exact ⟨s, hs, (hψ.thesis_lemma_3_32 hs).1 h⟩
   · rintro ⟨s, hs, h0, htop⟩
-    exact thesis_theorem_5_5_ii hiso hK h233 h27 hψ hs h0 htop
+    exact thesis_theorem_5_5_ii hK h233 h27 hψ hs h0 htop
 
 end GM

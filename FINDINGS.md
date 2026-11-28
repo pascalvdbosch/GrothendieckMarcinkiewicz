@@ -52,3 +52,15 @@ Repair (formalized in `Space/NecessityZero.lean`, no symmetric functionals). By 
 ## Proposition 5.3 without symmetric functionals
 
 The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), the dyadic profile of `ψ` on all of `(0,∞)` (slopes on `(2^k, 2^{k+1}]`, `k ∈ ℤ`) has norm `≤ 2` and `∫₀^τ ≥ ψ(τ)/2` for every `τ > 0`. Disjoint copies with the same rearrangement exist by the isomorphism theorem. If (20) fails, then for each `N` some `τ > 0` has `ψ(Nτ) ≤ 2ψ(τ)`, and for disjoint `hₙ` the truncation formula gives `∑ₙ ∫₀^τ hₙ* ≤ ∫₀^{Nτ} (∑ hₙ)*`; hence convex combinations of `N` copies have norm `≥ 1/4`, and Hahn–Banach separation shows that the copies are not weakly null. This also shows that Lemma 5.2 at infinity is not needed for Proposition 5.3.
+
+## Isomorphism theorem for standard Borel spaces (formerly imported)
+
+- The imported statement `IsoTheoremStd` quantified over all standard Borel spaces, including the
+  empty one, for which no map `ℝ → Z` exists. It was therefore false, and every theorem taking it
+  as a hypothesis was vacuous. The proved version `isoTheoremStd` assumes `Nonempty Z`; Theorem 6.8
+  treats empty `X` separately (then `M_ψ(μ) = 0`).
+- Proof without descriptive set theory beyond Lusin–Souslin (in Mathlib): embed `Z` injectively
+  and measurably into `(1, ∞)` by `z ↦ k(z) + 1 + h(g(z))`, where `k` is the first spanning set
+  containing `z`, `g` a Borel embedding into `ℝ` and `h = arctan/π + 1/2`; the image measure is
+  finite on every `(-∞, x]`, and its cumulative function with the generalized inverse gives the
+  isomorphism with `[0, ρ(Z))`.

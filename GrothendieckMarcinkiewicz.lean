@@ -30,5 +30,7 @@ import GrothendieckMarcinkiewicz.Gauge.Clipping
 import GrothendieckMarcinkiewicz.Gauge.Shell
 import GrothendieckMarcinkiewicz.Space.NecessityZero
 import GrothendieckMarcinkiewicz.Measure.Royden
+import GrothendieckMarcinkiewicz.Measure.RoydenGeneral
+import GrothendieckMarcinkiewicz.Measure.IsoStd
 import GrothendieckMarcinkiewicz.Gauge.DivAnti
 import GrothendieckMarcinkiewicz.Gauge.Profile

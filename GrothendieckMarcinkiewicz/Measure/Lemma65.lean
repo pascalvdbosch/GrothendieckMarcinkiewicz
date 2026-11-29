@@ -57,6 +57,15 @@ theorem le_trans' {a b c : MAlg μ} (h1 : le a b) (h2 : le b c) : le a c := by
     · exact Or.inr ⟨hxt, hx.2⟩
     · exact Or.inl ⟨hx.1, hxt⟩) (measure_union_null h1 h2)
 
+theorem mk_congr {s t : Set X} (h : s = t) {hs : MeasurableSet s} {ht : MeasurableSet t} :
+    (mk s hs : MAlg μ) = mk t ht := by subst h; rfl
+
+theorem le_iInter_iff {ι : Type*} [Countable ι] {s : ι → Set X} (hs : ∀ n, MeasurableSet (s n))
+    {t : Set X} (ht : MeasurableSet t) :
+    le (mk t ht : MAlg μ) (mk (⋂ n, s n) (MeasurableSet.iInter hs)) ↔
+      ∀ n, le (mk t ht : MAlg μ) (mk (s n) (hs n)) := by
+  simp only [mk_le_mk, diff_iInter, measure_iUnion_null_iff]
+
 theorem le_iUnion_iff {ι : Type*} [Countable ι] {s : ι → Set X} (hs : ∀ n, MeasurableSet (s n)) {t : Set X}
     (ht : MeasurableSet t) :
     le (mk (⋃ n, s n) (MeasurableSet.iUnion hs) : MAlg μ) (mk t ht) ↔
@@ -211,5 +220,145 @@ theorem exists_of_levels (R : ℚ → Set Y) (hR : ∀ q, MeasurableSet (R q))
     rcases hy with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · exact h2 ((hkey y hyB q).1 h1)
     · exact h2 ((hkey y hyB q).2 h1)
+
+/-! ### The transport `T_φ` -/
+
+theorem measurableSet_level (f : X →ₘ[μ] ℝ) (a : ℝ) : MeasurableSet {x | a < f x} :=
+  measurableSet_lt measurable_const f.measurable
+
+/-- The class of the level set `{f > a}`. -/
+noncomputable def levC (f : X →ₘ[μ] ℝ) (a : ℝ) : MAlg μ := MAlg.mk _ (measurableSet_level f a)
+
+theorem lev_congr {f : X →ₘ[μ] ℝ} {u : X → ℝ} (hfu : ⇑f =ᵐ[μ] u) (a : ℝ)
+    (hu : MeasurableSet {x | a < u x}) : levC f a = MAlg.mk {x | a < u x} hu :=
+  MAlg.mk_eq_mk.2 (Eventually.set_eq (hfu.mono fun x hx => by simp only [mem_ofPred_eq, hx]))
+
+/-- A class is determined by its rational level sets. -/
+theorem eq_of_lev {g₁ g₂ : Y →ₘ[ν] ℝ} (h : ∀ q : ℚ, levC g₁ q = levC g₂ q) : g₁ = g₂ := by
+  apply AEEqFun.ext
+  have hall : ∀ᵐ y ∂ν, ∀ q : ℚ, ((q : ℝ) < g₁ y ↔ (q : ℝ) < g₂ y) :=
+    ae_all_iff.2 fun q => (MAlg.mk_eq_mk.1 (h q)).mem_iff
+  filter_upwards [hall] with y hy
+  by_contra hne
+  rcases lt_or_gt_of_ne hne with hlt | hlt
+  · obtain ⟨q, h1, h2⟩ := exists_rat_btwn hlt
+    exact absurd ((hy q).2 h2) (not_lt.2 h1.le)
+  · obtain ⟨q, h1, h2⟩ := exists_rat_btwn hlt
+    exact absurd ((hy q).1 h2) (not_lt.2 h1.le)
+
+theorem level_eq_iUnion (u : X → ℝ) (a : ℝ) :
+    {x | a < u x} = ⋃ r : {r : ℚ // a < r}, {x | ((r : ℚ) : ℝ) < u x} := by
+  ext x
+  simp only [mem_ofPred_eq, mem_iUnion, Subtype.exists, exists_prop]
+  constructor
+  · intro h; obtain ⟨r, h1, h2⟩ := exists_rat_btwn h; exact ⟨r, h1, h2⟩
+  · rintro ⟨r, hr, h⟩; exact hr.trans h
+
+variable (e : BoolIso μ ν)
+
+/-- Rational level sets determine real ones. -/
+theorem map_lev_of_rat {f : X →ₘ[μ] ℝ} {g : Y →ₘ[ν] ℝ}
+    (h : ∀ q : ℚ, e.toFun (levC f q) = levC g q) (a : ℝ) : e.toFun (levC f a) = levC g a := by
+  have h1 : levC f a = MAlg.mk (⋃ r : {r : ℚ // a < r}, {x | ((r : ℚ) : ℝ) < f x})
+      (MeasurableSet.iUnion fun r => measurableSet_level f r) :=
+    MAlg.mk_congr (level_eq_iUnion _ a)
+  have h2 : levC g a = MAlg.mk (⋃ r : {r : ℚ // a < r}, {y | ((r : ℚ) : ℝ) < g y})
+      (MeasurableSet.iUnion fun r => measurableSet_level g r) :=
+    MAlg.mk_congr (level_eq_iUnion _ a)
+  rw [h1, h2]
+  exact e.map_iUnion _ _ fun r => h r.1
+
+theorem exists_transport (f : X →ₘ[μ] ℝ) :
+    ∃ g : Y →ₘ[ν] ℝ, ∀ q : ℚ, e.toFun (levC f q) = levC g q := by
+  classical
+  have hR := fun q : ℚ => MAlg.exists_mk (e.toFun (levC f q))
+  choose R hRm hRe using hR
+  have hLm : ∀ a : ℝ, MeasurableSet {x | a < f x} := measurableSet_level f
+  -- right continuity
+  have h1 : ∀ q : ℚ, R q =ᵐ[ν] ⋃ r : {r : ℚ // q < r}, R r := by
+    intro q
+    have hU := e.map_iUnion (fun r : {r : ℚ // q < r} => hLm r) (fun r => hRm r) fun r => hRe r
+    have h' : levC f q = MAlg.mk (⋃ r : {r : ℚ // q < r}, {x | ((r : ℚ) : ℝ) < f x})
+        (MeasurableSet.iUnion fun r => hLm r) := by
+      unfold levC
+      exact MAlg.mk_congr (by
+        rw [level_eq_iUnion]
+        ext x; simp only [mem_iUnion, Subtype.exists, exists_prop, Rat.cast_lt])
+    rw [← h', hRe q] at hU
+    exact MAlg.mk_eq_mk.1 hU
+  -- null intersection
+  have h2 : ν (⋂ q, R q) = 0 := by
+    obtain ⟨V, hV, hVe⟩ := MAlg.exists_mk (e.invFun (MAlg.mk (⋂ q, R q) (MeasurableSet.iInter hRm)))
+    have hle : ∀ q : ℚ, MAlg.le (MAlg.mk V hV : MAlg μ) (levC f q) := by
+      intro q
+      rw [← e.map_le_iff, ← hVe, e.right_inv, hRe q]
+      exact (MAlg.le_iInter_iff hRm _).1 ((MAlg.mk_le_mk).2 (by simp)) q
+    have hle' : MAlg.le (MAlg.mk V hV : MAlg μ)
+        (MAlg.mk (⋂ q : ℚ, {x | (q : ℝ) < f x}) (MeasurableSet.iInter fun q => hLm q)) :=
+      (MAlg.le_iInter_iff (fun q : ℚ => hLm q) hV).2 hle
+    have hempty : (⋂ q : ℚ, {x | (q : ℝ) < f x}) = ∅ := by
+      ext x
+      simp only [mem_iInter, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall, not_lt]
+      obtain ⟨q, hq⟩ := exists_rat_gt (f x)
+      exact ⟨q, hq.le⟩
+    rw [MAlg.mk_le_mk, hempty, diff_empty] at hle'
+    have hV0 : (MAlg.mk V hV : MAlg μ) = MAlg.mk ∅ MeasurableSet.empty :=
+      MAlg.mk_eq_mk.2 (ae_eq_empty.2 hle')
+    have := congrArg e.toFun hV0
+    rw [← hVe, e.right_inv, BoolIso.map_empty] at this
+    exact ae_eq_empty.1 (MAlg.mk_eq_mk.1 this)
+  -- conull union
+  have h3 : ν (⋃ q, R q)ᶜ = 0 := by
+    have hU := e.map_iUnion (fun q : ℚ => hLm q) hRm fun q => hRe q
+    have hall : (MAlg.mk (⋃ q : ℚ, {x | (q : ℝ) < f x}) (MeasurableSet.iUnion fun q => hLm q) :
+        MAlg μ) = MAlg.mk univ MeasurableSet.univ := MAlg.mk_congr (by
+      ext x
+      simp only [mem_iUnion, mem_ofPred_eq, mem_univ, iff_true]
+      obtain ⟨q, hq⟩ := exists_rat_lt (f x)
+      exact ⟨q, hq⟩)
+    rw [hall, BoolIso.map_univ] at hU
+    exact ae_eq_univ.1 (MAlg.mk_eq_mk.1 hU.symm)
+  obtain ⟨g, hg, hlev⟩ := exists_of_levels R hRm h1 h2 h3
+  refine ⟨AEEqFun.mk g hg.aestronglyMeasurable, fun q => ?_⟩
+  rw [hRe q, lev_congr (AEEqFun.coeFn_mk _ _) q (measurableSet_lt measurable_const hg)]
+  exact MAlg.mk_eq_mk.2 (hlev q).symm
+
+/-- `T_φ f`, the function with level classes `φ[{f > q}]`. -/
+noncomputable def transport (f : X →ₘ[μ] ℝ) : Y →ₘ[ν] ℝ := (exists_transport e f).choose
+
+theorem map_lev_transport (f : X →ₘ[μ] ℝ) (a : ℝ) : e.toFun (levC f a) = levC (transport e f) a :=
+  map_lev_of_rat e (exists_transport e f).choose_spec a
+
+theorem transport_symm_transport (f : X →ₘ[μ] ℝ) : transport e.symm (transport e f) = f := by
+  refine eq_of_lev fun q => ?_
+  rw [← map_lev_transport e.symm, ← map_lev_transport e]
+  exact e.left_inv _
+
+theorem transport_transport_symm (g : Y →ₘ[ν] ℝ) : transport e (transport e.symm g) = g := by
+  refine eq_of_lev fun q => ?_
+  rw [← map_lev_transport e, ← map_lev_transport e.symm]
+  exact e.right_inv _
+
+theorem transport_mono {f g : X →ₘ[μ] ℝ} (h : f ≤ g) : transport e f ≤ transport e g := by
+  rw [← AEEqFun.coeFn_le] at h ⊢
+  have hle : ∀ q : ℚ, MAlg.le (levC (transport e f) q) (levC (transport e g) q) := by
+    intro q
+    rw [← map_lev_transport, ← map_lev_transport, BoolIso.map_le_iff, levC, levC, MAlg.mk_le_mk]
+    refine measure_mono_null (fun x hx => ?_) (ae_iff.1 h)
+    simp only [mem_diff, mem_ofPred_eq] at hx ⊢
+    exact fun hfg => hx.2 (lt_of_lt_of_le hx.1 hfg)
+  have hall : ∀ᵐ y ∂ν, ∀ q : ℚ, (q : ℝ) < transport e f y → (q : ℝ) < transport e g y := by
+    refine ae_all_iff.2 fun q => ?_
+    have := hle q
+    rw [levC, levC, MAlg.mk_le_mk] at this
+    rw [ae_iff]
+    refine measure_mono_null (fun y hy => ?_) this
+    simp only [mem_ofPred_eq, Classical.not_imp] at hy
+    exact hy
+  filter_upwards [hall] with y hy
+  by_contra hlt
+  push Not at hlt
+  obtain ⟨q, h1, h2⟩ := exists_rat_btwn hlt
+  exact absurd (hy q h2) (not_lt.2 h1.le)
 
 end GM

@@ -224,10 +224,10 @@ theorem thesis_theorem_1_31 : IsGrothendieck C(K, ℝ) := by
 
 /-! ### Stonean spaces -/
 
+omit hσ in
 /-- In an extremally disconnected compact space, countable order bounded families in `C(K)` have
 suprema (Stone; the supremum is the regularization `g(x) = sup {r : x ∈ closure {h > r}}` of the
 pointwise supremum `h`). -/
-omit hσ in
 theorem exists_isLUB_of_extremallyDisconnected [ExtremallyDisconnected K] (f : ℕ → C(K, ℝ))
     (hf : BddAbove (range f)) : ∃ g, IsLUB (range f) g := by
   classical
@@ -313,9 +313,9 @@ theorem exists_isLUB_of_extremallyDisconnected [ExtremallyDisconnected K] (f : �
       exact (hy.trans_le this).le) (isClosed_le continuous_const u.continuous)
     exact hsub hr
 
+omit hσ in
 /-- **Thesis, Theorem 1.31 (Grothendieck)**, for Stonean (extremally disconnected compact
 Hausdorff) `K`. -/
-omit hσ in
 theorem thesis_theorem_1_31_stonean [ExtremallyDisconnected K] : IsGrothendieck C(K, ℝ) :=
   thesis_theorem_1_31 exists_isLUB_of_extremallyDisconnected
 

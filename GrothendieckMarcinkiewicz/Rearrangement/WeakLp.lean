@@ -231,7 +231,7 @@ theorem thesis_lemma_3_23 (f : ℕ → X → ℝ≥0∞) (y : ℝ≥0∞) :
 
 /-- **Hardy–Littlewood inequality** (in the form used for Theorem 3.25): `∫_A f ≤ ∫₀^{μ(A)} f*`,
 from the truncation formula. -/
-theorem setLIntegral_le_lintegral_rearr [SFinite μ] {f : X → ℝ≥0∞} (hf : Measurable f)
+theorem setLIntegral_le_lintegral_rearr_of_le [SFinite μ] {f : X → ℝ≥0∞} (hf : Measurable f)
     {A : Set X} {t : ℝ} (ht : 0 ≤ t) (hA : μ A ≤ ENNReal.ofReal t) :
     ∫⁻ x in A, f x ∂μ ≤ ∫⁻ s in Ioc 0 t, rearr μ f s := by
   rw [lintegral_Ioc_rearr_eq_iInf hf ht]
@@ -252,7 +252,7 @@ theorem thesis_theorem_3_25_le [SFinite μ] {p : ℝ} {f : X → ℝ≥0∞}
   set t := (μ A).toReal
   have ht : 0 < t := ENNReal.toReal_pos hA0.ne' hAtop.ne
   have hAt : μ A = ENNReal.ofReal t := (ENNReal.ofReal_toReal hAtop.ne).symm
-  have hHL := setLIntegral_le_lintegral_rearr hf ht.le hAt.le
+  have hHL := setLIntegral_le_lintegral_rearr_of_le hf ht.le hAt.le
   refine le_trans ?_ (le_iSup₂ (f := fun (s : ℝ) (_ : 0 < s) =>
     ENNReal.ofReal s ^ p⁻¹ * maxFun μ f s) t ht)
   have hkey : (μ A ^ (1 - p⁻¹))⁻¹ = ENNReal.ofReal t ^ p⁻¹ * (ENNReal.ofReal t)⁻¹ := by

@@ -32,6 +32,8 @@ import GrothendieckMarcinkiewicz.Lattice.DunfordPettis
 import GrothendieckMarcinkiewicz.Lattice.CKDualCompact
 import GrothendieckMarcinkiewicz.Lattice.GrothendieckCriterion
 import GrothendieckMarcinkiewicz.Lattice.Prop233Thesis
+import GrothendieckMarcinkiewicz.Lattice.Phillips
+import GrothendieckMarcinkiewicz.Lattice.Theorem131
 import GrothendieckMarcinkiewicz.Space.DualOC
 import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Space.Composition

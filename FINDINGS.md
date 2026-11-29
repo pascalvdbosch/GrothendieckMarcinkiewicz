@@ -127,3 +127,33 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
 - A direct proof without the `C(K)` representation does not work. Finite blocks are elementary,
   but gluing them needs countable additivity of the representing measures: positive functionals
   on `E`, for instance on `M_ψ`, can be singular and only see tails.
+
+## Kühn's theorem (thesis Theorem 2.21) — still imported
+
+- No proof is given in the thesis or in de Pagter–Sukochev (arXiv:1912.01162), which cite Kühn,
+  Arch. Math. 35 (1980), and Meyer-Nieberg, Theorem 5.3.13. The survey of González–Kania
+  attributes to Kühn that Grothendieck and positive Grothendieck coincide under countable
+  interpolation.
+- A tempting reduction is false: under the interpolation property, weak* null sequences in `E'`
+  need not have weak* null moduli. For `E = ℓ∞` (Dedekind complete) the Josefson–Nissenzweig
+  theorem gives weak* null `μₙ` with `‖μₙ‖ = |μₙ|(1) = 1`.
+- What is formalized and would be needed: the dual Banach lattice `LDual`, band projections and
+  disjointification (with a fixed functional `Φ` instead of the norm, the Dunford–Pettis
+  construction gives disjoint `dᵢ ≤ gₙᵢ` with `Φ(dᵢ) ≥ ε/2` whenever `Φ((gₙ - u)⁺)` is not
+  uniformly small). The missing step is the order-bounded case: positive weak* null sequences
+  in an order interval `[0, u]` of `E'` are weakly null (order intervals of a KB-space are
+  weakly compact; this needs `E ⊆ E''` to be an ideal/band, i.e. Nakano's theorem).
+
+## Theorem 3.25 and Lemma 3.26 without Proposition 3.24
+
+- The thesis proves `≤` in Theorem 3.25 through non-atomic spaces and the product with `[0, 1]`.
+  The formal proof uses the truncation formula at `λ = f*(t)`, a finite-measure set between
+  `{f > λ}` and `{f > s}` (σ-finiteness), and concavity of `r ↦ r^{1/p'}`. Lemma 3.26 follows
+  from the truncation formula and `(u - c)⁺ + (v - c)⁺ ≤ (u + v - c)⁺`, for every s-finite
+  measure. Proposition 3.24 itself is proved too, via Sierpiński's theorem.
+
+## Theorem 1.31
+
+- Proved via Grothendieck's criterion (test functions in `[0, 1]`), gluing by countable
+  suprema in `C(K)` and the diagonal form of Phillips' lemma (with Rosenthal's lemma). For
+  Stonean `K` the countable suprema are the regularizations `g(x) = sup {r : x ∈ cl{h > r}}`.

@@ -1,7 +1,7 @@
 import GrothendieckMarcinkiewicz.Lattice.Prop233Thesis
 import GrothendieckMarcinkiewicz.Space.Composition
 import GrothendieckMarcinkiewicz.Measure.Lemma42
-import GrothendieckMarcinkiewicz.Lattice.Lotz
+import GrothendieckMarcinkiewicz.Lattice.LotzThesis
 import GrothendieckMarcinkiewicz.Gauge.DivAnti
 
 /-!
@@ -298,7 +298,7 @@ theorem thesis_theorem_5_5_sufficiency
       ae_restrict_mem (measurableSet_Iγ γ)] with t h1 h2 h0 ht
     rw [h1, h0, Pi.smul_apply, h2, smul_eq_mul]
     exact mul_nonneg (by norm_num) (div_nonneg (hψ.pos ht.2).le ht.2.le)
-  refine thesis_theorem_2_34 hK thesis_prop_2_33_via_criterion MSp.countableInterpolation
+  refine thesis_theorem_2_34_via_lemma_2_31 hK thesis_prop_2_33_via_criterion MSp.countableInterpolation
     (MSp.dualOrderContinuous hψ hgap) G ?_ ?_ w₀ hw₀ ?_ ?_
   · rintro T ⟨e, rfl⟩ x hx; exact MSp.compL_nonneg e hx
   · rintro T ⟨e, rfl⟩ f g - - hfg

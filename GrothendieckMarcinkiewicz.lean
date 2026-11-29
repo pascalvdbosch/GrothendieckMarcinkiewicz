@@ -5,6 +5,7 @@ import GrothendieckMarcinkiewicz.Gauge.Packing
 import GrothendieckMarcinkiewicz.Lattice.Basic
 import GrothendieckMarcinkiewicz.Lattice.Dual
 import GrothendieckMarcinkiewicz.Lattice.Lotz
+import GrothendieckMarcinkiewicz.Lattice.LotzThesis
 import GrothendieckMarcinkiewicz.Rearrangement.Basic
 import GrothendieckMarcinkiewicz.Rearrangement.Truncation
 import GrothendieckMarcinkiewicz.Rearrangement.Marcinkiewicz

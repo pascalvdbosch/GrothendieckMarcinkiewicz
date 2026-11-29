@@ -111,6 +111,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Positive functionals on `C(X)` as regular measures (Riesz–Markov–Kakutani, Theorem 2.19 for positive functionals); solid norm on `C(X)` | `GM.exists_regular_rep`, `ContinuousMap.instHasSolidNorm` | Lattice/CKMeasures |
 | Infinite disjoint extraction in `C(X)` (replaces Dunford–Pettis and Grothendieck's criterion in Proposition 2.33) | `GM.exists_disjoint_extraction`, `extraction_step` | Lattice/Extraction |
 | **Proposition 2.33**, every Banach lattice; replaces the former import | `GM.thesis_prop_2_33` | Lattice/Prop233 |
+| **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem (Proposition 2.33 is proved) | `GM.thesis_theorem_2_34` | Lattice/Lotz |
 
 ## Imported (assumed, with reference)

@@ -39,10 +39,10 @@ theorem fDisjoint_comp_of_inverse (T S : E →L[ℝ] E) (hTpos : ∀ x, 0 ≤ x 
     rwa [map_sub] at hlt
 
 omit [HasSolidNorm E] in
-/-- **Thesis, Theorem 2.34.** The solid-norm axiom is not used in this step (it enters through
-the imported theorems, which are stated per space). -/
-theorem thesis_theorem_2_34 (hK : Imported.KuehnSufficiency E) (h233 : Imported.Prop233 E)
-    (hCI : CountableInterpolation E) (hOC : DualOrderContinuous E)
+/-- The core of Lotz's argument (thesis, proof of Theorem 2.34, after the norming vectors
+have been found): a weak* null disjoint sequence of positive functionals with uniform norming
+vectors on finite sets contradicts the two conditions on `G`. -/
+theorem lotz_core (h233 : Imported.Prop233 E)
     (G : Set (E →L[ℝ] E)) (hGpos : ∀ T ∈ G, ∀ x, 0 ≤ x → 0 ≤ T x)
     (hGdis : ∀ T ∈ G, ∀ f g : StrongDual ℝ E, IsPosFun f → IsPosFun g → FDisjoint f g →
       FDisjoint (f.comp T) (g.comp T))
@@ -50,39 +50,12 @@ theorem thesis_theorem_2_34 (hK : Imported.KuehnSufficiency E) (h233 : Imported.
     (h1 : ∀ u : E, ‖u‖ ≤ 1 → ∃ T ∈ G, |u| ≤ T u₀)
     (h2 : ∀ (u : ℕ → E) (T : ℕ → E →L[ℝ] E), (∀ n, 0 ≤ u n ∧ u n ≤ u₀) →
       Pairwise (fun i j => LDisjoint (u i) (u j)) → (∀ n, T n ∈ G) →
-      ∃ v, 0 ≤ v ∧ ∀ n, T n (u n) ≤ v) :
-    IsGrothendieck E := by
-  apply hK hCI hOC
-  intro f hpos hdis hw Φ
-  by_contra hnot
-  -- a subsequence on which `±Φ` stays above `ε`
-  obtain ⟨ε, hε, Ψ, ψ, hψ, hΨ⟩ : ∃ ε > 0, ∃ Ψ : StrongDual ℝ (StrongDual ℝ E), ∃ ψ : ℕ → ℕ,
-      StrictMono ψ ∧ ∀ k, ε ≤ Ψ (f (ψ k)) := by
-    rw [Metric.tendsto_atTop] at hnot
-    push Not at hnot
-    obtain ⟨ε, hε, hfreq⟩ := hnot
-    have hfr : ∃ᶠ n in atTop, ε ≤ Φ (f n) ∨ Φ (f n) ≤ -ε := by
-      rw [frequently_atTop]
-      intro N
-      obtain ⟨n, hn, hdist⟩ := hfreq N
-      refine ⟨n, hn, ?_⟩
-      rw [Real.dist_eq, sub_zero] at hdist
-      rcases le_abs'.1 hdist with h | h
-      · exact Or.inr h
-      · exact Or.inl h
-    rcases frequently_or_distrib.1 hfr with h | h
-    · obtain ⟨ψ, hψ, hψ'⟩ := extraction_of_frequently_atTop h
-      exact ⟨ε, hε, Φ, ψ, hψ, hψ'⟩
-    · obtain ⟨ψ, hψ, hψ'⟩ := extraction_of_frequently_atTop h
-      exact ⟨ε, hε, -Φ, ψ, hψ, fun k => by simp only [neg_apply]; linarith [hψ' k]⟩
-  set g : ℕ → StrongDual ℝ E := fun k => f (ψ k) with hg
-  have hgpos : ∀ k, IsPosFun (g k) := fun k => hpos _
-  have hgdis : Pairwise fun i j => FDisjoint (g i) (g j) := fun i j hij =>
-    hdis (hψ.injective.ne hij)
-  have hgw : ∀ x, Tendsto (fun k => g k x) atTop (𝓝 0) := fun x =>
-    (hw x).comp hψ.tendsto_atTop
+      ∃ v, 0 ≤ v ∧ ∀ n, T n (u n) ≤ v)
+    (g : ℕ → StrongDual ℝ E) (hgpos : ∀ k, IsPosFun (g k))
+    (hgdis : Pairwise fun i j => FDisjoint (g i) (g j))
+    (hgw : ∀ x, Tendsto (fun k => g k x) atTop (𝓝 0)) {δ : ℝ} (hδ : 0 < δ)
+    (hnorm : ∀ A : Finset ℕ, ∃ x : E, ‖x‖ ≤ 1 ∧ ∀ n ∈ A, δ < g n x) : False := by
   -- norming vectors for the blocks `[N², (N+1)²)`
-  obtain ⟨δ, hδ, hnorm⟩ := exists_norming g Ψ hε hΨ
   set B : ℕ → Finset ℕ := fun N => Ico (N ^ 2) ((N + 1) ^ 2) with hB
   choose x hx1 hx2 using fun N => hnorm (B N)
   choose S hSG hSu using fun N => h1 (x N) (hx1 N)
@@ -131,5 +104,51 @@ theorem thesis_theorem_2_34 (hK : Imported.KuehnSufficiency E) (h233 : Imported.
   have hto : Tendsto (fun m => g (ν m) w) atTop (𝓝 0) := (hgw w).comp hν.tendsto_atTop
   obtain ⟨m, hm⟩ := (hto.eventually (gt_mem_nhds hε')).exists
   exact absurd (hlow m) (not_le.2 hm)
+
+omit [HasSolidNorm E] in
+/-- **Thesis, Theorem 2.34.** The solid-norm axiom is not used in this step (it enters through
+the imported theorems, which are stated per space). -/
+theorem thesis_theorem_2_34 (hK : Imported.KuehnSufficiency E) (h233 : Imported.Prop233 E)
+    (hCI : CountableInterpolation E) (hOC : DualOrderContinuous E)
+    (G : Set (E →L[ℝ] E)) (hGpos : ∀ T ∈ G, ∀ x, 0 ≤ x → 0 ≤ T x)
+    (hGdis : ∀ T ∈ G, ∀ f g : StrongDual ℝ E, IsPosFun f → IsPosFun g → FDisjoint f g →
+      FDisjoint (f.comp T) (g.comp T))
+    (u₀ : E) (hu₀ : 0 ≤ u₀)
+    (h1 : ∀ u : E, ‖u‖ ≤ 1 → ∃ T ∈ G, |u| ≤ T u₀)
+    (h2 : ∀ (u : ℕ → E) (T : ℕ → E →L[ℝ] E), (∀ n, 0 ≤ u n ∧ u n ≤ u₀) →
+      Pairwise (fun i j => LDisjoint (u i) (u j)) → (∀ n, T n ∈ G) →
+      ∃ v, 0 ≤ v ∧ ∀ n, T n (u n) ≤ v) :
+    IsGrothendieck E := by
+  apply hK hCI hOC
+  intro f hpos hdis hw Φ
+  by_contra hnot
+  -- a subsequence on which `±Φ` stays above `ε`
+  obtain ⟨ε, hε, Ψ, ψ, hψ, hΨ⟩ : ∃ ε > 0, ∃ Ψ : StrongDual ℝ (StrongDual ℝ E), ∃ ψ : ℕ → ℕ,
+      StrictMono ψ ∧ ∀ k, ε ≤ Ψ (f (ψ k)) := by
+    rw [Metric.tendsto_atTop] at hnot
+    push Not at hnot
+    obtain ⟨ε, hε, hfreq⟩ := hnot
+    have hfr : ∃ᶠ n in atTop, ε ≤ Φ (f n) ∨ Φ (f n) ≤ -ε := by
+      rw [frequently_atTop]
+      intro N
+      obtain ⟨n, hn, hdist⟩ := hfreq N
+      refine ⟨n, hn, ?_⟩
+      rw [Real.dist_eq, sub_zero] at hdist
+      rcases le_abs'.1 hdist with h | h
+      · exact Or.inr h
+      · exact Or.inl h
+    rcases frequently_or_distrib.1 hfr with h | h
+    · obtain ⟨ψ, hψ, hψ'⟩ := extraction_of_frequently_atTop h
+      exact ⟨ε, hε, Φ, ψ, hψ, hψ'⟩
+    · obtain ⟨ψ, hψ, hψ'⟩ := extraction_of_frequently_atTop h
+      exact ⟨ε, hε, -Φ, ψ, hψ, fun k => by simp only [neg_apply]; linarith [hψ' k]⟩
+  set g : ℕ → StrongDual ℝ E := fun k => f (ψ k) with hg
+  have hgpos : ∀ k, IsPosFun (g k) := fun k => hpos _
+  have hgdis : Pairwise fun i j => FDisjoint (g i) (g j) := fun i j hij =>
+    hdis (hψ.injective.ne hij)
+  have hgw : ∀ x, Tendsto (fun k => g k x) atTop (𝓝 0) := fun x =>
+    (hw x).comp hψ.tendsto_atTop
+  obtain ⟨δ, hδ, hnorm⟩ := exists_norming g Ψ hε hΨ
+  exact lotz_core h233 G hGpos hGdis u₀ hu₀ h1 h2 g hgpos hgdis hgw hδ hnorm
 
 end GM

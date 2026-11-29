@@ -115,6 +115,15 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
   excluded step by step. In a large block half of the functionals keep mass `1/2` off `Z`; the
   finite block lemma below an Urysohn function vanishing on `Z` gives disjoint pieces; and one of
   the disjoint closed level sets `{v ≥ 1/4}` has small `ρ`-measure and is added to `Z`.
+- The thesis's own route is formalized as well (2026-11-29). Dunford–Pettis in an abstract L-space
+  was proved with band projections `P_x y = lim y ∧ n x` (L-spaces have monotone convergence),
+  a disjointification of the pieces `(aₙ⁺ - Nₙ Σ_{k<n} |a_k|)⁺`, and a scalar gliding hump; no
+  representation theorem is needed. Grothendieck's criterion (iii) ⇒ (i) on `C(K)'` needs the
+  converse of Dunford–Pettis, which goes through `L²(μ)`: order intervals of `C(K)'` are images
+  of a Hilbert ball under the adjoint of `C(K) → L²(μ)` (Cauchy–Schwarz for positive functionals
+  plus Hahn–Banach, no Radon–Nikodym), hence weakly compact by Gantmacher. The test functions
+  for (iii) ⇒ (i) still use the extraction lemma, applied to the disjoint pieces of the
+  Dunford–Pettis construction.
 - A direct proof without the `C(K)` representation does not work. Finite blocks are elementary,
   but gluing them needs countable additivity of the representing measures: positive functionals
   on `E`, for instance on `M_ψ`, can be singular and only see tails.

@@ -187,6 +187,12 @@ keeping the current proofs as alternatives (`*_via_*` names for the thesis route
         cuts `h_m` down so that `b⁻` is small on it.
      f. (iii) ⇒ (i) of 2.24 from d, e; (i) ⇒ (iii) from 2.26.
      g. Proposition 2.33 via Corollary 2.29, 2.24, Lemmas 2.5, 2.6.
+     All done 2026-11-29 (`Lattice/CKDualCompact`, `Lattice/GrothendieckCriterion`,
+     `Lattice/Prop233Thesis`); Theorem 5.5 now uses `thesis_prop_2_33_via_criterion` and
+     Theorem 6.8 uses `thesis_lemma_1_30_via_gantmacher`.
+     Remaining in item 3: ca(Σ) as an L-space (2.17), signed RMK (2.19), Corollary 2.20,
+     Lemma 2.23, the open-set form (ii) of 2.24, and the converse direction of 2.26 in general
+     L-spaces (done for `C(K)'`).
 4. Theorem 2.15 (Kakutani–Bohnenblust–Nakano), Theorem 1.31 (Grothendieck: `C(K)`, `K` Stonean).
 5. Chapter 3: Lemmas 3.2, 3.5, 3.9, 3.14, 3.20, 3.22, 3.23, Proposition 3.24, Theorem 3.25,
    Lemma 3.26.

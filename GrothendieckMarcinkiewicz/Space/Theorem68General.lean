@@ -1,5 +1,5 @@
 import GrothendieckMarcinkiewicz.Space.Theorem68
-import GrothendieckMarcinkiewicz.Banach.Lemma130
+import GrothendieckMarcinkiewicz.Banach.Ch1Thesis
 
 /-!
 # Theorem 6.8 for arbitrary σ-finite measure spaces
@@ -26,7 +26,7 @@ variable {X : Type} [MeasurableSpace X] {μ : Measure X} [SigmaFinite μ] {ψ : 
 theorem MSp.isGrothendieck_of_standard
     (hall : ∀ (ν : Measure ((ℕ ⊕ Unit) → ℝ)) [SigmaFinite ν], ν univ = μ univ →
       IsGrothendieck (MSp ν ψ)) : IsGrothendieck (MSp μ ψ) := by
-  refine thesis_lemma_1_30 fun f => ?_
+  refine thesis_lemma_1_30_via_gantmacher fun f => ?_
   -- measurable representatives and the map `H`
   set r : ℕ → X → ℝ := fun n => (f n : X →ₘ[μ] ℝ).aestronglyMeasurable.mk _
   have hr : ∀ n, Measurable (r n) := fun n =>

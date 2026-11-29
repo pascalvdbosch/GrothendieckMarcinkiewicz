@@ -34,6 +34,7 @@ import GrothendieckMarcinkiewicz.Lattice.GlidingHump
 import GrothendieckMarcinkiewicz.Lattice.DunfordPettis
 import GrothendieckMarcinkiewicz.Lattice.CKDualCompact
 import GrothendieckMarcinkiewicz.Lattice.GrothendieckCriterion
+import GrothendieckMarcinkiewicz.Lattice.SignedRMK
 import GrothendieckMarcinkiewicz.Lattice.Prop233Thesis
 import GrothendieckMarcinkiewicz.Lattice.Phillips
 import GrothendieckMarcinkiewicz.Lattice.Theorem131

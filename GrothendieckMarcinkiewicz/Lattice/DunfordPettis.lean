@@ -52,17 +52,13 @@ theorem bpPos_sum_le {t : ℕ → E} (ht : ∀ j, 0 ≤ t j) {y : E} (hy : 0 ≤
     exact (bpPos_add_left_le hL (ht a) (sum_nonneg fun j _ => ht j) hy).trans
       (add_le_add le_rfl ih)
 
-/-- The core of Dunford–Pettis: on a relatively weakly sequentially compact set of an L-space,
-`‖(a⁺ - u)⁺‖ ≤ ε` uniformly for a suitable `u ≥ 0`. -/
-theorem exists_posPart_sub_le {A : Set E} (hA : IsRelWeaklySeqCompact A) {ε : ℝ} (hε : 0 < ε) :
-    ∃ u : E, 0 ≤ u ∧ ∀ a ∈ A, ‖(a⁺ - u)⁺‖ ≤ ε := by
-  classical
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨R, hR⟩ := bounded_of_isRelWeaklySeqCompact hA
-  set M := |R| + 1
-  have hM : 0 < M := by positivity
-  have hAM : ∀ a ∈ A, ‖a‖ ≤ M := fun a ha => (hR a ha).trans (by linarith [le_abs_self R])
+/-- The growth sequence of the Dunford–Pettis proof: if no `u` works for `ε`, there are `aₙ ∈ A`,
+`wₙ ≥ 0` dominating the earlier `|a_k|`, and fast growing `Nₙ` with `‖(aₙ⁺ - Nₙ wₙ)⁺‖ > ε`. -/
+theorem exists_growth_seq {A : Set E} {M ε : ℝ} (hε : 0 < ε) (hM : 0 < M)
+    (hcon : ∀ u : E, 0 ≤ u → ∃ a ∈ A, ε < ‖(a⁺ - u)⁺‖) :
+    ∃ (a w : ℕ → E) (N : ℕ → ℕ), (∀ n, a n ∈ A) ∧ (∀ n, 0 ≤ w n) ∧
+      (∀ k n, k < n → |a k| ≤ w n) ∧ (∀ n, ε < ‖((a n)⁺ - N n • w n)⁺‖) ∧
+      (∀ n, (0 : ℝ) < N n) ∧ ∀ n, M / N n ≤ ε / 2 ^ (n + 3) := by
   choose pick hpickA hpick using hcon
   -- the growth factors
   set N : ℕ → ℕ := fun n => ⌈M * 2 ^ (n + 3) / ε⌉₊ + 1
@@ -88,16 +84,22 @@ theorem exists_posPart_sub_le {A : Set E} (hA : IsRelWeaklySeqCompact A) {ε : �
     rw [hw_succ]; exact le_add_of_nonneg_right (abs_nonneg _)
   have hak : ∀ k n, k < n → |a k| ≤ w n := fun k n h =>
     (by rw [hw_succ]; exact le_add_of_nonneg_left (hw0 k) : |a k| ≤ w (k + 1)).trans (hwmono h)
-  -- a weakly convergent subsequence
-  obtain ⟨φ, aL, hφ, hconv⟩ := hA a haA
-  set b : ℕ → E := fun j => a (φ j)
-  set t : ℕ → E := fun j => ((b j)⁺ - N (φ j) • w (φ j))⁺
+  exact ⟨a, w, N, haA, hw0, hak, ha, hNpos, hMN⟩
+
+/-- The disjointification of the Dunford–Pettis proof: from a growth sequence, disjoint pieces
+`0 ≤ dᵢ ≤ bᵢ⁺` with `‖dᵢ‖ > ε/2`. -/
+theorem exists_disjoint_pieces {b w : ℕ → E} {N : ℕ → ℕ} {M ε : ℝ} (hε : 0 < ε)
+    (hbM : ∀ j, ‖b j‖ ≤ M) (hw0 : ∀ j, 0 ≤ w j) (hbw : ∀ i j, i < j → |b i| ≤ w j)
+    (hbt : ∀ j, ε < ‖((b j)⁺ - N j • w j)⁺‖) (hNpos : ∀ j, (0 : ℝ) < N j)
+    (hMN : ∀ j, M / N j ≤ ε / 2 ^ (j + 3)) :
+    ∃ d : ℕ → E, (∀ i, 0 ≤ d i) ∧ (∀ i, d i ≤ (b i)⁺) ∧ (∀ i j, i ≠ j → d i ⊓ d j = 0) ∧
+      ∀ i, ε / 2 < ‖d i‖ := by
+  set t : ℕ → E := fun j => ((b j)⁺ - N j • w j)⁺
   have ht0 : ∀ j, 0 ≤ t j := fun j => posPart_nonneg _
   have htb : ∀ j, t j ≤ (b j)⁺ := fun j => by
-    calc t j ≤ ((b j)⁺)⁺ := posPart_mono (sub_le_self _ (nsmul_nonneg (hw0 _) _))
+    calc t j ≤ ((b j)⁺)⁺ := posPart_mono (sub_le_self _ (nsmul_nonneg (hw0 j) _))
       _ = (b j)⁺ := posPart_of_nonneg (posPart_nonneg _)
-  have htε : ∀ j, ε < ‖t j‖ := fun j => ha (φ j)
-  have hbM : ∀ j, ‖b j‖ ≤ M := fun j => hAM _ (haA _)
+  have htε : ∀ j, ε < ‖t j‖ := fun j => hbt j
   -- almost disjointness
   have hcross : ∀ i j, i < j → ‖bpPos (t j) (t i)‖ ≤ ε / 2 ^ (j + 3) := by
     intro i j hij
@@ -106,24 +108,21 @@ theorem exists_posPart_sub_le {A : Set E} (hA : IsRelWeaklySeqCompact A) {ε : �
     have hx : 0 ≤ x := abs_nonneg _
     have hy : 0 ≤ y := abs_nonneg _
     have hti : t i ≤ y := (htb i).trans (posPart_le_abs' _)
-    have htj : t j ≤ (x - N (φ j) • y)⁺ := posPart_mono (sub_le_sub (posPart_le_abs' _)
-      (nsmul_le_nsmul_right (hak _ _ (hφ hij)) _))
-    set Y := bpPos ((x - N (φ j) • y)⁺) y
+    have htj : t j ≤ (x - N j • y)⁺ := posPart_mono (sub_le_sub (posPart_le_abs' _)
+      (nsmul_le_nsmul_right (hbw i j hij) _))
+    set Y := bpPos ((x - N j • y)⁺) y
     have h1 : bpPos (t j) (t i) ≤ Y :=
       (bpPos_mono hL (ht0 j) (ht0 i) hti).trans
         (bpPos_mono_left hL (ht0 j) (posPart_nonneg _) htj hy)
     have hY0 : 0 ≤ Y := bpPos_nonneg hL (posPart_nonneg _) hy
-    have h2 := nsmul_bpPos_posPart_le hL hx hy (N (φ j))
-    have h3 : (N (φ j) : ℝ) * ‖Y‖ ≤ M := by
+    have h2 := nsmul_bpPos_posPart_le hL hx hy (N j)
+    have h3 : (N j : ℝ) * ‖Y‖ ≤ M := by
       have := norm_le_of_nonneg_le (nsmul_nonneg hY0 _) h2
       rw [← Nat.cast_smul_eq_nsmul ℝ, norm_smul, Real.norm_natCast, norm_abs_eq_norm] at this
       exact this.trans (hbM j)
-    have h4 : ‖Y‖ ≤ M / N (φ j) := by rw [le_div_iff₀ (hNpos _), mul_comm]; exact h3
-    have h5 : ε / 2 ^ (φ j + 3) ≤ ε / 2 ^ (j + 3) :=
-      div_le_div_of_nonneg_left hε.le (by positivity)
-        (pow_le_pow_right₀ (by norm_num) (Nat.add_le_add_right (hφ.id_le j) 3))
+    have h4 : ‖Y‖ ≤ M / N j := by rw [le_div_iff₀ (hNpos _), mul_comm]; exact h3
     exact (norm_le_of_nonneg_le (bpPos_nonneg hL (ht0 j) (ht0 i)) h1).trans
-      (h4.trans ((hMN _).trans h5))
+      (h4.trans (hMN _))
   -- disjointification
   set Rs : ℕ → ℕ → E := fun i K => ∑ j ∈ Ico (i + 1) (i + 1 + K), t j
   have hRs0 : ∀ i K, 0 ≤ Rs i K := fun i K => sum_nonneg fun j _ => ht0 j
@@ -188,6 +187,29 @@ theorem exists_posPart_sub_le {A : Set E} (hA : IsRelWeaklySeqCompact A) {ε : �
     · rw [inf_comm]
       exact le_antisymm ((inf_le_inf_left _ (hdt i)).trans (hdt' j i h).le)
         (le_inf (hd0 j) (hd0 i))
+  exact ⟨d, hd0, fun i => (hdt i).trans (htb i), hdis, hdnorm⟩
+
+/-- The core of Dunford–Pettis: on a relatively weakly sequentially compact set of an L-space,
+`‖(a⁺ - u)⁺‖ ≤ ε` uniformly for a suitable `u ≥ 0`. -/
+theorem exists_posPart_sub_le {A : Set E} (hA : IsRelWeaklySeqCompact A) {ε : ℝ} (hε : 0 < ε) :
+    ∃ u : E, 0 ≤ u ∧ ∀ a ∈ A, ‖(a⁺ - u)⁺‖ ≤ ε := by
+  classical
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨R, hR⟩ := bounded_of_isRelWeaklySeqCompact hA
+  set M := |R| + 1
+  have hM : 0 < M := by positivity
+  have hAM : ∀ a ∈ A, ‖a‖ ≤ M := fun a ha => (hR a ha).trans (by linarith [le_abs_self R])
+  obtain ⟨a, w, N, haA, hw0, hak, ha, hNpos, hMN⟩ := exists_growth_seq hL hε hM hcon
+  -- a weakly convergent subsequence
+  obtain ⟨φ, aL, hφ, hconv⟩ := hA a haA
+  set b : ℕ → E := fun j => a (φ j)
+  have hbM : ∀ j, ‖b j‖ ≤ M := fun j => hAM _ (haA _)
+  obtain ⟨d, hd0, hdb, hdis, hdnorm⟩ := exists_disjoint_pieces hL (b := b) (w := fun j => w (φ j))
+    (N := fun j => N (φ j)) hε hbM (fun j => hw0 _) (fun i j hij => hak _ _ (hφ hij))
+    (fun j => ha _) (fun j => hNpos _) (fun j => (hMN _).trans
+      (div_le_div_of_nonneg_left hε.le (by positivity)
+        (pow_le_pow_right₀ (by norm_num) (Nat.add_le_add_right (hφ.id_le j) 3))))
   -- the functionals
   set ψ : ℕ → StrongDual ℝ E := fun i => bpFun hL (hd0 i)
   have hψsum : ∀ y J, ∑ i ∈ range J, |ψ i y| ≤ ‖y‖ := fun y J =>
@@ -199,11 +221,11 @@ theorem exists_posPart_sub_le {A : Set E} (hA : IsRelWeaklySeqCompact A) {ε : �
     have hneg : bpPos (d k) (b k)⁻ = 0 := by
       refine bpPos_eq_zero hL (hd0 k) (negPart_nonneg _) (le_antisymm ?_
         (le_inf (negPart_nonneg _) (hd0 k)))
-      calc (b k)⁻ ⊓ d k ≤ (b k)⁻ ⊓ (b k)⁺ := inf_le_inf_left _ ((hdt k).trans (htb k))
+      calc (b k)⁻ ⊓ d k ≤ (b k)⁻ ⊓ (b k)⁺ := inf_le_inf_left _ (hdb k)
         _ = 0 := by rw [inf_comm]; exact posPart_inf_negPart_eq_zero _
     have hpos : d k ≤ bpPos (d k) (b k)⁺ := by
       calc d k = bpPos (d k) (d k) := (bpPos_self hL (hd0 k)).symm
-        _ ≤ bpPos (d k) (b k)⁺ := bpPos_mono hL (hd0 k) (hd0 k) ((hdt k).trans (htb k))
+        _ ≤ bpPos (d k) (b k)⁺ := bpPos_mono hL (hd0 k) (hd0 k) (hdb k)
     show ε / 2 ≤ bpFun hL (hd0 k) (b k)
     rw [bpFun_apply, hneg, norm_zero, sub_zero]
     exact (hdnorm k).le.trans (norm_le_of_nonneg_le (hd0 k) hpos)

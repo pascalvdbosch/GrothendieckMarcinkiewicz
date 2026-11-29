@@ -28,6 +28,7 @@ import GrothendieckMarcinkiewicz.Lattice.DualPIdeal
 import GrothendieckMarcinkiewicz.Lattice.BandProj
 import GrothendieckMarcinkiewicz.Lattice.GlidingHump
 import GrothendieckMarcinkiewicz.Lattice.DunfordPettis
+import GrothendieckMarcinkiewicz.Lattice.CKDualCompact
 import GrothendieckMarcinkiewicz.Space.DualOC
 import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Space.Composition

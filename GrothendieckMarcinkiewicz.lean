@@ -80,3 +80,4 @@ import GrothendieckMarcinkiewicz.Gauge.DivAnti
 import GrothendieckMarcinkiewicz.Gauge.Profile
 import GrothendieckMarcinkiewicz.Lattice.CaComplete
 import GrothendieckMarcinkiewicz.Lattice.RcaSpace
+import GrothendieckMarcinkiewicz.Space.Theorem68Thesis

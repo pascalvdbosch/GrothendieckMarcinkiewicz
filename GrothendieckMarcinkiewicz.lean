@@ -87,3 +87,4 @@ import GrothendieckMarcinkiewicz.Space.Lemma66
 import GrothendieckMarcinkiewicz.Measure.Lemma65
 import GrothendieckMarcinkiewicz.Space.Prop67Step1
 import GrothendieckMarcinkiewicz.Lattice.KBN
+import GrothendieckMarcinkiewicz.Gauge.Lemma330

@@ -11,6 +11,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 3.29 (both parts; also literal `inf = 1` form) | `IsGauge.one_le_dil`, `thesis_lemma_3_29`, `thesis_lemma_3_29'` | Gauge/Basic |
 | Condition (20) as `inf_t M_ψ(s,t) > 1` | `IsGauge.lowerGap_iff_iInf` | Gauge/Basic |
 | Lemma 3.30, sufficiency: `∫₀ᵗ ψ(u)/u du ≤ (s-1)α/(α-1) ψ(t)` | `IsGauge.thesis_lemma_3_30` | Gauge/Basic |
+| **Lemma 3.30, necessity** for `γ = ∞` (`ψ(t) log s ≤ ∫_t^{st} ψ(u)/u ≤ Cψ(st)`), and its failure for finite `γ` (`ψ = min(√t, 1)`) | `GM.thesis_lemma_3_30_necessity`, `thesis_lemma_3_30_finite` | Gauge/Lemma330 |
 | Lemma 3.32 (γ = ∞) | `IsGauge.thesis_lemma_3_32` | Gauge/Doubling |
 | (20) ⇔ lower power estimate (used throughout the notes) | `IsGauge.lowerGap_iff_lowerPower` | Gauge/Doubling |
 | `atomic-packing.md`: packing condition (1) ⇔ power condition (2) | `GM.AtomicPacking.packing_iff_powerPacking` | Gauge/Packing |

@@ -50,6 +50,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Definition 3.28: Marcinkiewicz norm is a function norm (3.1) with the Fatou property (3.3); Lemma 3.18 | `marcNorm_add_le`, `marcNorm_const_mul`, `marcNorm_mono_ae`, `marcNorm_eq_zero_iff`, `rearr_iSup`, `marcNorm_iSup` | Rearrangement/Marcinkiewicz |
 | Lemma 3.31 (both directions; explicit constant) | `weakNorm_le_marcNorm`, `marcNorm_le_weakNorm` | Rearrangement/Marcinkiewicz |
 | Definition 3.28 / Lemma 3.2: `M_ψ(μ)` as a real normed lattice with solid norm (`MSp μ ψ`) | `GM.MSp`, instances | Space/Basic |
+| **Definitions 3.1, 3.3, Lemmas 3.2, 3.4** in general: function norms, `M_ρ(μ)` is a normed lattice with solid norm and its elements are finite a.e.; the Fatou property gives completeness; the Marcinkiewicz norm is an instance | `GM.IsFunctionNorm`, `HasFatou`, `IsFunctionNorm.ae_lt_top_of_lt_top`, `FSp`, `FSp.completeSpace`, `isFunctionNorm_marcNorm`, `hasFatou_marcNorm` | Space/FunctionNorm |
 | Lemma 3.4 for `M_ψ(μ)`: completeness via the Fatou property | `GM.MSp.instCompleteSpace` | Space/Complete |
 | Countable interpolation property of `M_ψ(μ)` | `GM.MSp.countableInterpolation` | Space/Interpolation |
 | Supergradients of gauges; Legendre bound `∫(u-λ)⁺ ≤ ψ(a) - λa` | `IsGauge.exists_supergradient`, `lintegral_tsub_le_legendre` | Space/Disjoint |

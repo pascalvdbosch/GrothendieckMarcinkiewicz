@@ -11,6 +11,7 @@ import GrothendieckMarcinkiewicz.Rearrangement.Marcinkiewicz
 import GrothendieckMarcinkiewicz.Rearrangement.WeakLp
 import GrothendieckMarcinkiewicz.Space.Basic
 import GrothendieckMarcinkiewicz.Space.Complete
+import GrothendieckMarcinkiewicz.Space.FunctionNorm
 import GrothendieckMarcinkiewicz.Space.Interpolation
 import GrothendieckMarcinkiewicz.Space.Disjoint
 import GrothendieckMarcinkiewicz.Lattice.QuasiConvex

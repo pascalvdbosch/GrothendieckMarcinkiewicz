@@ -2,6 +2,7 @@ import GrothendieckMarcinkiewicz.Lattice.Theorem213
 import GrothendieckMarcinkiewicz.Lattice.CKMeasures
 import GrothendieckMarcinkiewicz.Lattice.BandProj
 import GrothendieckMarcinkiewicz.Lattice.Kuehn
+import GrothendieckMarcinkiewicz.Lattice.Cor220
 
 /-!
 # Theorem 2.15 (Kakutani–Bohnenblust–Nakano)
@@ -471,5 +472,13 @@ theorem thesis_theorem_2_15 (hL : IsLSpace E) :
   have h2 : g' ≤ h := hmono' _ _ (by rw [hh]; exact le_sup_right)
   rw [← hh]
   exact hmono _ _ (sup_le h1 h2)
+
+/-- **Thesis, Corollary 2.20**, the concrete form: the dual of a principal ideal `E_u` is
+isometrically lattice isomorphic to `L¹(X, μ)` over a locally compact space (Theorem 2.15 applied
+to the L-space `E_u'`). -/
+theorem thesis_corollary_2_20_L1 (u : E) [Fact (0 ≤ u)] :
+    ∃ (X : Type u) (_ : TopologicalSpace X) (_ : LocallyCompactSpace X) (_ : MeasurableSpace X)
+      (μ : Measure X) (T : Lp ℝ 1 μ ≃ₗᵢ[ℝ] LDual (PIdeal u)), ∀ g g', T (g ⊔ g') = T g ⊔ T g' :=
+  thesis_theorem_2_15 (isLSpace_dual_pIdeal u)
 
 end GM

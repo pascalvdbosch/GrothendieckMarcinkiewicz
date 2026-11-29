@@ -495,4 +495,35 @@ theorem thesis_theorem_3_25 [SigmaFinite μ] {p : ℝ} (hp : 1 < p) {f : X → �
     _ = K + lam * δ := hval
     _ ≤ _ := hstep
 
+theorem tsub_add_tsub_le_add_tsub (u v c : ℝ≥0∞) : (u - c) + (v - c) ≤ (u + v) - c := by
+  rcases le_total u c with h | h
+  · rw [tsub_eq_zero_of_le h, zero_add]; exact tsub_le_tsub_right le_add_self c
+  · rcases eq_or_ne c ∞ with rfl | hc
+    · simp
+    refine AddLECancellable.le_tsub_of_add_le_right (ENNReal.cancel_of_ne hc) ?_
+    calc (u - c) + (v - c) + c ≤ (u - c) + v + c := by gcongr; exact tsub_le_self
+      _ = (u - c + c) + v := by ring
+      _ = u + v := by rw [tsub_add_cancel_of_le h]
+
+/-- **Thesis, Lemma 3.26.** `∫₀^{t₁} u* + ∫₀^{t₂} v* ≤ ∫₀^{t₁+t₂} (u + v)*`, for every s-finite
+measure (the thesis proves it on `(0, ∞)` through Proposition 3.24; here it follows from the
+truncation formula and `(u - c)⁺ + (v - c)⁺ ≤ (u + v - c)⁺`). -/
+theorem thesis_lemma_3_26 [SFinite μ] {u v : X → ℝ≥0∞} (hu : Measurable u) (hv : Measurable v)
+    {t₁ t₂ : ℝ} (ht₁ : 0 ≤ t₁) (ht₂ : 0 ≤ t₂) :
+    (∫⁻ s in Ioc 0 t₁, rearr μ u s) + (∫⁻ s in Ioc 0 t₂, rearr μ v s) ≤
+      ∫⁻ s in Ioc 0 (t₁ + t₂), rearr μ (u + v) s := by
+  have h1 := lintegral_Ioc_rearr_eq_iInf (μ := μ) hu ht₁
+  have h2 := lintegral_Ioc_rearr_eq_iInf (μ := μ) hv ht₂
+  have h3 := lintegral_Ioc_rearr_eq_iInf (μ := μ) (hu.add hv) (add_nonneg ht₁ ht₂)
+  refine (add_le_add h1.le h2.le).trans (le_trans ?_ h3.ge)
+  refine le_iInf fun c => le_trans (add_le_add (iInf_le _ c) (iInf_le _ c)) ?_
+  calc (∫⁻ x, (u x - c) ∂μ) + ENNReal.ofReal t₁ * c + ((∫⁻ x, (v x - c) ∂μ) + ENNReal.ofReal t₂ * c)
+      = (∫⁻ x, ((u x - c) + (v x - c)) ∂μ) + ENNReal.ofReal (t₁ + t₂) * c := by
+        have hm : Measurable fun x => u x - c := hu.sub measurable_const
+        rw [lintegral_add_left hm, ENNReal.ofReal_add ht₁ ht₂, add_mul]
+        ring
+    _ ≤ (∫⁻ x, ((u + v) x - c) ∂μ) + ENNReal.ofReal (t₁ + t₂) * c := by
+        gcongr with x
+        exact tsub_add_tsub_le_add_tsub _ _ _
+
 end GM

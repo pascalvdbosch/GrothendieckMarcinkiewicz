@@ -172,6 +172,21 @@ keeping the current proofs as alternatives (`*_via_*` names for the thesis route
    - Theorem 2.13 (done, functional form), dual Banach lattice `LDual` (done), dual of `E_u` is an
      L-space (done); Dunford–Pettis 2.26 and Corollary 2.29; Grothendieck's criterion 2.24.
    - Then Proposition 2.33 along the thesis (keeping the extraction proof).
+   - Done 2026-11-29: `LDual` (dual Banach lattice), band projections in L-spaces, gliding hump,
+     Dunford–Pettis 2.26 (rel. weakly compact ⇒ almost order bounded), Corollary 2.29.
+   - Route for Grothendieck's criterion 2.24 on `C(K)'` (worked out 2026-11-29):
+     a. Hilbert spaces are reflexive (Riesz); bounded sequences have weakly convergent subsequences.
+     b. `i : C(K) → L²(μ)` is weakly compact, and `[-μ, μ] ⊆ i'(r · ball)` (Cauchy–Schwarz and
+        Hahn–Banach on the range of `i`), so order intervals of `C(K)'` are weakly compact
+        (Gantmacher).
+     c. Grothendieck's lemma: a set within `ε` of a weakly compact set for every `ε` is
+        relatively weakly compact (weak* closure in the bidual, closed range of `j`).
+     d. Dunford–Pettis converse on `C(K)'`: almost order bounded ⇒ relatively weakly compact.
+     e. Not almost order bounded ⇒ disjoint test functions: the disjointification of the DP proof
+        gives disjoint `d_i ≤ b_i⁺`; the extraction lemma gives disjoint `h_m`; `FDisjoint(d, b⁻)`
+        cuts `h_m` down so that `b⁻` is small on it.
+     f. (iii) ⇒ (i) of 2.24 from d, e; (i) ⇒ (iii) from 2.26.
+     g. Proposition 2.33 via Corollary 2.29, 2.24, Lemmas 2.5, 2.6.
 4. Theorem 2.15 (Kakutani–Bohnenblust–Nakano), Theorem 1.31 (Grothendieck: `C(K)`, `K` Stonean).
 5. Chapter 3: Lemmas 3.2, 3.5, 3.9, 3.14, 3.20, 3.22, 3.23, Proposition 3.24, Theorem 3.25,
    Lemma 3.26.

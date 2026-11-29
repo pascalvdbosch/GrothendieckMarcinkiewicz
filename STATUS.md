@@ -60,6 +60,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | Lemma 3.27 / estimate of Theorem 5.1 on any s-finite measure space: `∫₀ᵗ(u+v)* ≤ 2ψ(t/2)` for disjoint `u, v` | `lintegral_rearr_add_le_of_disjoint`, `MSp.norm_add_le_of_disjoint` | Space/Disjoint |
 | Lemma 2.8 (conclusion: bounded disjoint sequences weakly null) | `GM.thesis_lemma_2_8` | Lattice/QuasiConvex |
 | **Theorem 5.1, for every s-finite measure** (dual order continuity under (20); uses Theorem 2.7) | `MSp.disjointWeaklyNull`, `MSp.dualOrderContinuous` | Space/DualOC |
+| **Definition 6.3** (measure algebras `Σ/μ` as the separation quotient of `MeasuredSets μ`; Boolean isomorphisms), **Theorem 6.4** in the thesis's form: a σ-finite non-atomic separable measure algebra is isomorphic to that of `(0, μ(X))` (pullback along the indicator map of a measure-dense family into `ℕ → ℝ`, then `isoTheoremStd`) | `GM.MAlg`, `BoolIso`, `BoolIso.ofPullback`, `ae_eq_preimage_of_dense`, `thesis_theorem_6_4` | Measure/MeasureAlgebra |
 | **Definition 6.1, Lemma 6.2** (countably generated σ-finite measure spaces are separable for the Fréchet–Nikodym distance; Mathlib's `IsSeparable`) | `GM.thesis_lemma_6_2` | Measure/Separable |
 | Measure-preserving isomorphisms mod null sets; countable gluing | `GM.AEIso`, `AEIso.exists_glue` | Measure/AEIso |
 | **Lemma 4.2, repaired** (one-sided, all `γ ∈ (0,∞]`, bands of infinite measure handled) | `GM.thesis_lemma_4_2` | Measure/Lemma42 |

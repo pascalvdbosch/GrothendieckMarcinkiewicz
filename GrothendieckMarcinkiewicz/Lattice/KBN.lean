@@ -155,4 +155,321 @@ theorem exists_band_rep (hL : IsLSpace E) (e : E) (he : 0 ≤ e) :
       rw [Se.symm_apply_apply]; rfl
     exact hclosed.mem_of_tendsto (tendsto_bpPos hL he hy) (Eventually.of_forall hmem)
 
+/-! ### Disjoint unions -/
+
+section Sigma
+
+variable {ι : Type*} {K : ι → Type*}
+
+theorem measurable_sigmaMk' [∀ i, MeasurableSpace (K i)] (i : ι) :
+    Measurable (Sigma.mk i : K i → Σ i, K i) := fun _ hs =>
+  (MeasurableSpace.measurableSet_iInf.1 hs) i
+
+theorem measurable_of_sigma [∀ i, MeasurableSpace (K i)] {β : Type*} [MeasurableSpace β]
+    {f : (Σ i, K i) → β} (h : ∀ i, Measurable (f ∘ Sigma.mk i)) : Measurable f := fun _ ht =>
+  MeasurableSpace.measurableSet_iInf.2 fun i => h i ht
+
+/-- A disjoint union of locally compact spaces is locally compact. -/
+theorem locallyCompactSpace_sigma [∀ i, TopologicalSpace (K i)] [∀ i, LocallyCompactSpace (K i)] :
+    LocallyCompactSpace (Σ i, K i) := by
+  refine ⟨fun x n hn => ?_⟩
+  obtain ⟨i, k⟩ := x
+  have hn' : Sigma.mk i ⁻¹' n ∈ 𝓝 k := continuous_sigmaMk.continuousAt.preimage_mem_nhds hn
+  obtain ⟨s, hs, hsn, hsc⟩ := local_compact_nhds hn'
+  exact ⟨Sigma.mk i '' s, isOpenMap_sigmaMk.image_mem_nhds hs, image_subset_iff.2 hsn,
+    hsc.image continuous_sigmaMk⟩
+
+end Sigma
+
+/-! ### Sums of disjoint elements in an L-space -/
+
+theorem abs_sum_of_disjoint {ι : Type*} (s : Finset ι) (x : ι → E)
+    (hdis : ∀ i j, i ≠ j → |x i| ⊓ |x j| = 0) : |∑ i ∈ s, x i| = ∑ i ∈ s, |x i| := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih =>
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, ← ih]
+    refine abs_add_of_disjoint ?_
+    rw [ih]
+    refine le_antisymm ?_ (le_inf (abs_nonneg _) (Finset.sum_nonneg fun i _ => abs_nonneg _))
+    calc |x a| ⊓ ∑ i ∈ s, |x i| = (∑ i ∈ s, |x i|) ⊓ |x a| := inf_comm _ _
+      _ ≤ ∑ i ∈ s, |x i| ⊓ |x a| := sum_inf_le s _ (fun i => abs_nonneg _) (abs_nonneg _)
+      _ = 0 := Finset.sum_eq_zero fun i hi => hdis i a (fun h => ha (h ▸ hi))
+
+theorem norm_tsum_of_disjoint (hL : IsLSpace E) {ι : Type*} {x : ι → E}
+    (hdis : ∀ i j, i ≠ j → |x i| ⊓ |x j| = 0) (hs : Summable fun i => ‖x i‖) :
+    ‖∑' i, x i‖ = ∑' i, ‖x i‖ := by
+  have hfin : ∀ s : Finset ι, ‖∑ i ∈ s, x i‖ = ∑ i ∈ s, ‖x i‖ := fun s => by
+    rw [← norm_abs_eq_norm, abs_sum_of_disjoint s x hdis,
+      norm_sum_of_lSpace hL s _ fun i => abs_nonneg _]
+    simp only [norm_abs_eq_norm]
+  have hsum : HasSum x (∑' i, x i) := (Summable.of_norm hs).hasSum
+  have habs : HasSum (fun i => |x i|) |∑' i, x i| := by
+    have h1 := ((continuous_id.sup continuous_neg : Continuous fun y : E => y ⊔ -y).tendsto _).comp
+      hsum
+    exact h1.congr fun s => abs_sum_of_disjoint s x hdis
+  refine le_antisymm (norm_tsum_le_tsum_norm hs) (hs.tsum_le_of_sum_le fun s => ?_)
+  rw [← hfin s]
+  have h0 : 0 ≤ ∑ i ∈ s, |x i| := Finset.sum_nonneg fun i _ => abs_nonneg _
+  have h2 : ∑ i ∈ s, |x i| ≤ |∑' i, x i| :=
+    sum_le_hasSum s (fun i _ => abs_nonneg _) habs
+  calc ‖∑ i ∈ s, x i‖ = ‖|∑ i ∈ s, x i|‖ := (norm_abs_eq_norm _).symm
+    _ = ‖∑ i ∈ s, |x i|‖ := by rw [abs_sum_of_disjoint s x hdis]
+    _ ≤ ‖|∑' i, x i|‖ := norm_le_of_nonneg_le h0 h2
+    _ = ‖∑' i, x i‖ := norm_abs_eq_norm _
+
+/-! ### Maximal disjoint families -/
+
+/-- A maximal family of pairwise disjoint nonzero positive elements. -/
+theorem exists_maximal_disjoint :
+    ∃ D : Set E, (∀ e ∈ D, 0 ≤ e ∧ e ≠ 0) ∧ D.Pairwise (fun a b => a ⊓ b = 0) ∧
+      ∀ y, 0 ≤ y → (∀ e ∈ D, y ⊓ e = 0) → y = 0 := by
+  set S := {D : Set E | (∀ e ∈ D, 0 ≤ e ∧ e ≠ 0) ∧ D.Pairwise (fun a b => a ⊓ b = 0)}
+  obtain ⟨M, hM⟩ := zorn_subset S fun c hcS hc => by
+    refine ⟨⋃₀ c, ⟨fun e he => ?_, fun a ha b hb hab => ?_⟩, fun s hs => subset_sUnion_of_mem hs⟩
+    · obtain ⟨D, hD, heD⟩ := mem_sUnion.1 he
+      exact (hcS hD).1 e heD
+    · obtain ⟨A, hA, haA⟩ := mem_sUnion.1 ha
+      obtain ⟨B, hB, hbB⟩ := mem_sUnion.1 hb
+      rcases hc.total hA hB with h | h
+      · exact (hcS hB).2 (h haA) hbB hab
+      · exact (hcS hA).2 haA (h hbB) hab
+  refine ⟨M, hM.1.1, hM.1.2, fun y hy hdis => ?_⟩
+  by_contra hne
+  have hyM : y ∉ M := fun h => hne (by
+    have := hdis y h; rwa [inf_idem] at this)
+  have hins : insert y M ∈ S := by
+    refine ⟨fun e he => ?_, ?_⟩
+    · rcases he with rfl | he
+      · exact ⟨hy, hne⟩
+      · exact hM.1.1 e he
+    · refine hM.1.2.insert fun b hb _ => ⟨hdis b hb, by rw [inf_comm]; exact hdis b hb⟩
+  exact hyM (hM.2 hins (subset_insert y M) (mem_insert y M))
+
+/-! ### The theorem -/
+
+theorem LinearIsometry.map_nonneg_of_sup {L : Type*} [NormedAddCommGroup L] [Lattice L]
+    [NormedSpace ℝ L] {F : L →ₗᵢ[ℝ] E} (hF : ∀ g g', F (g ⊔ g') = F g ⊔ F g') {g : L}
+    (hg : 0 ≤ g) : 0 ≤ F g := by
+  have := hF g 0
+  rw [sup_eq_left.2 hg, map_zero] at this
+  rw [this]; exact le_sup_right
+
+/-- **Thesis, Theorem 2.15 (Kakutani–Bohnenblust–Nakano).** An L-space is isometrically lattice
+isomorphic to `L¹(X, μ)` for a measure `μ` on a locally compact space `X` (a disjoint union of
+compact spaces carrying finite regular measures). -/
+theorem thesis_theorem_2_15 (hL : IsLSpace E) :
+    ∃ (X : Type u) (_ : TopologicalSpace X) (_ : LocallyCompactSpace X) (_ : MeasurableSpace X)
+      (μ : Measure X) (T : Lp ℝ 1 μ ≃ₗᵢ[ℝ] E), ∀ g g', T (g ⊔ g') = T g ⊔ T g' := by
+  classical
+  obtain ⟨D, hDpos, hDdis, hDmax⟩ := exists_maximal_disjoint (E := E)
+  have hrep := fun i : D => exists_band_rep hL i.1 (hDpos i.1 i.2).1
+  choose K hTop hC hT2 hM hB μ hμ F hFsup hFband hFrange using hrep
+  letI : ∀ i, TopologicalSpace (K i) := hTop
+  letI : ∀ i, MeasurableSpace (K i) := hM
+  haveI : ∀ i, CompactSpace (K i) := hC
+  haveI : ∀ i, T2Space (K i) := hT2
+  haveI : ∀ i, IsFiniteMeasure (μ i) := hμ
+  haveI : LocallyCompactSpace (Σ i, K i) := locallyCompactSpace_sigma
+  set μX : Measure (Σ i, K i) := Measure.sum fun i => (μ i).map (Sigma.mk i)
+  have hmk : ∀ i, Measurable (Sigma.mk i : K i → Σ i, K i) := measurable_sigmaMk'
+  have hle : ∀ i, (μ i).map (Sigma.mk i) ≤ μX := fun i =>
+    Measure.le_sum (fun i => (μ i).map (Sigma.mk i)) i
+  have hae : ∀ i {p : (Σ i, K i) → Prop}, (∀ᵐ x ∂μX, p x) → ∀ᵐ k ∂(μ i), p (Sigma.mk i k) :=
+    fun i p h => ae_of_ae_map (hmk i).aemeasurable (ae_mono (hle i) h)
+  -- restrictions to the pieces
+  have hmem : ∀ (g : Lp ℝ 1 μX) i, MemLp ((g : (Σ i, K i) → ℝ) ∘ Sigma.mk i) 1 (μ i) :=
+    fun g i => (memLp_map_measure_iff ((Lp.aestronglyMeasurable g).mono_measure (hle i))
+      (hmk i).aemeasurable).1 ((Lp.memLp g).mono_measure (hle i))
+  set R : ∀ i, Lp ℝ 1 μX → Lp ℝ 1 (μ i) := fun i g => (hmem g i).toLp _
+  have hRcoe : ∀ i g, ⇑(R i g) =ᵐ[μ i] (g : (Σ i, K i) → ℝ) ∘ Sigma.mk i := fun i g =>
+    MemLp.coeFn_toLp _
+  have hRadd : ∀ i g h, R i (g + h) = R i g + R i h := fun i g h => by
+    refine Lp.ext ?_
+    filter_upwards [hRcoe i (g + h), hRcoe i g, hRcoe i h, Lp.coeFn_add (R i g) (R i h),
+      hae i (Lp.coeFn_add g h)] with k h1 h2 h3 h4 h5
+    rw [h1, h4, Pi.add_apply, h2, h3]; exact h5
+  have hRsmul : ∀ i (c : ℝ) g, R i (c • g) = c • R i g := fun i c g => by
+    refine Lp.ext ?_
+    filter_upwards [hRcoe i (c • g), hRcoe i g, Lp.coeFn_smul c (R i g),
+      hae i (Lp.coeFn_smul c g)] with k h1 h2 h3 h4
+    rw [h1, h3, Pi.smul_apply, h2]; exact h4
+  have hRsup : ∀ i g h, R i (g ⊔ h) = R i g ⊔ R i h := fun i g h => by
+    refine Lp.ext ?_
+    filter_upwards [hRcoe i (g ⊔ h), hRcoe i g, hRcoe i h, Lp.coeFn_sup (R i g) (R i h),
+      hae i (Lp.coeFn_sup g h)] with k h1 h2 h3 h4 h5
+    rw [h1, h4, Pi.sup_apply, h2, h3]; exact h5
+  -- norms
+  have hlint : ∀ g : Lp ℝ 1 μX, ∫⁻ x, ‖g x‖ₑ ∂μX = ∑' i, ∫⁻ k, ‖R i g k‖ₑ ∂(μ i) := by
+    intro g
+    rw [lintegral_sum_measure]
+    refine tsum_congr fun i => ?_
+    rw [lintegral_map' ((Lp.aestronglyMeasurable g).enorm.mono_measure (hle i))
+      (hmk i).aemeasurable]
+    exact lintegral_congr_ae ((hRcoe i g).mono fun k hk => by
+      show ‖g ⟨i, k⟩‖ₑ = ‖R i g k‖ₑ
+      rw [hk]; rfl)
+  have hfinR : ∀ g : Lp ℝ 1 μX, ∀ i, ∫⁻ k, ‖R i g k‖ₑ ∂(μ i) ≠ ∞ := fun g i => by
+    have := Lp.eLpNorm_ne_top (R i g)
+    rw [eLpNorm_one_eq_lintegral_enorm] at this
+    · exact this
+    · exact Lp.aestronglyMeasurable _
+  have hfin : ∀ g : Lp ℝ 1 μX, ∫⁻ x, ‖g x‖ₑ ∂μX ≠ ∞ := fun g => by
+    have := Lp.eLpNorm_ne_top g
+    rw [eLpNorm_one_eq_lintegral_enorm] at this
+    · exact this
+    · exact Lp.aestronglyMeasurable _
+  have hnormR : ∀ g : Lp ℝ 1 μX, Summable (fun i => ‖R i g‖) ∧ ∑' i, ‖R i g‖ = ‖g‖ := by
+    intro g
+    have h1 : ∀ i, ‖R i g‖ = (∫⁻ k, ‖R i g k‖ₑ ∂(μ i)).toReal := fun i => L1.norm_def _
+    simp only [h1]
+    rw [L1.norm_def, hlint]
+    refine ⟨ENNReal.summable_toReal (by rw [← hlint]; exact hfin g), ?_⟩
+    rw [ENNReal.tsum_toReal_eq (hfinR g)]
+  -- the bands are mutually disjoint
+  have hdisF : ∀ i j, i ≠ j → ∀ a b, |F i a| ⊓ |F j b| = 0 := by
+    intro i j hij a b
+    have h1 : |F j b| ⊓ i.1 = 0 :=
+      hFband j b i.1 (hDpos i.1 i.2).1 (hDdis i.2 j.2 (Subtype.coe_injective.ne hij))
+    exact hFband i a _ (abs_nonneg _) h1
+  have hFabs : ∀ i g, F i |g| = |F i g| := fun i g => by
+    have h1 : |g| = g ⊔ -g := rfl
+    have h2 : |F i g| = F i g ⊔ -F i g := rfl
+    rw [h1, hFsup, map_neg, h2]
+  have hFpos : ∀ i g, 0 ≤ g → 0 ≤ F i g := fun i g hg =>
+    LinearIsometry.map_nonneg_of_sup (hFsup i) hg
+  -- the map `T`
+  have hsumm : ∀ g, Summable fun i => F i (R i g) := fun g =>
+    Summable.of_norm (by simpa only [LinearIsometry.norm_map] using (hnormR g).1)
+  set T0 : Lp ℝ 1 μX →ₗ[ℝ] E :=
+    { toFun := fun g => ∑' i, F i (R i g)
+      map_add' := fun g h => by
+        simp only [hRadd, map_add]
+        exact (hsumm g).tsum_add (hsumm h)
+      map_smul' := fun c g => by
+        simp only [hRsmul, map_smul, RingHom.id_apply]
+        exact (hsumm g).tsum_const_smul c }
+  have hT0 : ∀ g, T0 g = ∑' i, F i (R i g) := fun g => rfl
+  have hT0norm : ∀ g, ‖T0 g‖ = ‖g‖ := fun g => by
+    rw [hT0, norm_tsum_of_disjoint hL (fun i j hij => hdisF i j hij _ _)
+      (by simpa only [LinearIsometry.norm_map] using (hnormR g).1)]
+    simp only [LinearIsometry.norm_map]
+    exact (hnormR g).2
+  have hT0pos : ∀ g, 0 ≤ g → 0 ≤ T0 g := fun g hg => by
+    rw [hT0]
+    refine tsum_nonneg fun i => hFpos i _ ?_
+    rw [← Lp.coeFn_nonneg] at hg ⊢
+    filter_upwards [hRcoe i g, hae i hg] with k h1 h2
+    rw [h1]; exact h2
+  -- surjectivity onto positive elements
+  have hsurjpos : ∀ x : E, 0 ≤ x → ∃ g : Lp ℝ 1 μX, 0 ≤ g ∧ T0 g = x := by
+    intro x hx
+    set y : D → E := fun i => bpPos i.1 x
+    have hy0 : ∀ i, 0 ≤ y i := fun i => bpPos_nonneg hL (hDpos i.1 i.2).1 hx
+    have hyx : ∀ i, y i ≤ x := fun i => bpPos_le hL (hDpos i.1 i.2).1 hx
+    -- preimages in the pieces
+    have hpre : ∀ i, ∃ g : Lp ℝ 1 (μ i), 0 ≤ g ∧ F i g = y i := fun i => by
+      obtain ⟨g, hg⟩ := hFrange i x hx
+      refine ⟨|g|, abs_nonneg _, ?_⟩
+      rw [hFabs, hg, abs_of_nonneg (hy0 i)]
+    choose g' hg'0 hg' using hpre
+    have hydis : ∀ i j, i ≠ j → y i ⊓ y j = 0 := fun i j hij => by
+      have := hdisF i j hij (g' i) (g' j)
+      rwa [hg', hg', abs_of_nonneg (hy0 i), abs_of_nonneg (hy0 j)] at this
+    have hfinsum : ∀ s : Finset D, ∑ i ∈ s, y i ≤ x := fun s =>
+      sum_le_of_disjoint s y hy0 (fun i _ j _ hij => hydis i j hij) (fun i _ => hyx i) hx
+    have hnorms : ∀ s : Finset D, ∑ i ∈ s, ‖y i‖ ≤ ‖x‖ := fun s => by
+      rw [← norm_sum_of_lSpace hL s y hy0]
+      exact norm_le_of_nonneg_le (Finset.sum_nonneg fun i _ => hy0 i) (hfinsum s)
+    have hys : Summable fun i => ‖y i‖ :=
+      summable_of_sum_le (fun i => norm_nonneg _) hnorms
+    -- `x = Σ yᵢ` by maximality
+    have hxsum : ∑' i, y i = x := by
+      have hsy : Summable y := Summable.of_norm hys
+      have hle : ∑' i, y i ≤ x := hsy.tsum_le_of_sum_le hfinsum
+      set w := x - ∑' i, y i
+      have hw0 : 0 ≤ w := sub_nonneg.2 hle
+      have hw : w = 0 := by
+        refine hDmax w hw0 fun e he => ?_
+        set i : D := ⟨e, he⟩
+        have h1 : y i ≤ ∑' j, y j := hsy.le_tsum i fun j _ => hy0 j
+        have h2 : w ≤ x - y i := sub_le_sub_left h1 x
+        refine le_antisymm ?_ (le_inf hw0 (hDpos e he).1)
+        calc w ⊓ e ≤ (x - y i) ⊓ e := inf_le_inf_right _ h2
+          _ = 0 := sub_bpPos_inf_eq_zero hL (hDpos e he).1 hx
+      rw [sub_eq_zero] at hw; exact hw.symm
+    -- gluing the preimages
+    set r : ∀ i, K i → ℝ := fun i k =>
+      max ((Lp.aestronglyMeasurable (g' i)).mk _ k) 0
+    have hr : ∀ i, Measurable (r i) := fun i =>
+      ((Lp.aestronglyMeasurable (g' i)).stronglyMeasurable_mk.measurable).max measurable_const
+    have hrg : ∀ i, r i =ᵐ[μ i] g' i := fun i => by
+      have h1 := (Lp.aestronglyMeasurable (g' i)).ae_eq_mk
+      have h2 := (Lp.coeFn_nonneg (g' i)).2 (hg'0 i)
+      filter_upwards [h1, h2] with k hk1 hk2
+      show max _ 0 = _
+      rw [← hk1, max_eq_left (by simpa using hk2)]
+    set G : (Σ i, K i) → ℝ := fun p => r p.1 p.2
+    have hGm : Measurable G := measurable_of_sigma fun i => hr i
+    have hG0 : ∀ p, 0 ≤ G p := fun p => le_max_right _ _
+    have hGlint : ∫⁻ p, ‖G p‖ₑ ∂μX = ∑' i, ENNReal.ofReal ‖y i‖ := by
+      rw [lintegral_sum_measure]
+      refine tsum_congr fun i => ?_
+      rw [lintegral_map (hGm.enorm) (hmk i), ← hg', LinearIsometry.norm_map, L1.norm_def,
+        ENNReal.ofReal_toReal ?_]
+      · exact lintegral_congr_ae ((hrg i).mono fun k hk => by
+          show ‖r i k‖ₑ = _; rw [hk])
+      · have := Lp.eLpNorm_ne_top (g' i)
+        rw [eLpNorm_one_eq_lintegral_enorm] at this
+        · exact this
+        · exact Lp.aestronglyMeasurable _
+    have hGmem : MemLp G 1 μX := by
+      show eLpNorm G 1 μX < ∞
+      rw [eLpNorm_one_eq_lintegral_enorm, hGlint,
+        ← ENNReal.ofReal_tsum_of_nonneg (fun i => norm_nonneg _) hys]
+      · exact ENNReal.ofReal_lt_top
+      · exact hGm.aestronglyMeasurable
+    set g := hGmem.toLp G
+    have hgG : ⇑g =ᵐ[μX] G := MemLp.coeFn_toLp _
+    have hRg : ∀ i, R i g = g' i := fun i => by
+      refine Lp.ext ?_
+      filter_upwards [hRcoe i g, hae i hgG, hrg i] with k h1 h2 h3
+      rw [h1, Function.comp_apply, h2]; exact h3
+    refine ⟨g, ?_, ?_⟩
+    · rw [← Lp.coeFn_nonneg]
+      filter_upwards [hgG] with p hp
+      rw [hp]; exact hG0 p
+    · rw [hT0]
+      simp only [hRg, hg']
+      exact hxsum
+  -- the isometry and its properties
+  set T1 : Lp ℝ 1 μX →ₗᵢ[ℝ] E := { T0 with norm_map' := hT0norm }
+  have hT1 : ∀ g, T1 g = T0 g := fun g => rfl
+  have hsurj : Function.Surjective T1 := fun x => by
+    obtain ⟨g₁, -, h₁⟩ := hsurjpos x⁺ (posPart_nonneg x)
+    obtain ⟨g₂, -, h₂⟩ := hsurjpos x⁻ (negPart_nonneg x)
+    refine ⟨g₁ - g₂, ?_⟩
+    rw [hT1, map_sub, h₁, h₂, posPart_sub_negPart]
+  have hinj : Function.Injective T1 := T1.injective
+  have hreflect : ∀ g, 0 ≤ T1 g → 0 ≤ g := fun g hg => by
+    obtain ⟨g', hg'0, hg'⟩ := hsurjpos (T1 g) hg
+    rw [← hinj (show T1 g' = T1 g from hg')]; exact hg'0
+  have hmono : ∀ g g', g ≤ g' → T1 g ≤ T1 g' := fun g g' h => by
+    have := hT0pos (g' - g) (sub_nonneg.2 h)
+    rw [map_sub] at this
+    exact sub_nonneg.1 this
+  have hmono' : ∀ g g', T1 g ≤ T1 g' → g ≤ g' := fun g g' h => by
+    have := hreflect (g' - g) (by rw [map_sub]; exact sub_nonneg.2 h)
+    exact sub_nonneg.1 this
+  refine ⟨Σ i, K i, inferInstance, inferInstance, inferInstance, μX,
+    LinearIsometryEquiv.ofSurjective T1 hsurj, fun g g' => ?_⟩
+  show T1 (g ⊔ g') = T1 g ⊔ T1 g'
+  refine le_antisymm ?_ (sup_le (hmono _ _ le_sup_left) (hmono _ _ le_sup_right))
+  obtain ⟨h, hh⟩ := hsurj (T1 g ⊔ T1 g')
+  have h1 : g ≤ h := hmono' _ _ (by rw [hh]; exact le_sup_left)
+  have h2 : g' ≤ h := hmono' _ _ (by rw [hh]; exact le_sup_right)
+  rw [← hh]
+  exact hmono _ _ (sup_le h1 h2)
+
 end GM

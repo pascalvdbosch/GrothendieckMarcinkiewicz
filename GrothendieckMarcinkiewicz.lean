@@ -8,6 +8,7 @@ import GrothendieckMarcinkiewicz.Lattice.Lotz
 import GrothendieckMarcinkiewicz.Rearrangement.Basic
 import GrothendieckMarcinkiewicz.Rearrangement.Truncation
 import GrothendieckMarcinkiewicz.Rearrangement.Marcinkiewicz
+import GrothendieckMarcinkiewicz.Rearrangement.WeakLp
 import GrothendieckMarcinkiewicz.Space.Basic
 import GrothendieckMarcinkiewicz.Space.Complete
 import GrothendieckMarcinkiewicz.Space.Interpolation
@@ -36,6 +37,7 @@ import GrothendieckMarcinkiewicz.Measure.Lemma42
 import GrothendieckMarcinkiewicz.Space.Composition
 import GrothendieckMarcinkiewicz.Space.Theorem55
 import GrothendieckMarcinkiewicz.Space.Corollaries
+import GrothendieckMarcinkiewicz.Space.WeakLpDual
 import GrothendieckMarcinkiewicz.Space.Necessity
 import GrothendieckMarcinkiewicz.Space.Obstruction
 import GrothendieckMarcinkiewicz.Space.Prop53

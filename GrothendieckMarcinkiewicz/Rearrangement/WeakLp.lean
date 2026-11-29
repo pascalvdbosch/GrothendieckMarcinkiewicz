@@ -229,4 +229,42 @@ theorem thesis_lemma_3_23 (f : ℕ → X → ℝ≥0∞) (y : ℝ≥0∞) :
   rw [this]
   exact measure_iUnion_le _
 
+/-- **Hardy–Littlewood inequality** (in the form used for Theorem 3.25): `∫_A f ≤ ∫₀^{μ(A)} f*`,
+from the truncation formula. -/
+theorem setLIntegral_le_lintegral_rearr [SFinite μ] {f : X → ℝ≥0∞} (hf : Measurable f)
+    {A : Set X} {t : ℝ} (ht : 0 ≤ t) (hA : μ A ≤ ENNReal.ofReal t) :
+    ∫⁻ x in A, f x ∂μ ≤ ∫⁻ s in Ioc 0 t, rearr μ f s := by
+  rw [lintegral_Ioc_rearr_eq_iInf hf ht]
+  refine le_iInf fun c => ?_
+  calc ∫⁻ x in A, f x ∂μ ≤ ∫⁻ x in A, ((f x - c) + c) ∂μ := lintegral_mono fun x => le_tsub_add
+    _ = ∫⁻ x in A, (f x - c) ∂μ + c * μ A := by
+        rw [lintegral_add_right _ measurable_const, setLIntegral_const, mul_comm]
+    _ ≤ ∫⁻ x, (f x - c) ∂μ + ENNReal.ofReal t * c := by
+        rw [mul_comm c]
+        exact add_le_add (setLIntegral_le_lintegral _ _) (mul_le_mul_left hA c)
+
+/-- **Thesis, Theorem 3.25, inequality `≥`.** `sup_{0 < μ(A) < ∞} μ(A)^{-1/p'} ∫_A f ≤ ‖f‖_{p,∞}`. -/
+theorem thesis_theorem_3_25_le [SFinite μ] {p : ℝ} {f : X → ℝ≥0∞}
+    (hf : Measurable f) :
+    ⨆ (A : Set X) (_ : 0 < μ A) (_ : μ A < ∞), (μ A ^ (1 - p⁻¹))⁻¹ * ∫⁻ x in A, f x ∂μ ≤
+      weakLpN μ p f := by
+  refine iSup_le fun A => iSup_le fun hA0 => iSup_le fun hAtop => ?_
+  set t := (μ A).toReal
+  have ht : 0 < t := ENNReal.toReal_pos hA0.ne' hAtop.ne
+  have hAt : μ A = ENNReal.ofReal t := (ENNReal.ofReal_toReal hAtop.ne).symm
+  have hHL := setLIntegral_le_lintegral_rearr hf ht.le hAt.le
+  refine le_trans ?_ (le_iSup₂ (f := fun (s : ℝ) (_ : 0 < s) =>
+    ENNReal.ofReal s ^ p⁻¹ * maxFun μ f s) t ht)
+  have hkey : (μ A ^ (1 - p⁻¹))⁻¹ = ENNReal.ofReal t ^ p⁻¹ * (ENNReal.ofReal t)⁻¹ := by
+    rw [hAt, ENNReal.ofReal_rpow_of_pos ht, ENNReal.ofReal_rpow_of_pos ht,
+      ← ENNReal.ofReal_inv_of_pos (Real.rpow_pos_of_pos ht _),
+      ← ENNReal.ofReal_inv_of_pos ht, ← ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _)]
+    congr 1
+    rw [← Real.rpow_neg ht.le, show t⁻¹ = t ^ (-1 : ℝ) from (Real.rpow_neg_one t).symm,
+      ← Real.rpow_add ht]
+    congr 1; ring
+  rw [hkey, mul_assoc]
+  unfold maxFun
+  gcongr
+
 end GM

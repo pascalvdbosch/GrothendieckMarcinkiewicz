@@ -267,4 +267,232 @@ theorem thesis_theorem_3_25_le [SFinite μ] {p : ℝ} {f : X → ℝ≥0∞}
   unfold maxFun
   gcongr
 
+/-- In a σ-finite space, between `B` (finite measure) and a superset `D` of measure `> t` there is a
+measurable set of finite measure `> t`. -/
+theorem exists_between_measure [SigmaFinite μ] {B D : Set X} (hB : MeasurableSet B) (hD : MeasurableSet D)
+    (hBD : B ⊆ D) (hBfin : μ B < ∞) {t : ℝ≥0∞} (hDt : t < μ D) :
+    ∃ C, MeasurableSet C ∧ B ⊆ C ∧ C ⊆ D ∧ t < μ C ∧ μ C < ∞ := by
+  set Cn : ℕ → Set X := fun n => B ∪ (D ∩ spanningSets μ n)
+  have hmono : Monotone Cn := fun m n h =>
+    union_subset_union_right _ (inter_subset_inter_right _ (monotone_spanningSets μ h))
+  have hU : (⋃ n, Cn n) = D := by
+    apply subset_antisymm
+    · exact iUnion_subset fun n => union_subset hBD inter_subset_left
+    · intro x hx
+      obtain ⟨n, hn⟩ := mem_iUnion.1 (by rw [iUnion_spanningSets μ]; exact mem_univ x)
+      exact mem_iUnion.2 ⟨n, Or.inr ⟨hx, hn⟩⟩
+  have hlim : Tendsto (fun n => μ (Cn n)) atTop (𝓝 (μ D)) := by
+    rw [← hU]; exact tendsto_measure_iUnion_atTop hmono
+  obtain ⟨n, hn⟩ := (hlim.eventually (lt_mem_nhds hDt)).exists
+  refine ⟨Cn n, hB.union (hD.inter (measurableSet_spanningSets μ n)), subset_union_left,
+    union_subset hBD inter_subset_left, hn, ?_⟩
+  exact (measure_union_le _ _).trans_lt (ENNReal.add_lt_top.2 ⟨hBfin,
+    (measure_mono inter_subset_right).trans_lt (measure_spanningSets_lt_top μ n)⟩)
+
+theorem setLIntegral_add_le_of_subset {f : X → ℝ≥0∞} {B C : Set X} (hBm : MeasurableSet B)
+    (hCm : MeasurableSet C) (hBC : B ⊆ C) {s : ℝ≥0∞} (hCs : ∀ x ∈ C, s < f x) :
+    ∫⁻ x in B, f x ∂μ + s * μ (C \ B) ≤ ∫⁻ x in C, f x ∂μ := by
+  calc ∫⁻ x in B, f x ∂μ + s * μ (C \ B) ≤ ∫⁻ x in B, f x ∂μ + ∫⁻ x in C \ B, f x ∂μ := by
+        gcongr
+        rw [← setLIntegral_const]
+        exact setLIntegral_mono' (hCm.diff hBm) fun x hx => (hCs x hx.1).le
+    _ = ∫⁻ x in B ∪ (C \ B), f x ∂μ :=
+        (lintegral_union (hCm.diff hBm) disjoint_sdiff_right).symm
+    _ = _ := by rw [union_sdiff_cancel hBC]
+
+/-- The real-variable step of Theorem 3.25 (concavity of `r ↦ r^q`). -/
+theorem real_step_3_25 {K b m s S t q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (hb0 : 0 ≤ b)
+    (hs0 : 0 ≤ s) (hS0 : 0 ≤ S) (hbt : b ≤ t) (htm : t < m)
+    (e1 : K + s * (m - b) ≤ S * m ^ q) (e2 : K ≤ S * b ^ q) : K + s * (t - b) ≤ S * t ^ q := by
+  have hm0 : 0 ≤ m := by linarith
+  set θ := (m - t) / (m - b) with hθdef
+  have hmb : 0 < m - b := by linarith
+  have hθ0 : 0 ≤ θ := div_nonneg (by linarith) hmb.le
+  have hθ1 : 1 - θ = (t - b) / (m - b) := by
+    rw [hθdef, eq_div_iff hmb.ne', sub_mul, div_mul_cancel₀ _ hmb.ne']; ring
+  have hθ1' : 0 ≤ 1 - θ := by rw [hθ1]; exact div_nonneg (by linarith) hmb.le
+  have hcomb : θ * b + (1 - θ) * m = t := by
+    have : θ * (m - b) = m - t := by rw [hθdef, div_mul_cancel₀ _ hmb.ne']
+    linear_combination -this
+  have hconc := (Real.concaveOn_rpow hq0 hq1).2 (mem_Ici.2 hb0) (mem_Ici.2 hm0) hθ0 hθ1'
+    (by ring)
+  simp only [smul_eq_mul] at hconc
+  rw [hcomb] at hconc
+  have h1 : (1 - θ) * (m - b) = t - b := by rw [hθ1, div_mul_cancel₀ _ hmb.ne']
+  have hid : K + s * (t - b) = θ * K + (1 - θ) * (K + s * (m - b)) := by
+    linear_combination (-s) * h1
+  rw [hid]
+  calc θ * K + (1 - θ) * (K + s * (m - b)) ≤ θ * (S * b ^ q) + (1 - θ) * (S * m ^ q) := by
+        gcongr
+    _ = S * (θ * b ^ q + (1 - θ) * m ^ q) := by ring
+    _ ≤ S * t ^ q := by gcongr
+
+/-- The same step in `[0, ∞]`. -/
+theorem ennreal_step_3_25 {K b m s S : ℝ≥0∞} {t q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (ht : 0 < t)
+    (hK : K ≠ ∞) (hm : m ≠ ∞) (hs : s ≠ ∞) (hS : S ≠ ∞) (hbt : b ≤ ENNReal.ofReal t)
+    (htm : ENNReal.ofReal t < m) (e1 : K + s * (m - b) ≤ S * m ^ q) (e2 : K ≤ S * b ^ q) :
+    K + s * (ENNReal.ofReal t - b) ≤ S * ENNReal.ofReal t ^ q := by
+  have hb : b ≠ ∞ := (hbt.trans_lt ENNReal.ofReal_lt_top).ne
+  obtain ⟨Kr, hKr0, rfl⟩ : ∃ r : ℝ, 0 ≤ r ∧ K = ENNReal.ofReal r :=
+    ⟨K.toReal, ENNReal.toReal_nonneg, (ENNReal.ofReal_toReal hK).symm⟩
+  obtain ⟨br, hbr0, rfl⟩ : ∃ r : ℝ, 0 ≤ r ∧ b = ENNReal.ofReal r :=
+    ⟨b.toReal, ENNReal.toReal_nonneg, (ENNReal.ofReal_toReal hb).symm⟩
+  obtain ⟨mr, hmr0, rfl⟩ : ∃ r : ℝ, 0 ≤ r ∧ m = ENNReal.ofReal r :=
+    ⟨m.toReal, ENNReal.toReal_nonneg, (ENNReal.ofReal_toReal hm).symm⟩
+  obtain ⟨sr, hsr0, rfl⟩ : ∃ r : ℝ, 0 ≤ r ∧ s = ENNReal.ofReal r :=
+    ⟨s.toReal, ENNReal.toReal_nonneg, (ENNReal.ofReal_toReal hs).symm⟩
+  obtain ⟨Sr, hSr0, rfl⟩ : ∃ r : ℝ, 0 ≤ r ∧ S = ENNReal.ofReal r :=
+    ⟨S.toReal, ENNReal.toReal_nonneg, (ENNReal.ofReal_toReal hS).symm⟩
+  have hbt' : br ≤ t := (ENNReal.ofReal_le_ofReal_iff ht.le).1 hbt
+  have htm' : t < mr := (ENNReal.ofReal_lt_ofReal_iff_of_nonneg ht.le).1 htm
+  rw [← ENNReal.ofReal_sub _ hbr0, ← ENNReal.ofReal_mul hsr0,
+    ← ENNReal.ofReal_add hKr0 (mul_nonneg hsr0 (by linarith)),
+    ENNReal.ofReal_rpow_of_nonneg hmr0 hq0, ← ENNReal.ofReal_mul hSr0] at e1
+  rw [ENNReal.ofReal_rpow_of_nonneg hbr0 hq0, ← ENNReal.ofReal_mul hSr0] at e2
+  rw [← ENNReal.ofReal_sub _ hbr0, ← ENNReal.ofReal_mul hsr0,
+    ← ENNReal.ofReal_add hKr0 (mul_nonneg hsr0 (by linarith)),
+    ENNReal.ofReal_rpow_of_nonneg ht.le hq0, ← ENNReal.ofReal_mul hSr0]
+  have e1' := (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hSr0 (Real.rpow_nonneg hmr0 _))).1 e1
+  have e2' := (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hSr0 (Real.rpow_nonneg hbr0 _))).1 e2
+  exact ENNReal.ofReal_le_ofReal
+    (real_step_3_25 hq0 hq1 hbr0 hsr0 hSr0 hbt' htm' e1' e2')
+
+/-- **Thesis, Theorem 3.25.** For σ-finite `μ` and `1 < p`,
+`‖f‖_{p,∞} = sup_{0 < μ(A) < ∞} μ(A)^{-1/p'} ∫_A f`. The thesis proves `≤` through non-atomic
+measure spaces (Proposition 3.24) and the product with `[0, 1]`; here, the truncation formula at
+`λ = f*(t)` and concavity of `r ↦ r^{1/p'}` between `{f > λ}` and a slightly larger set suffice. -/
+theorem thesis_theorem_3_25 [SigmaFinite μ] {p : ℝ} (hp : 1 < p) {f : X → ℝ≥0∞}
+    (hf : Measurable f) :
+    weakLpN μ p f =
+      ⨆ (A : Set X) (_ : 0 < μ A) (_ : μ A < ∞), (μ A ^ (1 - p⁻¹))⁻¹ * ∫⁻ x in A, f x ∂μ := by
+  refine le_antisymm ?_ (thesis_theorem_3_25_le hf)
+  set S := ⨆ (A : Set X) (_ : 0 < μ A) (_ : μ A < ∞), (μ A ^ (1 - p⁻¹))⁻¹ * ∫⁻ x in A, f x ∂μ
+  set q := 1 - p⁻¹ with hqdef
+  have hp0 : 0 < p := by linarith
+  have hq0 : 0 < q := by have := inv_lt_one_of_one_lt₀ hp; linarith
+  have hq1 : q < 1 := by have := inv_pos.2 hp0; linarith
+  -- `∫_A f ≤ S μ(A)^q`
+  have hfact : ∀ A, μ A < ∞ → ∫⁻ x in A, f x ∂μ ≤ S * μ A ^ q := by
+    intro A hAtop
+    rcases eq_or_ne (μ A) 0 with h0 | h0
+    · rw [setLIntegral_measure_zero _ _ h0]; exact bot_le
+    have hne0 : μ A ^ q ≠ 0 := (ENNReal.rpow_pos (pos_iff_ne_zero.2 h0) hAtop.ne).ne'
+    have hnetop : μ A ^ q ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg hq0.le hAtop.ne
+    have h1 : (μ A ^ q)⁻¹ * ∫⁻ x in A, f x ∂μ ≤ S := by
+      refine le_trans ?_ (le_iSup _ A)
+      refine le_trans ?_ (le_iSup _ (pos_iff_ne_zero.2 h0))
+      exact le_iSup (fun _ : μ A < ∞ => (μ A ^ q)⁻¹ * ∫⁻ x in A, f x ∂μ) hAtop
+    calc ∫⁻ x in A, f x ∂μ = μ A ^ q * ((μ A ^ q)⁻¹ * ∫⁻ x in A, f x ∂μ) := by
+          rw [← mul_assoc, ENNReal.mul_inv_cancel hne0 hnetop, one_mul]
+      _ ≤ μ A ^ q * S := by gcongr
+      _ = S * μ A ^ q := mul_comm _ _
+  refine iSup₂_le fun t ht => ?_
+  -- it suffices that `∫₀ᵗ f* ≤ S t^q`
+  suffices hL : ∫⁻ s in Ioc 0 t, rearr μ f s ≤ S * ENNReal.ofReal t ^ q by
+    have hkey : ENNReal.ofReal t ^ p⁻¹ * (ENNReal.ofReal t)⁻¹ * ENNReal.ofReal t ^ q = 1 := by
+      rw [ENNReal.ofReal_rpow_of_pos ht, ENNReal.ofReal_rpow_of_pos ht,
+        ← ENNReal.ofReal_inv_of_pos ht, ← ENNReal.ofReal_mul (Real.rpow_nonneg ht.le _),
+        ← ENNReal.ofReal_mul (mul_nonneg (Real.rpow_nonneg ht.le _) (inv_nonneg.2 ht.le)),
+        ← ENNReal.ofReal_one]
+      congr 1
+      have : t ^ p⁻¹ * t ^ q = t := by rw [← Real.rpow_add ht, hqdef]; ring_nf; exact Real.rpow_one t
+      calc t ^ p⁻¹ * t⁻¹ * t ^ q = (t ^ p⁻¹ * t ^ q) * t⁻¹ := by ring
+        _ = 1 := by rw [this, mul_inv_cancel₀ ht.ne']
+    calc ENNReal.ofReal t ^ p⁻¹ * maxFun μ f t
+        = ENNReal.ofReal t ^ p⁻¹ * ((ENNReal.ofReal t)⁻¹ * ∫⁻ s in Ioc 0 t, rearr μ f s) := rfl
+      _ ≤ ENNReal.ofReal t ^ p⁻¹ * ((ENNReal.ofReal t)⁻¹ * (S * ENNReal.ofReal t ^ q)) := by
+          gcongr
+      _ = S * (ENNReal.ofReal t ^ p⁻¹ * (ENNReal.ofReal t)⁻¹ * ENNReal.ofReal t ^ q) := by ring
+      _ = S := by rw [hkey, mul_one]
+  rcases eq_or_ne S ∞ with hS | hS
+  · rw [hS, ENNReal.top_mul (ENNReal.rpow_pos (by simpa using ht) ENNReal.ofReal_ne_top).ne']
+    exact le_top
+  set lam := rearr μ f t
+  set B := {x | lam < f x}
+  have hBm : MeasurableSet B := measurableSet_lt measurable_const hf
+  have hb : μ B ≤ ENNReal.ofReal t := distrib_rearr_le f t
+  have hbfin : μ B < ∞ := hb.trans_lt ENNReal.ofReal_lt_top
+  have htq : ENNReal.ofReal t ^ q ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg hq0.le ENNReal.ofReal_ne_top
+  -- sets of measure `> t` between `B` and `{f > s}` for `s < λ`
+  have hC : ∀ s < lam, ∃ C, MeasurableSet C ∧ B ⊆ C ∧ C ⊆ {x | s < f x} ∧
+      ENNReal.ofReal t < μ C ∧ μ C < ∞ := fun s hs =>
+    exists_between_measure hBm (measurableSet_lt measurable_const hf)
+      (fun x (hx : lam < f x) => hs.trans hx) hbfin ((lt_rearr_iff f t s).1 hs)
+  -- the case `λ = ∞` forces `S = ∞`
+  have htpos : (0 : ℝ≥0∞) < ENNReal.ofReal t := by simpa using ht
+  rcases eq_or_ne lam ∞ with hlam | hlam
+  · exfalso
+    have hc0 : ENNReal.ofReal t ^ p⁻¹ ≠ 0 := (ENNReal.rpow_pos htpos ENNReal.ofReal_ne_top).ne'
+    have hbound : ∀ n : ℕ, (n : ℝ≥0∞) * ENNReal.ofReal t ^ p⁻¹ ≤ S := by
+      intro n
+      obtain ⟨C, hCm, hBC, hCs, hCt, hCfin⟩ := hC n (by rw [hlam]; exact ENNReal.natCast_lt_top n)
+      have hC0 : μ C ≠ 0 := (htpos.trans hCt).ne'
+      have h2 : (n : ℝ≥0∞) * μ C ≤ S * μ C ^ q := by
+        refine le_trans ?_ (hfact C hCfin)
+        rw [← setLIntegral_const]
+        exact setLIntegral_mono' hCm fun x hx => (hCs hx).le
+      have hsplit : μ C = μ C ^ q * μ C ^ p⁻¹ := by
+        rw [← ENNReal.rpow_add _ _ hC0 hCfin.ne, hqdef, sub_add_cancel, ENNReal.rpow_one]
+      have hq0' : μ C ^ q ≠ 0 := (ENNReal.rpow_pos (pos_iff_ne_zero.2 hC0) hCfin.ne).ne'
+      have hqtop : μ C ^ q ≠ ∞ := ENNReal.rpow_ne_top_of_nonneg hq0.le hCfin.ne
+      have h3 : (n : ℝ≥0∞) * μ C ^ p⁻¹ ≤ S := by
+        have h2' : (n : ℝ≥0∞) * μ C ^ p⁻¹ * μ C ^ q ≤ S * μ C ^ q := by
+          calc (n : ℝ≥0∞) * μ C ^ p⁻¹ * μ C ^ q = n * μ C := by
+                rw [mul_assoc, mul_comm (μ C ^ p⁻¹), ← hsplit]
+            _ ≤ S * μ C ^ q := h2
+        calc (n : ℝ≥0∞) * μ C ^ p⁻¹ = (n * μ C ^ p⁻¹ * μ C ^ q) * (μ C ^ q)⁻¹ := by
+              rw [mul_assoc, ENNReal.mul_inv_cancel hq0' hqtop, mul_one]
+          _ ≤ (S * μ C ^ q) * (μ C ^ q)⁻¹ := by gcongr
+          _ = S := by rw [mul_assoc, ENNReal.mul_inv_cancel hq0' hqtop, mul_one]
+      calc (n : ℝ≥0∞) * ENNReal.ofReal t ^ p⁻¹ ≤ n * μ C ^ p⁻¹ := by
+            gcongr
+      _ ≤ S := h3
+    have hlim : Tendsto (fun n : ℕ => (n : ℝ≥0∞) * ENNReal.ofReal t ^ p⁻¹) atTop
+        (𝓝 (∞ * ENNReal.ofReal t ^ p⁻¹)) :=
+      ENNReal.Tendsto.mul_const ENNReal.tendsto_nat_nhds_top (Or.inl ENNReal.top_ne_zero)
+    have := le_of_tendsto' hlim hbound
+    rw [ENNReal.top_mul hc0, top_le_iff] at this
+    exact hS this
+  -- `λ < ∞`: the truncation formula at `λ`
+  set K := ∫⁻ x in B, f x ∂μ
+  have hKle : K ≤ S * μ B ^ q := hfact B hbfin
+  have hKtop : K ≠ ∞ := (hKle.trans_lt (ENNReal.mul_lt_top (lt_top_iff_ne_top.2 hS)
+    (ENNReal.rpow_lt_top_of_nonneg hq0.le hbfin.ne))).ne
+  have hStq : S * μ B ^ q ≤ S * ENNReal.ofReal t ^ q := by
+    gcongr
+  set δ := ENNReal.ofReal t - μ B
+  have hstep : K + lam * δ ≤ S * ENNReal.ofReal t ^ q := by
+    rcases eq_or_ne lam 0 with hl0 | hl0
+    · rw [hl0, zero_mul, add_zero]; exact hKle.trans hStq
+    have hKR : K ≤ S * ENNReal.ofReal t ^ q := hKle.trans hStq
+    suffices h : δ * lam ≤ S * ENNReal.ofReal t ^ q - K by
+      rw [mul_comm]; exact add_le_of_le_tsub_left_of_le hKR h
+    refine ENNReal.mul_le_of_forall_lt fun s hs => ?_
+    refine AddLECancellable.le_tsub_of_add_le_left (ENNReal.cancel_of_ne hKtop) ?_
+    obtain ⟨C, hCm, hBC, hCs, hCt, hCfin⟩ := hC s hs
+    have h1 := (setLIntegral_add_le_of_subset hBm hCm hBC (fun x hx => hCs hx)).trans
+      (hfact C hCfin)
+    rw [measure_sdiff hBC hBm.nullMeasurableSet hbfin.ne] at h1
+    rw [mul_comm]
+    exact ennreal_step_3_25 hq0.le hq1.le ht hKtop hCfin.ne (hs.trans_le le_top).ne hS hb hCt
+      h1 hKle
+  -- the truncation formula
+  have htrunc := lintegral_Ioc_rearr_eq_iInf (μ := μ) hf ht.le
+  have hval : ∫⁻ x, (f x - lam) ∂μ + ENNReal.ofReal t * lam = K + lam * δ := by
+    have hsupp : ∫⁻ x, (f x - lam) ∂μ = ∫⁻ x in B, (f x - lam) ∂μ := by
+      rw [← lintegral_indicator hBm]
+      congr 1; funext x
+      by_cases hx : x ∈ B
+      · rw [indicator_of_mem hx]
+      · rw [indicator_of_notMem hx, tsub_eq_zero_of_le (not_lt.1 hx)]
+    have hK : ∫⁻ x in B, (f x - lam) ∂μ + lam * μ B = K := by
+      rw [← setLIntegral_const, ← lintegral_add_right' _ aemeasurable_const]
+      refine setLIntegral_congr_fun hBm fun x hx => tsub_add_cancel_of_le (le_of_lt hx)
+    have ht' : ENNReal.ofReal t = μ B + δ := (add_tsub_cancel_of_le hb).symm
+    rw [hsupp, ht', mul_comm, mul_add, ← add_assoc, hK]
+  calc ∫⁻ s in Ioc 0 t, rearr μ f s ≤ ∫⁻ x, (f x - lam) ∂μ + ENNReal.ofReal t * lam := by
+        rw [htrunc]; exact iInf_le _ lam
+    _ = K + lam * δ := hval
+    _ ≤ _ := hstep
+
 end GM

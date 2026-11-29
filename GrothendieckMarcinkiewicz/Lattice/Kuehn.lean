@@ -586,6 +586,13 @@ theorem thesis_theorem_2_21 [CompleteSpace E] (hCI : CountableInterpolation E)
   simp only [← LDual.sub_apply, posPart_sub_negPart, sub_zero] at this
   exact this
 
+/-- **Thesis, Theorem 2.21 (Kühn)**, both directions: under countable interpolation and order
+continuity of the dual norm, `E` is Grothendieck iff weak* null sequences of positive pairwise
+disjoint functionals are weakly null. -/
+theorem thesis_theorem_2_21_iff [CompleteSpace E] (hCI : CountableInterpolation E)
+    (hOC : DualOrderContinuous E) : IsGrothendieck E ↔ DisjointPosGrothendieck E :=
+  ⟨fun hG f _ _ hf Φ => hG f hf Φ, thesis_theorem_2_21 hCI hOC⟩
+
 /-- Kühn's theorem in the form of the former import `Imported.KuehnSufficiency`. -/
 theorem kuehnSufficiency [CompleteSpace E] : Imported.KuehnSufficiency E :=
   fun hCI hOC hH => thesis_theorem_2_21 hCI hOC hH

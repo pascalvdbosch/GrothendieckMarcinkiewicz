@@ -94,6 +94,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Theorem 6.8** (both cases) and **Corollary 6.9**, every σ-finite measure space | `thesis_theorem_6_8_general`, `thesis_theorem_6_8_general_finite`, `thesis_corollary_6_9_general` | Space/Theorem68General |
 | Dyadic profile of a gauge (decreasing stand-in for `ψ'` with `∫₀ᵗ ≤ 2ψ(t)`, `∫₀^τ ≥ ψ(τ)/2`) | `GM.prof`, `lintegral_prof_le`, `le_lintegral_prof` | Gauge/Profile |
 | **Theorem 5.5 (i), necessity**, repaired and without symmetric functionals (translated profiles; convex combinations have norm `≥ 1/4`; Hahn–Banach separation) | `lowerGapAtZero_of_disjointWeaklyNull`, `thesis_theorem_5_5_i_necessity`, `thesis_theorem_5_5_i_iff` | Space/NecessityZero |
+| **Lemma 5.4**: for `γ < ∞`, `M_ψ(0,γ)*` has order continuous norm ⇔ (23) (necessity via disjoint weakly null sequences; sufficiency via the equivalent gauge `ψ(t)+t` and Theorem 5.1) | `GM.thesis_lemma_5_4`, `MSp.disjointWeaklyNull_of_comparable` | Space/Lemma54 |
 | **Royden's isomorphism theorem for subsets of `(0,∞)`** (distribution map, generalized inverse; replaces the former import) | `GM.isoTheorem_pos`, `isoTgt`, `AEIso.trans` | Measure/Royden |
 | Isomorphism theorem on the line: an atomless measure on `(0,∞)`, finite on each `(-∞,x]`, is isomorphic to Lebesgue measure on `[0, ν(ℝ))` (cumulative function and its generalized inverse) | `GM.isoCum` | Measure/RoydenGeneral |
 | **Thesis Theorem 6.4** (point-map form; Kechris 17.41): a nonempty standard Borel space with an atomless σ-finite measure is isomorphic to `(0, ρ(Z))`; replaces the former import `IsoTheoremStd` | `GM.isoTheoremStd` | Measure/IsoStd |
@@ -143,5 +144,5 @@ hypotheses any more.
 
 ## Deviations from the thesis
 
-- Gauges are taken on `(0, ∞)`. A gauge on `(0, γ)` with `γ < ∞` is extended constantly after `γ`; the finite-`γ` statements (Lemma 3.30 necessity, Lemma 5.4) will be stated for such extensions.
+- Gauges are taken on `(0, ∞)`. A gauge on `(0, γ)` with `γ < ∞` is extended constantly after `γ`; the finite-`γ` statements (Lemma 3.30, Lemma 5.4) are stated for such extensions.
 - Lemma 1.28 is proved without Theorem 1.27, so it does not depend on Eberlein–Šmulian or Gantmacher.

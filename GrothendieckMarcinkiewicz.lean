@@ -89,3 +89,4 @@ import GrothendieckMarcinkiewicz.Space.Prop67Step1
 import GrothendieckMarcinkiewicz.Lattice.KBN
 import GrothendieckMarcinkiewicz.Gauge.Lemma330
 import GrothendieckMarcinkiewicz.Lattice.DunfordPettisConverse
+import GrothendieckMarcinkiewicz.Space.Lemma54

@@ -196,4 +196,14 @@ keeping the current proofs as alternatives (`*_via_*` names for the thesis route
 4. Theorem 2.15 (Kakutani–Bohnenblust–Nakano), Theorem 1.31 (Grothendieck: `C(K)`, `K` Stonean).
 5. Chapter 3: Lemmas 3.2, 3.5, 3.9, 3.14, 3.20, 3.22, 3.23, Proposition 3.24, Theorem 3.25,
    Lemma 3.26.
+   Done 2026-11-29: 3.5, 3.6, 3.9, 3.12, 3.14, 3.19, 3.20 (with `L^{p,∞} = M_{t^{1-1/p}}`), 3.22,
+   3.23 (`Rearrangement/WeakLp`, `Space/WeakLpDual`). Open: Definition 3.1/Lemma 3.2/Lemma 3.4
+   (abstract function norms), Proposition 3.24 (Mathlib has no Sierpiński theorem; plan: work on
+   `X × [0,1]` with explicit sets `{f > λ} × I ∪ {f = λ} × [0, θ]`, plus an approximation when
+   `d_f` is infinite below `f*(t)`), Theorem 3.25 (the easy half is Hardy–Littlewood, which
+   follows from the truncation formula), Lemma 3.26 (from 3.24).
 6. Chapter 6: Lemmas 6.2, 6.5 (measure algebras), and Theorem 6.8 along the thesis.
+   The current proof of 6.8 avoids measure algebras (standard Borel spaces, Royden's point
+   isomorphism, averaging retract on `X × (0,1]`). The thesis route needs Definition 6.1, Lemma
+   6.2 (moderate), Theorem 6.4 (Carathéodory–Halmos–von Neumann, deep), Lemma 6.5 (moderate),
+   Lemma 6.6 (conditional expectation; the product case is `Space/Product`).

@@ -1,0 +1,1834 @@
+{
+ "nodes": [
+  {
+   "id": "1.6",
+   "decls": [
+    "GM.thesis_lemma_1_6_i",
+    "GM.thesis_lemma_1_6_ii",
+    "GM.thesis_lemma_1_6_v"
+   ],
+   "modules": [
+    "Banach/WeakBasics"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemma 1.6** (weak topology: initial topology, neighbourhood basis of `0`, vector space topology, Hausdorff, convergence against functionals), **Lemma 1.9** | `GM.thesis_lemma_1_6_i`, `thesis_lemma_1_6_ii`, `thesis_lemma_1_6_v`, `thesis_lemma_1_9` | Banach/WeakBasics |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.8",
+   "decls": [
+    "GM.thesis_lemma_1_8"
+   ],
+   "modules": [
+    "Banach/WeakTopology"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemmas 1.8, 1.10, 1.14** (weak* coarser than weak on the dual), **Theorem 1.16 (Alaoglu)**, **Corollary 1.17**, **Theorem 1.22 (Goldstine)** (from Helly's approximation) | `GM.thesis_lemma_1_8`, `thesis_lemma_1_10`, `thesis_lemma_1_14_weakStar_le_weak`, `thesis_theorem_1_16`, `thesis_corollary_1_17`, `thesis_theorem_1_22`, `goldstine_approx` | Banach/WeakTopology |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.9",
+   "decls": [
+    "GM.thesis_lemma_1_9"
+   ],
+   "modules": [
+    "Banach/WeakBasics"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemma 1.6** (weak topology: initial topology, neighbourhood basis of `0`, vector space topology, Hausdorff, convergence against functionals), **Lemma 1.9** | `GM.thesis_lemma_1_6_i`, `thesis_lemma_1_6_ii`, `thesis_lemma_1_6_v`, `thesis_lemma_1_9` | Banach/WeakBasics |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.10",
+   "decls": [
+    "GM.thesis_lemma_1_10"
+   ],
+   "modules": [
+    "Banach/WeakTopology"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemmas 1.8, 1.10, 1.14** (weak* coarser than weak on the dual), **Theorem 1.16 (Alaoglu)**, **Corollary 1.17**, **Theorem 1.22 (Goldstine)** (from Helly's approximation) | `GM.thesis_lemma_1_8`, `thesis_lemma_1_10`, `thesis_lemma_1_14_weakStar_le_weak`, `thesis_theorem_1_16`, `thesis_corollary_1_17`, `thesis_theorem_1_22`, `goldstine_approx` | Banach/WeakTopology |",
+    "| **Theorem 1.27 (i) ⇔ (ii) ⇔ (iii), thesis proof** (Gantmacher, Lemma 1.20, Corollary 1.17, Eberlein–Šmulian, Lemma 1.10); `c₀` separable | `GM.thesis_theorem_1_27_via_gantmacher`, `c0_separableSpace` | Banach/Theorem127Thesis |",
+    "| **Lemma 1.25, set form** (weak* sequentially relatively compact ⇒ weakly relatively compact, via Eberlein–Šmulian and Lemma 1.10) | `GM.thesis_lemma_1_25_sets`, `tendsto_weak_of_isRelWeaklyCompact` | Banach/Ch1Thesis |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.14",
+   "decls": [
+    "GM.thesis_lemma_1_14_weakStar_le_weak"
+   ],
+   "modules": [
+    "Banach/WeakTopology"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemmas 1.8, 1.10, 1.14** (weak* coarser than weak on the dual), **Theorem 1.16 (Alaoglu)**, **Corollary 1.17**, **Theorem 1.22 (Goldstine)** (from Helly's approximation) | `GM.thesis_lemma_1_8`, `thesis_lemma_1_10`, `thesis_lemma_1_14_weakStar_le_weak`, `thesis_theorem_1_16`, `thesis_corollary_1_17`, `thesis_theorem_1_22`, `goldstine_approx` | Banach/WeakTopology |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.15",
+   "decls": [
+    "GM.thesis_theorem_1_15"
+   ],
+   "modules": [
+    "Banach/EberleinSmulian"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Theorem 1.15 (Eberlein–Šmulian)**: relatively weakly compact ⇔ relatively weakly sequentially compact; Šmulian via separable closed span and Mazur, Eberlein via Whitley's construction (finite norming sets, Banach–Steinhaus, Alaoglu) | `GM.thesis_theorem_1_15`, `isRelWeaklySeqCompact_of_isRelWeaklyCompact`, `isRelWeaklyCompact_of_isRelWeaklySeqCompact`, `exists_norming_finset` | Banach/EberleinSmulian |"
+   ],
+   "name": "Eberlein–Šmulian",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.16",
+   "decls": [
+    "GM.thesis_theorem_1_16"
+   ],
+   "modules": [
+    "Banach/WeakTopology"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Lemmas 1.8, 1.10, 1.14** (weak* coarser than weak on the dual), **Theorem 1.16 (Alaoglu)**, **Corollary 1.17**, **Theorem 1.22 (Goldstine)** (from Helly's approximation) | `GM.thesis_lemma_1_8`, `thesis_lemma_1_10`, `thesis_lemma_1_14_weakStar_le_weak`, `thesis_theorem_1_16`, `thesis_corollary_1_17`, `thesis_theorem_1_22`, `goldstine_approx` | Banach/WeakTopology |"
+   ],
+   "name": "Banach–Alaoglu",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.17",
+   "decls": [
+    "GM.thesis_corollary_1_17"
+   ],
+   "modules": [
+    "Banach/WeakTopology"
+   ],
+   "kind": "Corollary",
+   "deps": [],
+   "status": [
+    "| **Lemmas 1.8, 1.10, 1.14** (weak* coarser than weak on the dual), **Theorem 1.16 (Alaoglu)**, **Corollary 1.17**, **Theorem 1.22 (Goldstine)** (from Helly's approximation) | `GM.thesis_lemma_1_8`, `thesis_lemma_1_10`, `thesis_lemma_1_14_weakStar_le_weak`, `thesis_theorem_1_16`, `thesis_corollary_1_17`, `thesis_theorem_1_22`, `goldstine_approx` | Banach/WeakTopology |",
+    "| **Theorem 1.27 (i) ⇔ (ii) ⇔ (iii), thesis proof** (Gantmacher, Lemma 1.20, Corollary 1.17, Eberlein–Šmulian, Lemma 1.10); `c₀` separable | `GM.thesis_theorem_1_27_via_gantmacher`, `c0_separableSpace` | Banach/Theorem127Thesis |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.19",
+   "decls": [
+    "GM.thesis_theorem_1_19"
+   ],
+   "modules": [
+    "Banach/Gantmacher"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.22"
+   ],
+   "status": [
+    "| **Definition 1.18, Lemma 1.20** (weak*-to-weak* continuous ⇔ adjoint; weak* continuous functionals on `F'` are evaluations), **Theorem 1.19 (Gantmacher)**: `T` weakly compact ⇔ `T'` weakly compact ⇔ `T'` weak*-to-weak continuous; weakly compact operators agree with the sequential notion | `GM.adj`, `thesis_lemma_1_20`, `exists_eq_eval_of_continuous`, `thesis_theorem_1_19`, `isWeaklyCompactOperator_iff` | Banach/Gantmacher |"
+   ],
+   "name": "Gantmacher",
+   "chapter": 1,
+   "reduced": [
+    "1.22"
+   ]
+  },
+  {
+   "id": "1.20",
+   "decls": [
+    "GM.thesis_lemma_1_20"
+   ],
+   "modules": [
+    "Banach/Gantmacher"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Definition 1.18, Lemma 1.20** (weak*-to-weak* continuous ⇔ adjoint; weak* continuous functionals on `F'` are evaluations), **Theorem 1.19 (Gantmacher)**: `T` weakly compact ⇔ `T'` weakly compact ⇔ `T'` weak*-to-weak continuous; weakly compact operators agree with the sequential notion | `GM.adj`, `thesis_lemma_1_20`, `exists_eq_eval_of_continuous`, `thesis_theorem_1_19`, `isWeaklyCompactOperator_iff` | Banach/Gantmacher |",
+    "| **Theorem 1.27 (i) ⇔ (ii) ⇔ (iii), thesis proof** (Gantmacher, Lemma 1.20, Corollary 1.17, Eberlein–Šmulian, Lemma 1.10); `c₀` separable | `GM.thesis_theorem_1_27_via_gantmacher`, `c0_separableSpace` | Banach/Theorem127Thesis |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.22",
+   "decls": [
+    "GM.thesis_theorem_1_22"
+   ],
+   "modules": [
+    "Banach/WeakTopology"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Lemmas 1.8, 1.10, 1.14** (weak* coarser than weak on the dual), **Theorem 1.16 (Alaoglu)**, **Corollary 1.17**, **Theorem 1.22 (Goldstine)** (from Helly's approximation) | `GM.thesis_lemma_1_8`, `thesis_lemma_1_10`, `thesis_lemma_1_14_weakStar_le_weak`, `thesis_theorem_1_16`, `thesis_corollary_1_17`, `thesis_theorem_1_22`, `goldstine_approx` | Banach/WeakTopology |"
+   ],
+   "name": "Goldstine",
+   "chapter": 1,
+   "reduced": []
+  },
+  {
+   "id": "1.23",
+   "decls": [
+    "GM.thesis_theorem_1_23"
+   ],
+   "modules": [
+    "Banach/Reflexive"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.22"
+   ],
+   "status": [
+    "| **Theorem 1.23** (reflexive ⇔ unit ball weakly compact ⇔ weak = weak* on the dual), with the thesis's proof (evaluation map is a weak–weak* embedding; Alaoglu; Goldstine; reflexive dual ⇒ reflexive) | `GM.thesis_theorem_1_23`, `isReflexive_of_dual`, `isInducing_evalWeak` | Banach/Reflexive |"
+   ],
+   "name": "Reflexivity criteria",
+   "chapter": 1,
+   "reduced": [
+    "1.22"
+   ]
+  },
+  {
+   "id": "1.25",
+   "decls": [
+    "GM.thesis_lemma_1_25_sets",
+    "GM.thesis_lemma_1_25_sets._proof_1_3",
+    "GM.thesis_lemma_1_25_sets._simp_1_1",
+    "GM.thesis_lemma_1_25_sets._simp_1_2",
+    "GM.isGrothendieck_iff_convergent"
+   ],
+   "modules": [
+    "Banach/Ch1Thesis",
+    "Banach/Grothendieck"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "1.14"
+   ],
+   "status": [
+    "| **Lemma 1.25, set form** (weak* sequentially relatively compact ⇒ weakly relatively compact, via Eberlein–Šmulian and Lemma 1.10) | `GM.thesis_lemma_1_25_sets`, `tendsto_weak_of_isRelWeaklyCompact` | Banach/Ch1Thesis |",
+    "| Definition 1.24, Lemma 1.25 | `GM.IsGrothendieck`, `isGrothendieck_iff_convergent` | Banach/Grothendieck |"
+   ],
+   "name": "Grothendieck via sequences",
+   "chapter": 1,
+   "reduced": [
+    "1.14"
+   ]
+  },
+  {
+   "id": "1.26",
+   "decls": [
+    "GM.IsGrothendieck.weaklySeqComplete_dual"
+   ],
+   "modules": [
+    "Banach/Grothendieck"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "1.25"
+   ],
+   "status": [
+    "| Lemma 1.26 | `IsGrothendieck.weaklySeqComplete_dual` | Banach/Grothendieck |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": [
+    "1.25"
+   ]
+  },
+  {
+   "id": "1.27",
+   "decls": [
+    "GM.thesis_theorem_1_27_via_gantmacher",
+    "GM.thesis_theorem_1_27"
+   ],
+   "modules": [
+    "Banach/Theorem127",
+    "Banach/Theorem127Thesis"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.14",
+    "1.17",
+    "1.22",
+    "1.25"
+   ],
+   "status": [
+    "| **Theorem 1.27 (i) ⇔ (ii) ⇔ (iii), thesis proof** (Gantmacher, Lemma 1.20, Corollary 1.17, Eberlein–Šmulian, Lemma 1.10); `c₀` separable | `GM.thesis_theorem_1_27_via_gantmacher`, `c0_separableSpace` | Banach/Theorem127Thesis |",
+    "| **Lemma 1.28, Corollary 1.29, Lemma 1.30, thesis proofs** (through Theorem 1.27 and the open mapping theorem) | `IsGrothendieck.of_surjective_via_theorem_1_27`, `of_retract_via_theorem_1_27`, `quotient_via_theorem_1_27`, `thesis_lemma_1_30_via_gantmacher` | Banach/Ch1Thesis |",
+    "| Lemma 1.28 (direct proof via Hahn–Banach, without Theorem 1.27) | `IsGrothendieck.of_surjective` | Banach/Grothendieck |",
+    "| **Theorem 1.27 (i) ⇔ (iii)**: Grothendieck ⇔ every operator into `c₀` weakly (sequentially) compact; elementary proof (Helly-type approximation in `E''`, ultrafilter limits, gliding hump in `c₀`); replaces the former import | `GM.thesis_theorem_1_27` | Banach/Theorem127 |",
+    "| **Lemma 1.30** (from Theorem 1.27) | `GM.thesis_lemma_1_30` | Banach/Lemma130 |"
+   ],
+   "name": "Grothendieck ⇔ operators into c₀",
+   "chapter": 1,
+   "reduced": [
+    "1.17",
+    "1.22",
+    "1.25"
+   ]
+  },
+  {
+   "id": "1.28",
+   "decls": [
+    "GM.IsGrothendieck.of_surjective_via_theorem_1_27",
+    "GM.IsGrothendieck.of_surjective"
+   ],
+   "modules": [
+    "Banach/Ch1Thesis",
+    "Banach/Grothendieck"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "1.27"
+   ],
+   "status": [
+    "| **Lemma 1.28, Corollary 1.29, Lemma 1.30, thesis proofs** (through Theorem 1.27 and the open mapping theorem) | `IsGrothendieck.of_surjective_via_theorem_1_27`, `of_retract_via_theorem_1_27`, `quotient_via_theorem_1_27`, `thesis_lemma_1_30_via_gantmacher` | Banach/Ch1Thesis |",
+    "| Lemma 1.28 (direct proof via Hahn–Banach, without Theorem 1.27) | `IsGrothendieck.of_surjective` | Banach/Grothendieck |"
+   ],
+   "name": "Quotients",
+   "chapter": 1,
+   "reduced": [
+    "1.27"
+   ]
+  },
+  {
+   "id": "1.29",
+   "decls": [
+    "GM.IsGrothendieck.of_retract_via_theorem_1_27",
+    "GM.IsGrothendieck.of_retract"
+   ],
+   "modules": [
+    "Banach/Ch1Thesis",
+    "Banach/Grothendieck"
+   ],
+   "kind": "Corollary",
+   "deps": [
+    "1.28"
+   ],
+   "status": [
+    "| **Lemma 1.28, Corollary 1.29, Lemma 1.30, thesis proofs** (through Theorem 1.27 and the open mapping theorem) | `IsGrothendieck.of_surjective_via_theorem_1_27`, `of_retract_via_theorem_1_27`, `quotient_via_theorem_1_27`, `thesis_lemma_1_30_via_gantmacher` | Banach/Ch1Thesis |",
+    "| Corollary 1.29, isomorphism invariance, finite products | `of_retract`, `quotient`, `of_equiv`, `prod` | Banach/Grothendieck |"
+   ],
+   "name": "Complemented subspaces",
+   "chapter": 1,
+   "reduced": [
+    "1.28"
+   ]
+  },
+  {
+   "id": "1.30",
+   "decls": [
+    "GM.thesis_lemma_1_30_via_gantmacher",
+    "GM.thesis_lemma_1_30",
+    "GM.thesis_lemma_1_30_via_gantmacher._proof_1_2",
+    "GM.thesis_lemma_1_30_via_gantmacher._proof_1_1"
+   ],
+   "modules": [
+    "Banach/Ch1Thesis",
+    "Banach/Lemma130"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "1.27"
+   ],
+   "status": [
+    "| **Lemma 1.28, Corollary 1.29, Lemma 1.30, thesis proofs** (through Theorem 1.27 and the open mapping theorem) | `IsGrothendieck.of_surjective_via_theorem_1_27`, `of_retract_via_theorem_1_27`, `quotient_via_theorem_1_27`, `thesis_lemma_1_30_via_gantmacher` | Banach/Ch1Thesis |",
+    "| **Lemma 1.30** (from Theorem 1.27) | `GM.thesis_lemma_1_30` | Banach/Lemma130 |",
+    "| **Proposition 6.7** for every fully symmetric `E(0, γ)` with the Fatou property (composition isometries; **Lemma 6.6** for `μ ⊗ λ`; Theorem 6.4 on standard Borel spaces; Lemma 1.30); `E(0, γ) = FSp ρ₀` | `GM.thesis_prop_6_7`, `ESp.isGrothendieck_of_prodI`, `ESp.isGrothendieck_of_standard`, `fnorm_symNorm_avg_le` | Space/Prop67 |"
+   ],
+   "name": "",
+   "chapter": 1,
+   "reduced": [
+    "1.27"
+   ]
+  },
+  {
+   "id": "1.31",
+   "decls": [
+    "GM.thesis_theorem_1_31._simp_1_5",
+    "GM.thesis_theorem_1_31._simp_1_4",
+    "GM.thesis_theorem_1_31_stonean",
+    "GM.thesis_theorem_1_31._simp_1_6",
+    "GM.thesis_theorem_1_31.match_1_2",
+    "GM.thesis_theorem_1_31",
+    "GM.thesis_theorem_1_31._proof_1_1"
+   ],
+   "modules": [
+    "Lattice/Theorem131"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.14",
+    "1.22",
+    "1.25",
+    "2.5",
+    "2.13"
+   ],
+   "status": [
+    "| **Theorem 1.31 (Grothendieck)**: `C(K)` is Grothendieck for `K` Stonean (more generally when `C(K)` is Dedekind σ-complete); via Theorem 2.24 / test functions, gluing by countable suprema, Phillips' lemma; Stone: extremally disconnected ⇒ countable suprema in `C(K)` | `GM.thesis_theorem_1_31`, `thesis_theorem_1_31_stonean`, `exists_isLUB_of_extremallyDisconnected` | Lattice/Theorem131 |"
+   ],
+   "name": "Stonean C(K) is Grothendieck",
+   "chapter": 1,
+   "reduced": [
+    "1.22",
+    "1.25",
+    "2.5",
+    "2.13"
+   ]
+  },
+  {
+   "id": "2.4",
+   "decls": [
+    "GM.thesis_lemma_2_4"
+   ],
+   "modules": [
+    "Lattice/Dini"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Proposition 2.22 (with Lemma 2.4 in the dual, by Hahn–Banach separation) | `GM.thesis_prop_2_22` | Lattice/Dual |",
+    "| **Lemma 2.4** (Dini, via Mazur's theorem as in the thesis; cone version for the dual) and **Proposition 2.22 by the thesis's proof** (Lemma 2.4 in the dual); used downstream | `GM.thesis_lemma_2_4`, `dini_cone`, `thesis_prop_2_22_via_lemma_2_4` | Lattice/Dini |"
+   ],
+   "name": "Dini",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.5",
+   "decls": [
+    "GM.thesis_lemma_2_5"
+   ],
+   "modules": [
+    "Lattice/Basic"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 2.5 (disjoint order bounded ⇒ weakly null; no positivity of the functional needed) | `GM.thesis_lemma_2_5` | Lattice/Basic |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.6",
+   "decls": [
+    "GM.thesis_lemma_2_6._proof_1_1",
+    "GM.thesis_lemma_2_6"
+   ],
+   "modules": [
+    "Lattice/Basic"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 2.6 (sliding hump) | `GM.thesis_lemma_2_6` | Lattice/Basic |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |"
+   ],
+   "name": "Sliding hump",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.7",
+   "decls": [
+    "GM.thesis_theorem_2_7"
+   ],
+   "modules": [
+    "Lattice/Theorem27"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "2.5"
+   ],
+   "status": [
+    "| **Theorem 5.1, for every s-finite measure** (dual order continuity under (20); uses Theorem 2.7) | `MSp.disjointWeaklyNull`, `MSp.dualOrderContinuous` | Space/DualOC |",
+    "| **Theorem 2.7 (i) ⇔ (ii)**: dual order continuity ⇔ bounded disjoint sequences weakly null (restriction of functionals to ideals; disjointification); replaces the former import | `GM.thesis_theorem_2_7`, `idealFun`, `exists_pos_sub` | Lattice/Theorem27 |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": [
+    "2.5"
+   ]
+  },
+  {
+   "id": "2.8",
+   "decls": [
+    "GM.thesis_lemma_2_8._proof_1_4",
+    "GM.thesis_lemma_2_8._simp_1_3",
+    "GM.thesis_lemma_2_8._proof_1_2",
+    "GM.thesis_lemma_2_8",
+    "GM.thesis_lemma_2_8._proof_1_1"
+   ],
+   "modules": [
+    "Lattice/QuasiConvex"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 2.8 (conclusion: bounded disjoint sequences weakly null) | `GM.thesis_lemma_2_8` | Lattice/QuasiConvex |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.12",
+   "decls": [
+    "GM.PIdeal.norm_le_one_iff",
+    "GM.PIdeal.norm_sup"
+   ],
+   "modules": [
+    "Lattice/PrincipalIdeal"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 2.12 + Theorem 2.13 (2) in `LDual`: the dual of `E_u` is an L-space; `‖f‖ = f(u)` for `f ≥ 0` | `GM.isLSpace_dual_pIdeal`, `norm_dual_pIdeal` | Lattice/DualPIdeal |",
+    "| Definition 2.11 and **Lemma 2.12**: the principal ideal `E_u` with the order unit norm is a Banach lattice and an M-space; `‖v‖_u ≤ 1 ↔ |v| ≤ u` | `GM.PIdeal`, `PIdeal.norm_sup`, `PIdeal.norm_le_one_iff`, `PIdeal.instCompleteSpace` | Lattice/PrincipalIdeal |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.13",
+   "decls": [
+    "GM.thesis_theorem_2_13_i",
+    "GM.thesis_theorem_2_13_ii"
+   ],
+   "modules": [
+    "Lattice/Theorem213"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| Lemma 2.12 + Theorem 2.13 (2) in `LDual`: the dual of `E_u` is an L-space; `‖f‖ = f(u)` for `f ≥ 0` | `GM.isLSpace_dual_pIdeal`, `norm_dual_pIdeal` | Lattice/DualPIdeal |",
+    "| **Theorem 2.13** (1) the dual of an L-space: the norm extends to a positive functional `e` and the dual unit ball is `[-e, e]` (order unit norm); (2) the dual of an M-space with order unit is an L-space (`‖f‖ = f u` for positive `f`) | `GM.thesis_theorem_2_13_i`, `lNormFun`, `thesis_theorem_2_13_ii`, `norm_eq_apply_unit` | Lattice/Theorem213 |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.14",
+   "decls": [
+    "GM.thesis_theorem_2_14"
+   ],
+   "modules": [
+    "Lattice/Kakutani"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Theorem 2.14 (Kakutani)**: an M-space with order unit and the order unit norm is isometrically lattice isomorphic to `C(K)`, `K` compact Hausdorff (the unital real lattice homomorphisms; extreme states are lattice homomorphisms via `idealFun`; Krein–Milman; lattice Stone–Weierstrass) | `GM.thesis_theorem_2_14`, `isLatHom_of_extreme`, `exists_latHom_eq_norm`, `kakS_surjective` | Lattice/Kakutani |"
+   ],
+   "name": "Kakutani",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.15",
+   "decls": [
+    "GM.thesis_theorem_2_15"
+   ],
+   "modules": [
+    "Lattice/KBN"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "2.12",
+    "2.14"
+   ],
+   "status": [
+    "| **Theorem 2.15 (Kakutani–Bohnenblust–Nakano)**: every L-space is isometrically lattice isomorphic to `L¹(X, μ)` over a locally compact space (per band: Kakutani `E_e ≅ C(K)`, the norm as a Radon measure, density of `C(K)` in `L¹`; gluing along a maximal disjoint family over `Σ i, K_i`); **Corollary 2.20, concrete `L¹` form** | `GM.thesis_theorem_2_15`, `exists_band_rep`, `exists_maximal_disjoint`, `locallyCompactSpace_sigma`, `thesis_corollary_2_20_L1` | Lattice/KBN |"
+   ],
+   "name": "Kakutani–Bohnenblust–Nakano",
+   "chapter": 2,
+   "reduced": [
+    "2.12",
+    "2.14"
+   ]
+  },
+  {
+   "id": "2.17",
+   "decls": [
+    "GM.CA.thesis_lemma_2_17"
+   ],
+   "modules": [
+    "Lattice/CaComplete"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Definition 2.16, Lemma 2.17**: `ca(Σ)` is a vector lattice (`μ ⊔ ν = ν + (μ - ν)⁺`, Jordan positive part = restriction to a Hahn positive set), with the formulas `(μ ⊔ ν)(A) = max_{B ⊆ A} (μ(B) + ν(A \\ B))`, `|μ|(A) = max_{B ⊆ A}(μ(B) - μ(A \\ B))`; with `‖μ‖ = |μ|(X)` it is a complete L-space | `GM.CA`, `CA.isGreatest_sup`, `CA.isGreatest_abs`, `CA.norm_eq_abs_apply`, `CA.instCompleteSpace`, `CA.thesis_lemma_2_17` | Lattice/CaSpace, Lattice/CaComplete |"
+   ],
+   "name": "ca(Σ) is an L-space",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.19",
+   "decls": [
+    "GM.thesis_theorem_2_19._simp_1_1",
+    "GM.CA.thesis_theorem_2_19_iso.match_1_1",
+    "GM.thesis_theorem_2_19._simp_1_2",
+    "GM.thesis_theorem_2_19",
+    "GM.thesis_theorem_2_19._proof_1_3",
+    "GM.CA.thesis_theorem_2_19_iso"
+   ],
+   "modules": [
+    "Lattice/RcaSpace",
+    "Lattice/SignedRMK"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Theorem 2.19 (signed Riesz–Markov–Kakutani)**: `ν = ∫·dμ₁ - ∫·dμ₂` with `μ₁ ⟂ μ₂` finite regular, `‖ν‖ = μ₁(K) + μ₂(K)`; **Lemma 2.23** (1), (2); **Theorem 2.24 (i) ⇔ (ii) ⇔ (iii)** (open-set form via Lemma 2.23) | `GM.thesis_theorem_2_19`, `rcaPos`, `rcaNeg`, `rcaSet`, `thesis_lemma_2_23_i`, `thesis_lemma_2_23_ii`, `thesis_theorem_2_24_ii_iff_iii`, `thesis_theorem_2_24_tfae` | Lattice/SignedRMK |",
+    "| Positive functionals on `C(X)` as regular measures (Riesz–Markov–Kakutani, Theorem 2.19 for positive functionals); solid norm on `C(X)` | `GM.exists_regular_rep`, `ContinuousMap.instHasSolidNorm` | Lattice/CKMeasures |",
+    "| **Definition 2.18**: `rca(K)` is a closed ideal of `ca(K)`; **Theorem 2.19 (Riesz–Markov–Kakutani)** in the thesis's form: `μ ↦ ∫ · dμ` is a bijective isometry `rca(K) → C(K)'`, an order isomorphism and a lattice homomorphism | `GM.CA.rca`, `CA.rca_solid`, `CA.isClosed_rca`, `CA.toFunL`, `CA.thesis_theorem_2_19_iso` | Lattice/RcaSpace |"
+   ],
+   "name": "Riesz–Markov–Kakutani",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.20",
+   "decls": [
+    "GM.thesis_corollary_2_20_L1",
+    "GM.thesis_corollary_2_20"
+   ],
+   "modules": [
+    "Lattice/Cor220",
+    "Lattice/KBN"
+   ],
+   "kind": "Corollary",
+   "deps": [
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.19"
+   ],
+   "status": [
+    "| **Corollary 2.20** (dual of `E_u`: an L-space, represented by regular signed measures on the Kakutani space) | `GM.thesis_corollary_2_20` | Lattice/Cor220 |",
+    "| **Theorem 2.15 (Kakutani–Bohnenblust–Nakano)**: every L-space is isometrically lattice isomorphic to `L¹(X, μ)` over a locally compact space (per band: Kakutani `E_e ≅ C(K)`, the norm as a Radon measure, density of `C(K)` in `L¹`; gluing along a maximal disjoint family over `Σ i, K_i`); **Corollary 2.20, concrete `L¹` form** | `GM.thesis_theorem_2_15`, `exists_band_rep`, `exists_maximal_disjoint`, `locallyCompactSpace_sigma`, `thesis_corollary_2_20_L1` | Lattice/KBN |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": [
+    "2.13",
+    "2.15",
+    "2.19"
+   ]
+  },
+  {
+   "id": "2.21",
+   "decls": [
+    "GM.thesis_theorem_2_21_iff",
+    "GM.thesis_theorem_2_21",
+    "GM.thesis_theorem_2_21._simp_1_1"
+   ],
+   "modules": [
+    "Lattice/Kuehn"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.14",
+    "2.12",
+    "2.24",
+    "2.33"
+   ],
+   "status": [
+    "| **Theorem 2.21 (Kühn)**: countable interpolation, order continuous dual, and weak* null positive disjoint sequences weakly null ⇒ Grothendieck (order density of `E` in `E''` from order continuity; uniform tails by Dunford–Pettis disjointification; Dodds); replaces the former import | `GM.thesis_theorem_2_21`, `kuehnSufficiency`, `exists_posPart_sub_jj_lt`, `exists_uniform_tail` | Lattice/Kuehn |",
+    "| **Theorem 2.21 (Kühn)**, both directions | `GM.thesis_theorem_2_21_iff` | Lattice/Kuehn |"
+   ],
+   "name": "Kühn",
+   "chapter": 2,
+   "reduced": [
+    "1.14",
+    "2.33"
+   ]
+  },
+  {
+   "id": "2.22",
+   "decls": [
+    "GM.thesis_prop_2_22_via_lemma_2_4",
+    "GM.thesis_prop_2_22_via_lemma_2_4._simp_1_1",
+    "GM.thesis_prop_2_22"
+   ],
+   "modules": [
+    "Lattice/Dini",
+    "Lattice/Dual"
+   ],
+   "kind": "Proposition",
+   "deps": [],
+   "status": [
+    "| Proposition 2.22 (with Lemma 2.4 in the dual, by Hahn–Banach separation) | `GM.thesis_prop_2_22` | Lattice/Dual |",
+    "| **Lemma 2.4** (Dini, via Mazur's theorem as in the thesis; cone version for the dual) and **Proposition 2.22 by the thesis's proof** (Lemma 2.4 in the dual); used downstream | `GM.thesis_lemma_2_4`, `dini_cone`, `thesis_prop_2_22_via_lemma_2_4` | Lattice/Dini |"
+   ],
+   "name": "Order continuous dual",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.23",
+   "decls": [
+    "GM.thesis_lemma_2_23_i",
+    "GM.thesis_lemma_2_23_ii"
+   ],
+   "modules": [
+    "Lattice/SignedRMK"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Theorem 2.19 (signed Riesz–Markov–Kakutani)**: `ν = ∫·dμ₁ - ∫·dμ₂` with `μ₁ ⟂ μ₂` finite regular, `‖ν‖ = μ₁(K) + μ₂(K)`; **Lemma 2.23** (1), (2); **Theorem 2.24 (i) ⇔ (ii) ⇔ (iii)** (open-set form via Lemma 2.23) | `GM.thesis_theorem_2_19`, `rcaPos`, `rcaNeg`, `rcaSet`, `thesis_lemma_2_23_i`, `thesis_lemma_2_23_ii`, `thesis_theorem_2_24_ii_iff_iii`, `thesis_theorem_2_24_tfae` | Lattice/SignedRMK |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.24",
+   "decls": [
+    "GM.thesis_theorem_2_24_ii_iff_iii",
+    "GM.thesis_theorem_2_24",
+    "GM.thesis_theorem_2_24_tfae"
+   ],
+   "modules": [
+    "Lattice/GrothendieckCriterion",
+    "Lattice/SignedRMK"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.22",
+    "2.13",
+    "2.19",
+    "2.23",
+    "2.26"
+   ],
+   "status": [
+    "| **Theorem 2.24 (Grothendieck's weak compactness criterion), (i) ⇔ (iii)** for bounded subsets of `C(K)'`: (i) ⇒ (iii) by Dunford–Pettis; (iii) ⇒ (i) by the converse of Dunford–Pettis and disjoint test functions (DP disjointification + extraction lemma + `FDisjoint` cut-down) | `GM.thesis_theorem_2_24`, `exists_testfun_of_not_isAlmostOrderBounded`, `isLSpace_dual_C` | Lattice/GrothendieckCriterion |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |",
+    "| **Theorem 1.31 (Grothendieck)**: `C(K)` is Grothendieck for `K` Stonean (more generally when `C(K)` is Dedekind σ-complete); via Theorem 2.24 / test functions, gluing by countable suprema, Phillips' lemma; Stone: extremally disconnected ⇒ countable suprema in `C(K)` | `GM.thesis_theorem_1_31`, `thesis_theorem_1_31_stonean`, `exists_isLUB_of_extremallyDisconnected` | Lattice/Theorem131 |",
+    "| **Theorem 2.19 (signed Riesz–Markov–Kakutani)**: `ν = ∫·dμ₁ - ∫·dμ₂` with `μ₁ ⟂ μ₂` finite regular, `‖ν‖ = μ₁(K) + μ₂(K)`; **Lemma 2.23** (1), (2); **Theorem 2.24 (i) ⇔ (ii) ⇔ (iii)** (open-set form via Lemma 2.23) | `GM.thesis_theorem_2_19`, `rcaPos`, `rcaNeg`, `rcaSet`, `thesis_lemma_2_23_i`, `thesis_lemma_2_23_ii`, `thesis_theorem_2_24_ii_iff_iii`, `thesis_theorem_2_24_tfae` | Lattice/SignedRMK |"
+   ],
+   "name": "Grothendieck criterion",
+   "chapter": 2,
+   "reduced": [
+    "2.19",
+    "2.23",
+    "2.26"
+   ]
+  },
+  {
+   "id": "2.26",
+   "decls": [
+    "GM.thesis_theorem_2_26",
+    "GM.thesis_theorem_2_26._abel_1_1",
+    "GM.thesis_theorem_2_26'",
+    "GM.thesis_theorem_2_26_iff",
+    "GM.thesis_theorem_2_26_converse"
+   ],
+   "modules": [
+    "Lattice/DunfordPettis",
+    "Lattice/DunfordPettisConverse"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.22",
+    "2.13",
+    "2.14"
+   ],
+   "status": [
+    "| **Definition 2.25, Theorem 2.26 (Dunford–Pettis)**, direction used: in an L-space relatively weakly (sequentially) compact sets are almost order bounded; **Corollary 2.29** (normalized finitely disjoint sequences are not relatively weakly compact, from 2.26 and 2.27) | `GM.IsAlmostOrderBounded`, `thesis_theorem_2_26`, `thesis_theorem_2_26'`, `thesis_corollary_2_29` | Lattice/DunfordPettis |",
+    "| **Theorem 2.26 (Dunford–Pettis), both directions, every L-space**: order intervals of an L-space are relatively weakly compact (isometric positive embedding into `C(K)'` via Kakutani on `E'`, pull-back of relative weak compactness along isometries), so almost order bounded sets are relatively weakly compact | `GM.thesis_theorem_2_26_iff`, `thesis_theorem_2_26_converse`, `isRelWeaklyCompact_orderInterval_L`, `isRelWeaklyCompact_of_isometry` | Lattice/DunfordPettisConverse |"
+   ],
+   "name": "Dunford–Pettis",
+   "chapter": 2,
+   "reduced": [
+    "1.22",
+    "2.13",
+    "2.14"
+   ]
+  },
+  {
+   "id": "2.27",
+   "decls": [
+    "GM.thesis_lemma_2_27"
+   ],
+   "modules": [
+    "Lattice/LSpace"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Definition 2.25, Theorem 2.26 (Dunford–Pettis)**, direction used: in an L-space relatively weakly (sequentially) compact sets are almost order bounded; **Corollary 2.29** (normalized finitely disjoint sequences are not relatively weakly compact, from 2.26 and 2.27) | `GM.IsAlmostOrderBounded`, `thesis_theorem_2_26`, `thesis_theorem_2_26'`, `thesis_corollary_2_29` | Lattice/DunfordPettis |",
+    "| **Lemma 2.27** (disjoint norm one elements of `[-u, u] + ε ball` in an L-space) | `GM.thesis_lemma_2_27` | Lattice/LSpace |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.29",
+   "decls": [
+    "GM.thesis_corollary_2_29"
+   ],
+   "modules": [
+    "Lattice/DunfordPettis"
+   ],
+   "kind": "Corollary",
+   "deps": [
+    "2.26",
+    "2.27"
+   ],
+   "status": [
+    "| **Definition 2.25, Theorem 2.26 (Dunford–Pettis)**, direction used: in an L-space relatively weakly (sequentially) compact sets are almost order bounded; **Corollary 2.29** (normalized finitely disjoint sequences are not relatively weakly compact, from 2.26 and 2.27) | `GM.IsAlmostOrderBounded`, `thesis_theorem_2_26`, `thesis_theorem_2_26'`, `thesis_corollary_2_29` | Lattice/DunfordPettis |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": [
+    "2.26",
+    "2.27"
+   ]
+  },
+  {
+   "id": "2.31",
+   "decls": [
+    "GM.thesis_lemma_2_31"
+   ],
+   "modules": [
+    "Lattice/LSpace"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemma 2.31** (bounded disjoint sequences: weakly convergent or `ℓ¹`-basic subsequence; Definition 2.30) | `GM.thesis_lemma_2_31`, `IsL1Basic` | Lattice/LSpace |",
+    "| **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.32",
+   "decls": [
+    "GM.thesis_lemma_2_32"
+   ],
+   "modules": [
+    "Lattice/LotzThesis"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 2.32, in the form used for Theorem 2.34 (finite-dimensional separation instead of Goldstine) | `GM.exists_norming` | Lattice/Dual |",
+    "| **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |"
+   ],
+   "name": "",
+   "chapter": 2,
+   "reduced": []
+  },
+  {
+   "id": "2.33",
+   "decls": [
+    "GM.thesis_prop_2_33",
+    "GM.thesis_prop_2_33_via_criterion"
+   ],
+   "modules": [
+    "Lattice/Prop233",
+    "Lattice/Prop233Thesis"
+   ],
+   "kind": "Proposition",
+   "deps": [
+    "2.5",
+    "2.6",
+    "2.12",
+    "2.13",
+    "2.24",
+    "2.29"
+   ],
+   "status": [
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |",
+    "| Finite block lemma (Proposition 2.33, finite part): pairwise disjoint positive `h_1..h_N` and `w ≥ 0` give disjoint `v_i ∈ [0, w]` with `h_i(v_i) ≥ h_i(w) - η` | `GM.exists_disjoint_block` | Lattice/FiniteBlock |",
+    "| Infinite disjoint extraction in `C(X)` (replaces Dunford–Pettis and Grothendieck's criterion in Proposition 2.33) | `GM.exists_disjoint_extraction`, `extraction_step` | Lattice/Extraction |",
+    "| **Proposition 2.33**, every Banach lattice; replaces the former import | `GM.thesis_prop_2_33` | Lattice/Prop233 |",
+    "| **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |",
+    "| **Theorem 2.34 (Lotz)**, assuming Kühn's theorem (Proposition 2.33 is proved) | `GM.thesis_theorem_2_34` | Lattice/Lotz |"
+   ],
+   "name": "Disjoint extraction",
+   "chapter": 2,
+   "reduced": [
+    "2.5",
+    "2.6",
+    "2.12",
+    "2.24",
+    "2.29"
+   ]
+  },
+  {
+   "id": "2.34",
+   "decls": [
+    "GM.thesis_theorem_2_34_complete",
+    "GM.thesis_theorem_2_34_via_lemma_2_31",
+    "GM.thesis_theorem_2_34"
+   ],
+   "modules": [
+    "Lattice/Lotz",
+    "Lattice/LotzComplete",
+    "Lattice/LotzThesis"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "2.21",
+    "2.31",
+    "2.32",
+    "2.33"
+   ],
+   "status": [
+    "| Lemma 2.32, in the form used for Theorem 2.34 (finite-dimensional separation instead of Goldstine) | `GM.exists_norming` | Lattice/Dual |",
+    "| Conditions 1 and 2 of Theorem 2.34 for `M_ψ(0,γ)` | `cond1`, `cond2` | Space/Theorem55 |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |",
+    "| **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |",
+    "| **Theorem 2.34 (Lotz)**, assuming Kühn's theorem (Proposition 2.33 is proved) | `GM.thesis_theorem_2_34` | Lattice/Lotz |",
+    "| **Theorem 2.34 (Lotz)** with no hypotheses beyond the thesis's; used by Theorem 5.5 and everything after it | `GM.thesis_theorem_2_34_complete` | Lattice/LotzComplete |"
+   ],
+   "name": "Lotz",
+   "chapter": 2,
+   "reduced": [
+    "2.21",
+    "2.31",
+    "2.32"
+   ]
+  },
+  {
+   "id": "3.2",
+   "decls": [
+    "GM.IsFunctionNorm.ae_lt_top_of_lt_top"
+   ],
+   "modules": [
+    "Space/FunctionNorm"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| §3.2 concave positive gauges are nondecreasing | `GM.IsGauge.monotoneOn` | Gauge/Basic |",
+    "| Definition 3.28 / Lemma 3.2: `M_ψ(μ)` as a real normed lattice with solid norm (`MSp μ ψ`) | `GM.MSp`, instances | Space/Basic |",
+    "| **Definitions 3.1, 3.3, Lemmas 3.2, 3.4** in general: function norms, `M_ρ(μ)` is a normed lattice with solid norm and its elements are finite a.e.; the Fatou property gives completeness; the Marcinkiewicz norm is an instance | `GM.IsFunctionNorm`, `HasFatou`, `IsFunctionNorm.ae_lt_top_of_lt_top`, `FSp`, `FSp.completeSpace`, `isFunctionNorm_marcNorm`, `hasFatou_marcNorm` | Space/FunctionNorm |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.4",
+   "decls": [
+    "GM.FSp.completeSpace",
+    "GM.MSp.instCompleteSpace"
+   ],
+   "modules": [
+    "Space/Complete",
+    "Space/FunctionNorm"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.2",
+    "3.8",
+    "3.17",
+    "3.18"
+   ],
+   "status": [
+    "| **Definitions 3.1, 3.3, Lemmas 3.2, 3.4** in general: function norms, `M_ρ(μ)` is a normed lattice with solid norm and its elements are finite a.e.; the Fatou property gives completeness; the Marcinkiewicz norm is an instance | `GM.IsFunctionNorm`, `HasFatou`, `IsFunctionNorm.ae_lt_top_of_lt_top`, `FSp`, `FSp.completeSpace`, `isFunctionNorm_marcNorm`, `hasFatou_marcNorm` | Space/FunctionNorm |",
+    "| Lemma 3.4 for `M_ψ(μ)`: completeness via the Fatou property | `GM.MSp.instCompleteSpace` | Space/Complete |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.2",
+    "3.17",
+    "3.18"
+   ]
+  },
+  {
+   "id": "3.5",
+   "decls": [
+    "GM.thesis_theorem_3_5"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "Chebyshev",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.8",
+   "decls": [
+    "GM.distrib_anti",
+    "GM.distrib_eq_iSup"
+   ],
+   "modules": [
+    "Rearrangement/Basic"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Definitions 3.7, 3.10; Lemmas 3.8, 3.11, 3.12 (equimeasurability), 3.13 | `distrib`, `rearr`, `distrib_anti`, `distrib_eq_iSup`, `rearr_anti`, `distrib_rearr`, `thesis_lemma_3_13` | Rearrangement/Basic |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.9",
+   "decls": [
+    "GM.thesis_lemma_3_9"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.12",
+   "decls": [
+    "GM.thesis_lemma_3_12"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8",
+    "3.9"
+   ],
+   "status": [
+    "| Definitions 3.7, 3.10; Lemmas 3.8, 3.11, 3.12 (equimeasurability), 3.13 | `distrib`, `rearr`, `distrib_anti`, `distrib_eq_iSup`, `rearr_anti`, `distrib_rearr`, `thesis_lemma_3_13` | Rearrangement/Basic |",
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.8",
+    "3.9"
+   ]
+  },
+  {
+   "id": "3.13",
+   "decls": [
+    "GM.thesis_lemma_3_13._simp_1_3",
+    "GM.thesis_lemma_3_13._simp_1_2",
+    "GM.thesis_lemma_3_13._simp_1_1",
+    "GM.thesis_lemma_3_13"
+   ],
+   "modules": [
+    "Rearrangement/Basic"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| Definitions 3.7, 3.10; Lemmas 3.8, 3.11, 3.12 (equimeasurability), 3.13 | `distrib`, `rearr`, `distrib_anti`, `distrib_eq_iSup`, `rearr_anti`, `distrib_rearr`, `thesis_lemma_3_13` | Rearrangement/Basic |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.14",
+   "decls": [
+    "GM.thesis_lemma_3_14"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.12",
+    "3.13"
+   ],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.12",
+    "3.13"
+   ]
+  },
+  {
+   "id": "3.16",
+   "decls": [
+    "GM.rearr_le_maxFun"
+   ],
+   "modules": [
+    "Rearrangement/Truncation"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| Lemma 3.16 (`f* ≤ f**`), Lemma 3.17 (subadditivity of `∫₀ᵗ f*` and of `f**`) | `rearr_le_maxFun`, `thesis_lemma_3_17`, `maxFun_add_le` | Rearrangement/Truncation |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.17",
+   "decls": [
+    "GM.thesis_lemma_3_17"
+   ],
+   "modules": [
+    "Rearrangement/Truncation"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| Lemma 3.16 (`f* ≤ f**`), Lemma 3.17 (subadditivity of `∫₀ᵗ f*` and of `f**`) | `rearr_le_maxFun`, `thesis_lemma_3_17`, `maxFun_add_le` | Rearrangement/Truncation |"
+   ],
+   "name": "Subadditivity of ∫f*",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.18",
+   "decls": [
+    "GM.rearr_iSup",
+    "GM.marcNorm_iSup"
+   ],
+   "modules": [
+    "Rearrangement/Marcinkiewicz"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| Definition 3.28: Marcinkiewicz norm is a function norm (3.1) with the Fatou property (3.3); Lemma 3.18 | `marcNorm_add_le`, `marcNorm_const_mul`, `marcNorm_mono_ae`, `marcNorm_eq_zero_iff`, `rearr_iSup`, `marcNorm_iSup` | Rearrangement/Marcinkiewicz |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.20",
+   "decls": [
+    "GM.thesis_lemma_3_20"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.12",
+    "3.16"
+   ],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.12",
+    "3.16"
+   ]
+  },
+  {
+   "id": "3.22",
+   "decls": [
+    "GM.thesis_lemma_3_22"
+   ],
+   "modules": [
+    "Space/WeakLpDual"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8",
+    "3.17",
+    "5.1"
+   ],
+   "status": [
+    "| **Lemma 3.22** (dual of `L^{p,∞}` has order continuous norm; from Theorem 5.1) | `GM.thesis_lemma_3_22` | Space/WeakLpDual |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "5.1"
+   ]
+  },
+  {
+   "id": "3.23",
+   "decls": [
+    "GM.thesis_lemma_3_23._simp_1_1",
+    "GM.thesis_lemma_3_23"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.24",
+   "decls": [
+    "GM.thesis_prop_3_24"
+   ],
+   "modules": [
+    "Rearrangement/Prop324"
+   ],
+   "kind": "Proposition",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |",
+    "| Sierpiński's theorem (non-atomic measures take all intermediate values); **Proposition 3.24** (`∫₀ᵗ f* = sup {∫_A f : μ(A) = t}` for σ-finite non-atomic `μ`) | `GM.IsNonAtomic`, `exists_subset_measure_eq`, `thesis_prop_3_24` | Measure/Sierpinski, Rearrangement/Prop324 |"
+   ],
+   "name": "Rearrangement sup formula",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.25",
+   "decls": [
+    "GM.thesis_theorem_3_25_le",
+    "GM.thesis_theorem_3_25"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| **Theorem 3.5 (Chebyshev), Definition 3.6, Lemmas 3.9, 3.12, 3.14** (weak `Lᵖ` quasi-norm: inf form = `sup y d_f(y)^{1/p}` = `sup t^{1/p} f*(t)`; quasi-triangle with `2^{1/p}`), **Definition 3.19, Lemma 3.20** (`‖·‖' ≤ ‖·‖ ≤ p'‖·‖'`; `L^{p,∞} = M_ψ` for `ψ(t) = t^{1-1/p}`), **Lemma 3.23** ; Hardy–Littlewood inequality, **Theorem 3.25** (`‖f‖_{p,∞} = sup μ(A)^{-1/p'} ∫_A f`, σ-finite; the inequality `≤` by the truncation formula and concavity instead of Proposition 3.24 and the product with `[0,1]`) | `GM.thesis_theorem_3_5`, `weakLpQ`, `thesis_lemma_3_9`, `thesis_lemma_3_12`, `thesis_lemma_3_14`, `weakLpN`, `thesis_lemma_3_20`, `weakLpN_eq_marcNorm`, `thesis_lemma_3_23`, `setLIntegral_le_lintegral_rearr_of_le`, `thesis_theorem_3_25_le`, `thesis_theorem_3_25`; **Lemma 3.26** (any s-finite measure, from the truncation formula) `thesis_lemma_3_26` | Rearrangement/WeakLp |"
+   ],
+   "name": "Weak Lᵖ norm formula",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.26",
+   "decls": [
+    "GM.thesis_lemma_3_26"
+   ],
+   "modules": [
+    "Rearrangement/WeakLp"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8"
+   ],
+   "status": [],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "3.27",
+   "decls": [
+    "GM.lintegral_rearr_add_le_of_disjoint",
+    "GM.MSp.norm_add_le_of_disjoint"
+   ],
+   "modules": [
+    "Space/Disjoint"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8",
+    "3.17"
+   ],
+   "status": [
+    "| Lemma 3.27 / estimate of Theorem 5.1 on any s-finite measure space: `∫₀ᵗ(u+v)* ≤ 2ψ(t/2)` for disjoint `u, v` | `lintegral_rearr_add_le_of_disjoint`, `MSp.norm_add_le_of_disjoint` | Space/Disjoint |"
+   ],
+   "name": "",
+   "chapter": 3,
+   "reduced": [
+    "3.17"
+   ]
+  },
+  {
+   "id": "3.29",
+   "decls": [
+    "GM.IsGauge.thesis_lemma_3_29'",
+    "GM.IsGauge.thesis_lemma_3_29"
+   ],
+   "modules": [
+    "Gauge/Basic"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 3.29 (both parts; also literal `inf = 1` form) | `IsGauge.one_le_dil`, `thesis_lemma_3_29`, `thesis_lemma_3_29'` | Gauge/Basic |"
+   ],
+   "name": "Dilation bounds",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.30",
+   "decls": [
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_1",
+    "GM.IsGauge.thesis_lemma_3_30",
+    "GM.thesis_lemma_3_30_finite",
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_3",
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_7",
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_4",
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_6",
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_2",
+    "GM.IsGauge.thesis_lemma_3_30._simp_1_5",
+    "GM.thesis_lemma_3_30_necessity"
+   ],
+   "modules": [
+    "Gauge/Basic",
+    "Gauge/Lemma330"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 3.30, sufficiency: `∫₀ᵗ ψ(u)/u du ≤ (s-1)α/(α-1) ψ(t)` | `IsGauge.thesis_lemma_3_30` | Gauge/Basic |",
+    "| **Lemma 3.30, necessity** for `γ = ∞` (`ψ(t) log s ≤ ∫_t^{st} ψ(u)/u ≤ Cψ(st)`), and its failure for finite `γ` (`ψ = min(√t, 1)`) | `GM.thesis_lemma_3_30_necessity`, `thesis_lemma_3_30_finite` | Gauge/Lemma330 |"
+   ],
+   "name": "Integral of ψ(u)/u",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "3.31",
+   "decls": [
+    "GM.weakNorm_le_marcNorm",
+    "GM.marcNorm_le_weakNorm"
+   ],
+   "modules": [
+    "Rearrangement/Marcinkiewicz"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8",
+    "3.30"
+   ],
+   "status": [
+    "| Lemma 3.31 (both directions; explicit constant) | `weakNorm_le_marcNorm`, `marcNorm_le_weakNorm` | Rearrangement/Marcinkiewicz |"
+   ],
+   "name": "Weak norm vs Marcinkiewicz norm",
+   "chapter": 3,
+   "reduced": [
+    "3.8",
+    "3.30"
+   ]
+  },
+  {
+   "id": "3.32",
+   "decls": [
+    "GM.IsGauge.thesis_lemma_3_32"
+   ],
+   "modules": [
+    "Gauge/Doubling"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| Lemma 3.32 (γ = ∞) | `IsGauge.thesis_lemma_3_32` | Gauge/Doubling |"
+   ],
+   "name": "Doubling",
+   "chapter": 3,
+   "reduced": []
+  },
+  {
+   "id": "4.2",
+   "decls": [
+    "GM.thesis_lemma_4_2.match_1_4",
+    "GM.thesis_lemma_4_2._simp_1_2",
+    "GM.thesis_lemma_4_2._simp_1_1",
+    "GM.thesis_lemma_4_2._proof_1_9",
+    "GM.thesis_lemma_4_2._proof_1_10",
+    "GM.thesis_lemma_4_2._proof_1_11",
+    "GM.thesis_lemma_4_2._proof_1_8",
+    "GM.thesis_lemma_4_2._proof_1_7",
+    "GM.thesis_lemma_4_2._proof_1_12",
+    "GM.thesis_lemma_4_2",
+    "GM.thesis_lemma_4_2._proof_1_13",
+    "GM.thesis_lemma_4_2._simp_1_3",
+    "GM.thesis_lemma_4_2._proof_1_14",
+    "GM.thesis_lemma_4_2._simp_1_6"
+   ],
+   "modules": [
+    "Measure/Lemma42"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8"
+   ],
+   "status": [
+    "| **Lemma 4.2, repaired** (one-sided, all `γ ∈ (0,∞]`, bands of infinite measure handled) | `GM.thesis_lemma_4_2` | Measure/Lemma42 |"
+   ],
+   "name": "Gluing a.e. isomorphisms",
+   "chapter": 4,
+   "reduced": [
+    "3.8"
+   ]
+  },
+  {
+   "id": "4.3",
+   "decls": [
+    "GM.thesis_theorem_4_3"
+   ],
+   "modules": [
+    "Space/Corollaries"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "3.8",
+    "3.17",
+    "5.5"
+   ],
+   "status": [
+    "| **Theorem 4.3** (weak `Lᵖ(0,γ)`, `1<p<∞`, every `γ ∈ (0,∞]`) | `GM.thesis_theorem_4_3` | Space/Corollaries |"
+   ],
+   "name": "Weak Lᵖ is Grothendieck",
+   "chapter": 4,
+   "reduced": [
+    "5.5"
+   ]
+  },
+  {
+   "id": "5.1",
+   "decls": [
+    "GM.MSp.dualOrderContinuous",
+    "GM.MSp.disjointWeaklyNull"
+   ],
+   "modules": [
+    "Space/DualOC"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "2.8",
+    "3.4",
+    "3.8",
+    "3.17",
+    "3.27",
+    "3.29"
+   ],
+   "status": [
+    "| **Lemma 3.22** (dual of `L^{p,∞}` has order continuous norm; from Theorem 5.1) | `GM.thesis_lemma_3_22` | Space/WeakLpDual |",
+    "| Lemma 3.27 / estimate of Theorem 5.1 on any s-finite measure space: `∫₀ᵗ(u+v)* ≤ 2ψ(t/2)` for disjoint `u, v` | `lintegral_rearr_add_le_of_disjoint`, `MSp.norm_add_le_of_disjoint` | Space/Disjoint |",
+    "| **Theorem 5.1, for every s-finite measure** (dual order continuity under (20); uses Theorem 2.7) | `MSp.disjointWeaklyNull`, `MSp.dualOrderContinuous` | Space/DualOC |",
+    "| **Lemma 5.4**: for `γ < ∞`, `M_ψ(0,γ)*` has order continuous norm ⇔ (23) (necessity via disjoint weakly null sequences; sufficiency via the equivalent gauge `ψ(t)+t` and Theorem 5.1) | `GM.thesis_lemma_5_4`, `MSp.disjointWeaklyNull_of_comparable` | Space/Lemma54 |"
+   ],
+   "name": "Dual order continuity",
+   "chapter": 5,
+   "reduced": [
+    "2.8",
+    "3.4",
+    "3.27",
+    "3.29"
+   ]
+  },
+  {
+   "id": "5.2",
+   "decls": [
+    "GM.thesis_lemma_5_2_top",
+    "GM.thesis_lemma_5_2_zero"
+   ],
+   "modules": [
+    "Space/Necessity"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8",
+    "3.17"
+   ],
+   "status": [
+    "| **Lemma 5.2** (both endpoints; explicit functionals instead of `ℓ¹`) | `thesis_lemma_5_2_zero`, `thesis_lemma_5_2_top` | Space/Necessity |"
+   ],
+   "name": "",
+   "chapter": 5,
+   "reduced": [
+    "3.17"
+   ]
+  },
+  {
+   "id": "5.3",
+   "decls": [
+    "GM.thesis_prop_5_3"
+   ],
+   "modules": [
+    "Space/Prop53Free"
+   ],
+   "kind": "Proposition",
+   "deps": [
+    "3.8",
+    "3.17",
+    "5.2"
+   ],
+   "status": [
+    "| **Proposition 5.3**, without symmetric functionals | `GM.thesis_prop_5_3` | Space/Prop53Free |"
+   ],
+   "name": "",
+   "chapter": 5,
+   "reduced": [
+    "5.2"
+   ]
+  },
+  {
+   "id": "5.4",
+   "decls": [
+    "GM.thesis_lemma_5_4"
+   ],
+   "modules": [
+    "Space/Lemma54"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "2.5",
+    "3.4",
+    "3.8",
+    "3.17",
+    "3.32",
+    "5.1",
+    "5.2"
+   ],
+   "status": [
+    "| **Lemma 5.4**: for `γ < ∞`, `M_ψ(0,γ)*` has order continuous norm ⇔ (23) (necessity via disjoint weakly null sequences; sufficiency via the equivalent gauge `ψ(t)+t` and Theorem 5.1) | `GM.thesis_lemma_5_4`, `MSp.disjointWeaklyNull_of_comparable` | Space/Lemma54 |"
+   ],
+   "name": "",
+   "chapter": 5,
+   "reduced": [
+    "2.5",
+    "3.32",
+    "5.1",
+    "5.2"
+   ]
+  },
+  {
+   "id": "5.5",
+   "decls": [
+    "GM.thesis_theorem_5_5_i_necessity",
+    "GM.thesis_theorem_5_5_i",
+    "GM.thesis_theorem_5_5_ii",
+    "GM.thesis_theorem_5_5_i_iff",
+    "GM.thesis_theorem_5_5_ii_iff",
+    "GM.thesis_theorem_5_5_sufficiency",
+    "GM.thesis_theorem_5_5_ii_necessity"
+   ],
+   "modules": [
+    "Space/Corollaries",
+    "Space/NecessityZero",
+    "Space/Prop53Free",
+    "Space/Theorem55"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.28",
+    "2.5",
+    "2.22",
+    "2.34",
+    "3.4",
+    "3.8",
+    "3.13",
+    "3.17",
+    "3.30",
+    "3.31",
+    "3.32",
+    "4.2",
+    "5.1",
+    "5.2",
+    "5.3"
+   ],
+   "status": [
+    "| **Theorem 5.5, sufficiency, every `γ ∈ (0,∞]`** (under (20)) | `GM.thesis_theorem_5_5_sufficiency` | Space/Theorem55 |",
+    "| **Theorem 5.5 (ii)**, sufficiency (`γ = ∞`, endpoint conditions (21)) | `GM.thesis_theorem_5_5_ii` | Space/Corollaries |",
+    "| **Theorem 5.5 (i)**, sufficiency (`γ < ∞`, condition (23) at `0` only; via the gauge `ψ(t)+t` and equivalent norms) | `GM.thesis_theorem_5_5_i`, `MSp.equivOfComparable` | Space/Corollaries |",
+    "| **Theorem 5.5 (ii)**: `M_ψ(0,∞)` Grothendieck ⇔ (21) | `GM.thesis_theorem_5_5_ii_iff` | Space/Prop53Free |",
+    "| **Theorem 6.8 by the thesis's route** (Proposition 6.7 for the Marcinkiewicz norm, Theorem 5.5) | `GM.thesis_theorem_6_8_via_prop_6_7`, `isFullySymmetric_marcNorm` | Space/Theorem68Thesis |",
+    "| **Theorem 5.5 (i), necessity**, repaired and without symmetric functionals (translated profiles; convex combinations have norm `≥ 1/4`; Hahn–Banach separation) | `lowerGapAtZero_of_disjointWeaklyNull`, `thesis_theorem_5_5_i_necessity`, `thesis_theorem_5_5_i_iff` | Space/NecessityZero |",
+    "| **Proposition 2.33 by the thesis's proof**: Kakutani, Theorem 2.13, Corollary 2.29, Grothendieck's criterion 2.24, Lemmas 2.5 and 2.6; used downstream (Theorem 5.5 via Theorem 2.34) | `GM.thesis_prop_2_33_via_criterion` | Lattice/Prop233Thesis |",
+    "| **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |",
+    "| **Theorem 2.34 (Lotz)** with no hypotheses beyond the thesis's; used by Theorem 5.5 and everything after it | `GM.thesis_theorem_2_34_complete` | Lattice/LotzComplete |"
+   ],
+   "name": "Main theorem on (0,γ)",
+   "chapter": 5,
+   "reduced": [
+    "1.28",
+    "2.22",
+    "2.34",
+    "3.13",
+    "3.31",
+    "3.32",
+    "4.2",
+    "5.1",
+    "5.3"
+   ]
+  },
+  {
+   "id": "6.2",
+   "decls": [
+    "GM.thesis_lemma_6_2"
+   ],
+   "modules": [
+    "Measure/Separable"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Definition 6.1, Lemma 6.2** (countably generated σ-finite measure spaces are separable for the Fréchet–Nikodym distance; Mathlib's `IsSeparable`) | `GM.thesis_lemma_6_2` | Measure/Separable |"
+   ],
+   "name": "",
+   "chapter": 6,
+   "reduced": []
+  },
+  {
+   "id": "6.4",
+   "decls": [
+    "GM.thesis_theorem_6_4._simp_1_2",
+    "GM.thesis_theorem_6_4._simp_1_4",
+    "GM.thesis_theorem_6_4._simp_1_6",
+    "GM.thesis_theorem_6_4._simp_1_7",
+    "GM.thesis_theorem_6_4",
+    "GM.thesis_theorem_6_4._simp_1_3",
+    "GM.thesis_theorem_6_4._simp_1_1",
+    "GM.thesis_theorem_6_4._simp_1_8",
+    "GM.thesis_theorem_6_4._simp_1_5"
+   ],
+   "modules": [
+    "Measure/MeasureAlgebra"
+   ],
+   "kind": "Theorem",
+   "deps": [],
+   "status": [
+    "| **Definition 6.3** (measure algebras `Σ/μ` as the separation quotient of `MeasuredSets μ`; Boolean isomorphisms), **Theorem 6.4** in the thesis's form: a σ-finite non-atomic separable measure algebra is isomorphic to that of `(0, μ(X))` (pullback along the indicator map of a measure-dense family into `ℕ → ℝ`, then `isoTheoremStd`) | `GM.MAlg`, `BoolIso`, `BoolIso.ofPullback`, `ae_eq_preimage_of_dense`, `thesis_theorem_6_4` | Measure/MeasureAlgebra |",
+    "| **Proposition 6.7** for every fully symmetric `E(0, γ)` with the Fatou property (composition isometries; **Lemma 6.6** for `μ ⊗ λ`; Theorem 6.4 on standard Borel spaces; Lemma 1.30); `E(0, γ) = FSp ρ₀` | `GM.thesis_prop_6_7`, `ESp.isGrothendieck_of_prodI`, `ESp.isGrothendieck_of_standard`, `fnorm_symNorm_avg_le` | Space/Prop67 |",
+    "| **Proposition 6.7, step 1, by the thesis's route** (Theorem 6.4 and Lemma 6.5: `E(μ) ≅ E(0, γ)` for separable non-atomic σ-finite `μ`) | `GM.thesis_prop_6_7_step_1` | Space/Prop67Step1 |",
+    "| **Thesis Theorem 6.4** (point-map form; Kechris 17.41): a nonempty standard Borel space with an atomless σ-finite measure is isomorphic to `(0, ρ(Z))`; replaces the former import `IsoTheoremStd` | `GM.isoTheoremStd` | Measure/IsoStd |"
+   ],
+   "name": "Measure algebra isomorphism",
+   "chapter": 6,
+   "reduced": []
+  },
+  {
+   "id": "6.5",
+   "decls": [
+    "GM.thesis_lemma_6_5"
+   ],
+   "modules": [
+    "Measure/Lemma65"
+   ],
+   "kind": "Lemma",
+   "deps": [],
+   "status": [
+    "| **Lemma 6.5**: a Boolean isomorphism induces a linear order isomorphism `T : M₀(μ) ≃ M₀(ν)` with `φ[{f > a}] = [{T f > a}]` (Equation (24)), preserving distribution functions and rearrangements (Boolean isomorphisms preserve countable unions; functions are rebuilt from rational level sets; linearity from level-set identities) | `GM.thesis_lemma_6_5`, `transport`, `BoolIso.map_iUnion`, `exists_of_levels` | Measure/Lemma65 |",
+    "| **Proposition 6.7, step 1, by the thesis's route** (Theorem 6.4 and Lemma 6.5: `E(μ) ≅ E(0, γ)` for separable non-atomic σ-finite `μ`) | `GM.thesis_prop_6_7_step_1` | Space/Prop67Step1 |"
+   ],
+   "name": "",
+   "chapter": 6,
+   "reduced": []
+  },
+  {
+   "id": "6.6",
+   "decls": [
+    "GM.thesis_lemma_6_6"
+   ],
+   "modules": [
+    "Space/Lemma66"
+   ],
+   "kind": "Lemma",
+   "deps": [
+    "3.8",
+    "3.17"
+   ],
+   "status": [
+    "| Proposition 6.7 step 2 / Lemma 6.6: `M_ψ(μ)` is a retract of `M_ψ(μ ⊗ λ|(0,1])` (averaging is contractive by the truncation formula) | `MSp.avgL`, `MSp.isGrothendieck_of_prodI` | Space/Product |",
+    "| **Proposition 6.7** for every fully symmetric `E(0, γ)` with the Fatou property (composition isometries; **Lemma 6.6** for `μ ⊗ λ`; Theorem 6.4 on standard Borel spaces; Lemma 1.30); `E(0, γ) = FSp ρ₀` | `GM.thesis_prop_6_7`, `ESp.isGrothendieck_of_prodI`, `ESp.isGrothendieck_of_standard`, `fnorm_symNorm_avg_le` | Space/Prop67 |",
+    "| **Lemma 6.6** in full generality: for a σ-finite sub-σ-algebra `Λ`, the conditional expectation (`∫_A E(f|Λ) = ∫_A f` on `Λ`-sets of finite measure) is a well-defined linear contraction on every fully symmetric `E(μ)` (pieces of the spanning sets of `μ|Λ`, conditional Jensen, truncation formula, full symmetry; uniqueness gives linearity) | `GM.thesis_lemma_6_6`, `exists_condExp_local`, `ESp.integrableOn` | Space/Lemma66 |"
+   ],
+   "name": "",
+   "chapter": 6,
+   "reduced": [
+    "3.17"
+   ]
+  },
+  {
+   "id": "6.7",
+   "decls": [
+    "GM.thesis_prop_6_7_step_1",
+    "GM.thesis_prop_6_7"
+   ],
+   "modules": [
+    "Space/Prop67",
+    "Space/Prop67Step1"
+   ],
+   "kind": "Proposition",
+   "deps": [
+    "1.28",
+    "1.29",
+    "1.30",
+    "3.4",
+    "3.8",
+    "3.17",
+    "3.18",
+    "6.4",
+    "6.5"
+   ],
+   "status": [
+    "| Proposition 6.7 step 2 / Lemma 6.6: `M_ψ(μ)` is a retract of `M_ψ(μ ⊗ λ|(0,1])` (averaging is contractive by the truncation formula) | `MSp.avgL`, `MSp.isGrothendieck_of_prodI` | Space/Product |",
+    "| Proposition 6.7 step 3: reduction of an arbitrary σ-finite space to standard Borel pushforwards | `MSp.isGrothendieck_of_standard` | Space/Theorem68General |",
+    "| **Proposition 6.7** for every fully symmetric `E(0, γ)` with the Fatou property (composition isometries; **Lemma 6.6** for `μ ⊗ λ`; Theorem 6.4 on standard Borel spaces; Lemma 1.30); `E(0, γ) = FSp ρ₀` | `GM.thesis_prop_6_7`, `ESp.isGrothendieck_of_prodI`, `ESp.isGrothendieck_of_standard`, `fnorm_symNorm_avg_le` | Space/Prop67 |",
+    "| **Proposition 6.7, step 1, by the thesis's route** (Theorem 6.4 and Lemma 6.5: `E(μ) ≅ E(0, γ)` for separable non-atomic σ-finite `μ`) | `GM.thesis_prop_6_7_step_1` | Space/Prop67Step1 |",
+    "| **Theorem 6.8 by the thesis's route** (Proposition 6.7 for the Marcinkiewicz norm, Theorem 5.5) | `GM.thesis_theorem_6_8_via_prop_6_7`, `isFullySymmetric_marcNorm` | Space/Theorem68Thesis |"
+   ],
+   "name": "Fully symmetric spaces",
+   "chapter": 6,
+   "reduced": [
+    "1.29",
+    "1.30",
+    "3.4",
+    "6.4",
+    "6.5"
+   ]
+  },
+  {
+   "id": "6.8",
+   "decls": [
+    "GM.thesis_theorem_6_8_finite",
+    "GM.thesis_theorem_6_8_general_finite",
+    "GM.thesis_theorem_6_8",
+    "GM.thesis_theorem_6_8_via_prop_6_7",
+    "GM.thesis_theorem_6_8_general"
+   ],
+   "modules": [
+    "Space/Theorem68",
+    "Space/Theorem68General",
+    "Space/Theorem68Thesis"
+   ],
+   "kind": "Theorem",
+   "deps": [
+    "1.28",
+    "1.29",
+    "1.30",
+    "3.4",
+    "3.8",
+    "3.17",
+    "3.18",
+    "5.5",
+    "6.7"
+   ],
+   "status": [
+    "| **Theorem 6.8** (both cases) and **Corollary 6.9**, for σ-finite measures on standard Borel spaces | `thesis_theorem_6_8`, `thesis_theorem_6_8_finite`, `thesis_corollary_6_9` | Space/Theorem68 |",
+    "| **Theorem 6.8 by the thesis's route** (Proposition 6.7 for the Marcinkiewicz norm, Theorem 5.5) | `GM.thesis_theorem_6_8_via_prop_6_7`, `isFullySymmetric_marcNorm` | Space/Theorem68Thesis |",
+    "| **Theorem 6.8** (both cases) and **Corollary 6.9**, every σ-finite measure space | `thesis_theorem_6_8_general`, `thesis_theorem_6_8_general_finite`, `thesis_corollary_6_9_general` | Space/Theorem68General |"
+   ],
+   "name": "General σ-finite measures",
+   "chapter": 6,
+   "reduced": [
+    "5.5",
+    "6.7"
+   ]
+  },
+  {
+   "id": "6.9",
+   "decls": [
+    "GM.thesis_corollary_6_9",
+    "GM.thesis_corollary_6_9_general"
+   ],
+   "modules": [
+    "Space/Theorem68",
+    "Space/Theorem68General"
+   ],
+   "kind": "Corollary",
+   "deps": [
+    "1.29",
+    "3.4",
+    "3.8",
+    "3.17",
+    "4.3",
+    "6.8"
+   ],
+   "status": [
+    "| **Theorem 6.8** (both cases) and **Corollary 6.9**, for σ-finite measures on standard Borel spaces | `thesis_theorem_6_8`, `thesis_theorem_6_8_finite`, `thesis_corollary_6_9` | Space/Theorem68 |",
+    "| **Theorem 6.8** (both cases) and **Corollary 6.9**, every σ-finite measure space | `thesis_theorem_6_8_general`, `thesis_theorem_6_8_general_finite`, `thesis_corollary_6_9_general` | Space/Theorem68General |"
+   ],
+   "name": "Weak Lᵖ on σ-finite spaces",
+   "chapter": 6,
+   "reduced": [
+    "4.3",
+    "6.8"
+   ]
+  }
+ ],
+ "declarations": 2437
+}

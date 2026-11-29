@@ -361,4 +361,112 @@ theorem transport_mono {f g : X →ₘ[μ] ℝ} (h : f ≤ g) : transport e f �
   obtain ⟨q, h1, h2⟩ := exists_rat_btwn hlt
   exact absurd (hy q h2) (not_lt.2 h1.le)
 
+/-! ### Linearity -/
+
+theorem levC_add (f g : X →ₘ[μ] ℝ) (q : ℚ) : levC (f + g) q =
+    MAlg.mk (⋃ r : ℚ, {x | (r : ℝ) < f x} ∩ {x | ((q - r : ℚ) : ℝ) < g x})
+      (MeasurableSet.iUnion fun r => (measurableSet_level f r).inter (measurableSet_level g _)) := by
+  rw [lev_congr (AEEqFun.coeFn_add f g) q
+    (measurableSet_lt measurable_const (f.measurable.add g.measurable))]
+  refine MAlg.mk_congr ?_
+  ext x
+  simp only [Pi.add_apply, mem_ofPred_eq, mem_iUnion, mem_inter_iff, Rat.cast_sub]
+  constructor
+  · intro h
+    obtain ⟨r, h1, h2⟩ := exists_rat_btwn (show (q : ℝ) - g x < f x by linarith)
+    exact ⟨r, h2, by linarith⟩
+  · rintro ⟨r, h1, h2⟩; linarith
+
+theorem transport_add (f g : X →ₘ[μ] ℝ) :
+    transport e (f + g) = transport e f + transport e g := by
+  refine eq_of_lev fun q => ?_
+  rw [← map_lev_transport, levC_add f g q, levC_add (transport e f) (transport e g) q]
+  refine e.map_iUnion (fun r : ℚ => (measurableSet_level f r).inter (measurableSet_level g _))
+    (fun r : ℚ => (measurableSet_level _ r).inter (measurableSet_level _ _)) fun r => ?_
+  have := e.map_inter (levC f r) (levC g ((q - r : ℚ) : ℝ))
+  rw [map_lev_transport, map_lev_transport] at this
+  exact this
+
+theorem levC_zero (a : ℝ) : levC (0 : X →ₘ[μ] ℝ) a =
+    MAlg.mk {_x : X | a < 0} (MeasurableSet.const _) :=
+  lev_congr AEEqFun.coeFn_zero a (MeasurableSet.const _)
+
+theorem transport_zero : transport e (0 : X →ₘ[μ] ℝ) = 0 := by
+  refine eq_of_lev fun q => ?_
+  rw [← map_lev_transport, levC_zero, levC_zero]
+  by_cases h : (q : ℝ) < 0
+  · rw [MAlg.mk_congr (ht := MeasurableSet.univ) (show {_x : X | (q : ℝ) < 0} = univ by simp [h]),
+      MAlg.mk_congr (ht := MeasurableSet.univ) (show {_y : Y | (q : ℝ) < 0} = univ by simp [h]),
+      BoolIso.map_univ]
+  · rw [MAlg.mk_congr (ht := MeasurableSet.empty) (show {_x : X | (q : ℝ) < 0} = ∅ by simp [h]),
+      MAlg.mk_congr (ht := MeasurableSet.empty) (show {_y : Y | (q : ℝ) < 0} = ∅ by simp [h]),
+      BoolIso.map_empty]
+
+theorem transport_neg (f : X →ₘ[μ] ℝ) : transport e (-f) = -transport e f := by
+  have h := transport_add e f (-f)
+  rw [add_neg_cancel, transport_zero] at h
+  exact (eq_neg_of_add_eq_zero_right h.symm)
+
+theorem levC_smul_pos {c : ℝ} (hc : 0 < c) (f : X →ₘ[μ] ℝ) (a : ℝ) :
+    levC (c • f) a = levC f (a / c) := by
+  rw [lev_congr (AEEqFun.coeFn_smul c f) a
+    (measurableSet_lt measurable_const (f.measurable.const_smul c))]
+  refine MAlg.mk_congr ?_
+  ext x
+  simp only [Pi.smul_apply, smul_eq_mul, mem_ofPred_eq]
+  rw [div_lt_iff₀' hc]
+
+theorem transport_smul (c : ℝ) (f : X →ₘ[μ] ℝ) : transport e (c • f) = c • transport e f := by
+  have hpos : ∀ c : ℝ, 0 < c → transport e (c • f) = c • transport e f := by
+    intro c hc
+    refine eq_of_lev fun q => ?_
+    rw [← map_lev_transport, levC_smul_pos hc, levC_smul_pos hc, map_lev_transport]
+  rcases lt_trichotomy c 0 with hc | rfl | hc
+  · have : c • f = -((-c) • f) := by rw [neg_smul, neg_neg]
+    rw [this, transport_neg, hpos (-c) (neg_pos.2 hc), neg_smul, neg_neg]
+  · rw [zero_smul, zero_smul, transport_zero]
+  · exact hpos c hc
+
+/-! ### Distribution -/
+
+theorem measure_enorm_gt {Z : Type*} [MeasurableSpace Z] {ρ : Measure Z} (u : Z →ₘ[ρ] ℝ)
+    {s : ℝ≥0∞} (hs : s ≠ ∞) :
+    ρ {z | s < ‖u z‖ₑ} = MAlg.meas (MAlg.union (levC u s.toReal) (levC (-u) s.toReal)) := by
+  show _ = ρ ({z | s.toReal < u z} ∪ {z | s.toReal < (-u) z})
+  refine measure_congr (Eventually.set_eq ((AEEqFun.coeFn_neg u).mono fun z hz => ?_))
+  simp only [mem_ofPred_eq, mem_union, hz, Pi.neg_apply, Real.eNorm_eq_ofReal_abs,
+    ENNReal.lt_ofReal_iff_toReal_lt hs, lt_abs]
+
+theorem distrib_transport (f : X →ₘ[μ] ℝ) (s : ℝ≥0∞) :
+    distrib ν (fun y => ‖transport e f y‖ₑ) s = distrib μ (fun x => ‖f x‖ₑ) s := by
+  rcases eq_or_ne s ∞ with rfl | hs
+  · rw [distrib_top, distrib_top]
+  unfold distrib
+  rw [measure_enorm_gt _ hs, measure_enorm_gt _ hs, ← transport_neg, ← map_lev_transport,
+    ← map_lev_transport, ← e.map_union, e.meas_map]
+
+/-- **Thesis, Lemma 6.5.** A Boolean isomorphism `e : Σ/μ ≃ Ξ/ν` induces a linear bijection
+`T : M₀(μ) → M₀(ν)` that is an order isomorphism (a lattice isomorphism), carries the level
+classes `[{f > a}]` to `[{T f > a}]` (Equation (24)), and preserves distribution functions and
+decreasing rearrangements. -/
+theorem thesis_lemma_6_5 (e : BoolIso μ ν) :
+    ∃ T : (X →ₘ[μ] ℝ) ≃ₗ[ℝ] (Y →ₘ[ν] ℝ), (∀ f g, T f ≤ T g ↔ f ≤ g) ∧
+      (∀ f (a : ℝ), e.toFun (levC f a) = levC (T f) a) ∧
+      (∀ f s, distrib ν (fun y => ‖T f y‖ₑ) s = distrib μ (fun x => ‖f x‖ₑ) s) ∧
+      ∀ f, rearr ν (fun y => ‖T f y‖ₑ) = rearr μ (fun x => ‖f x‖ₑ) := by
+  set T : (X →ₘ[μ] ℝ) ≃ₗ[ℝ] (Y →ₘ[ν] ℝ) :=
+    { toFun := transport e
+      invFun := transport e.symm
+      map_add' := transport_add e
+      map_smul' := transport_smul e
+      left_inv := transport_symm_transport e
+      right_inv := transport_transport_symm e }
+  refine ⟨T, fun f g => ⟨fun h => ?_, transport_mono e⟩, map_lev_transport e,
+    distrib_transport e, fun f => ?_⟩
+  · have := transport_mono e.symm h
+    rwa [show transport e.symm (T f) = f from transport_symm_transport e f,
+      show transport e.symm (T g) = g from transport_symm_transport e g] at this
+  · show rearr ν (fun y => ‖transport e f y‖ₑ) = _
+    ext t; unfold rearr; simp_rw [distrib_transport e f]
+
 end GM

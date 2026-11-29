@@ -162,3 +162,14 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
 - Proved via Grothendieck's criterion (test functions in `[0, 1]`), gluing by countable
   suprema in `C(K)` and the diagonal form of Phillips' lemma (with Rosenthal's lemma). For
   Stonean `K` the countable suprema are the regularizations `g(x) = sup {r : x ∈ cl{h > r}}`.
+
+## Lemma 5.4 and Lemma 3.30 (finite `γ`)
+
+- Lemma 5.4 sufficiency: under (23) the gauge `ψ(t) + t` satisfies (20) and gives the same
+  space on `(0, γ)` with norm equivalent to `‖·‖_ψ` (`ψ ≤ ψ + t ≤ (1 + γ/ψ(γ)) ψ`), so bounded
+  disjoint sequences are weakly null by Theorem 5.1, and Theorem 2.7 gives dual order continuity.
+  Lean pitfall: going through the general `MSp.equivOfComparable` or unfolding `|·| ⊓ |·|` by
+  `show` made the kernel time out; transferring disjointness through the `coe_abs`/`coe_inf`
+  rewrite lemmas avoids it (`MSp.disjointWeaklyNull_of_comparable`).
+- Lemma 3.30's "necessary iff `γ = ∞`": for finite `γ` the counterexample is `min(√t, 1)`, where
+  (20) fails at `t = 1` but `∫₀ᵗ ψ(u)/u du = 2ψ(t)` on `(0, 1]`.

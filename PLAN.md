@@ -213,3 +213,13 @@ Theorem 2.34 is used unconditionally (`Lattice/LotzComplete`). Theorems 4.3, 5.5
 Corollary 6.9 no longer take any hypothesis beyond the thesis's. Remaining background items:
 Definition 2.16 / Lemma 2.17 (`ca(Σ)` is an L-space), Theorem 2.15 (Kakutani–Bohnenblust–Nakano),
 Lemmas 6.5, 6.6 and Theorem 6.4 in measure-algebra form.
+
+Done later on 2026-11-29: Definition 2.16 / Lemma 2.17 (`Lattice/CaSpace`, `Lattice/CaComplete`),
+Definition 2.18 / Theorem 2.19 in isometry form (`Lattice/RcaSpace`), Theorem 2.15 and
+Corollary 2.20 (`Lattice/KBN`), Theorem 6.4 and Lemma 6.5 for measure algebras
+(`Measure/MeasureAlgebra`, `Measure/Lemma65`), Lemma 6.6 in general (`Space/Lemma66`),
+Proposition 6.7 step 1 (`Space/Prop67Step1`), Lemma 3.30 necessity and its finite-`γ` failure
+(`Gauge/Lemma330`), the converse of Theorem 2.26 (`Lattice/DunfordPettisConverse`) and Lemma 5.4
+(`Space/Lemma54`). Every numbered statement of the thesis now has a Lean counterpart without
+`sorry`, axioms or imported hypotheses (see STATUS.md for the few stated in a different but
+equivalent form).

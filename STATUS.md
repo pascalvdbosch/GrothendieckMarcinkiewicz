@@ -6,6 +6,7 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 
 | Source | Lean | File |
 |---|---|---|
+| **Definitions 1.2–1.5, 1.7, 1.11–1.13, 1.21, 2.1–2.3, 2.28, 3.15, 4.1**: correspondence with Mathlib and earlier files; Definition 1.3 (the dual is complete), Definition 1.4 (the evaluation map is an isometry), Definition 2.2 (Riesz–Kantorovich formula for `f ⊔ g`) | `GM.thesis_def_1_3_dual_complete`, `thesis_def_1_4`, `thesis_def_2_2_sup` | Basics/Definitions |
 | §3.2 concave positive gauges are nondecreasing | `GM.IsGauge.monotoneOn` | Gauge/Basic |
 | Lemma 3.29 (both parts; also literal `inf = 1` form) | `IsGauge.one_le_dil`, `thesis_lemma_3_29`, `thesis_lemma_3_29'` | Gauge/Basic |
 | Condition (20) as `inf_t M_ψ(s,t) > 1` | `IsGauge.lowerGap_iff_iInf` | Gauge/Basic |

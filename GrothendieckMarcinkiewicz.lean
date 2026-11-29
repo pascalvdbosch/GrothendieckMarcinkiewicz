@@ -56,6 +56,7 @@ import GrothendieckMarcinkiewicz.Banach.Theorem127
 import GrothendieckMarcinkiewicz.Banach.WeakTopology
 import GrothendieckMarcinkiewicz.Banach.Reflexive
 import GrothendieckMarcinkiewicz.Banach.EberleinSmulian
+import GrothendieckMarcinkiewicz.Banach.WeakBasics
 import GrothendieckMarcinkiewicz.Banach.Gantmacher
 import GrothendieckMarcinkiewicz.Banach.Theorem127Thesis
 import GrothendieckMarcinkiewicz.Banach.Ch1Thesis

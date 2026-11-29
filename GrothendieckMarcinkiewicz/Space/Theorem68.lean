@@ -72,29 +72,27 @@ theorem MSp.isGrothendieck_of_interval (hψ : IsGauge ψ)
   exact MSp.isGrothendieck_of_prodI hψ (MSp.isGrothendieck_of_iso hφ hχ hinv h)
 
 /-- **Thesis, Theorem 6.8, condition (20)**, for a σ-finite measure on a standard Borel space. -/
-theorem thesis_theorem_6_8 (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) ψ))
+theorem thesis_theorem_6_8
     (hψ : IsGauge ψ)
     (hgap : ∃ s > 1, LowerGap ψ s) : IsGrothendieck (MSp μ ψ) :=
   MSp.isGrothendieck_of_interval hψ
-    (thesis_theorem_5_5_sufficiency (μ univ) hK hψ hgap)
+    (thesis_theorem_5_5_sufficiency (μ univ) hψ hgap)
 
 /-- **Thesis, Theorem 6.8, finite measure**: the condition at `0` suffices. -/
 theorem thesis_theorem_6_8_finite {γr : ℝ} (hγr : 0 < γr)
     (hμ : μ univ = ENNReal.ofReal γr)
-    (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (hψ : IsGauge ψ) {s : ℝ} (hs : 1 < s) (h0 : LowerGapAtZero ψ s) :
     IsGrothendieck (MSp μ ψ) := by
   refine MSp.isGrothendieck_of_interval hψ ?_
   rw [hμ]
-  exact thesis_theorem_5_5_i hγr hK hψ hs h0
+  exact thesis_theorem_5_5_i hγr hψ hs h0
 
 /-- **Thesis, Corollary 6.9**: weak `Lᵖ(μ)` is Grothendieck for every σ-finite measure on a
 standard Borel space. -/
-theorem thesis_corollary_6_9 {p : ℝ} (hp : 1 < p)
-    (hK : Imported.KuehnSufficiency (MSp (μγ (μ univ)) fun t => t ^ (1 / p))) :
+theorem thesis_corollary_6_9 {p : ℝ} (hp : 1 < p) :
     IsGrothendieck (MSp μ fun t => t ^ (1 / p)) :=
   MSp.isGrothendieck_of_interval (isGauge_rpow hp)
-    (thesis_theorem_4_3 (μ univ) hp hK)
+    (thesis_theorem_4_3 (μ univ) hp)
 
 end
 

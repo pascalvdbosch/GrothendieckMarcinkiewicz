@@ -128,21 +128,26 @@ The symmetric functional of [19] can be avoided. With `ψ(0+) = 0` (Lemma 5.2), 
   but gluing them needs countable additivity of the representing measures: positive functionals
   on `E`, for instance on `M_ψ`, can be singular and only see tails.
 
-## Kühn's theorem (thesis Theorem 2.21) — still imported
+## Kühn's theorem (thesis Theorem 2.21) — proved 2026-11-29
 
 - No proof is given in the thesis or in de Pagter–Sukochev (arXiv:1912.01162), which cite Kühn,
-  Arch. Math. 35 (1980), and Meyer-Nieberg, Theorem 5.3.13. The survey of González–Kania
-  attributes to Kühn that Grothendieck and positive Grothendieck coincide under countable
-  interpolation.
+  Arch. Math. 35 (1980), and Meyer-Nieberg, Theorem 5.3.13 (C). The survey of González–Kania
+  states Kühn's result only for spaces with an order unit; the thesis's form (no unit, order
+  continuous dual) is the one in de Pagter–Sukochev, Theorem 4.2.
 - A tempting reduction is false: under the interpolation property, weak* null sequences in `E'`
-  need not have weak* null moduli. For `E = ℓ∞` (Dedekind complete) the Josefson–Nissenzweig
-  theorem gives weak* null `μₙ` with `‖μₙ‖ = |μₙ|(1) = 1`.
-- What is formalized and would be needed: the dual Banach lattice `LDual`, band projections and
-  disjointification (with a fixed functional `Φ` instead of the norm, the Dunford–Pettis
-  construction gives disjoint `dᵢ ≤ gₙᵢ` with `Φ(dᵢ) ≥ ε/2` whenever `Φ((gₙ - u)⁺)` is not
-  uniformly small). The missing step is the order-bounded case: positive weak* null sequences
-  in an order interval `[0, u]` of `E'` are weakly null (order intervals of a KB-space are
-  weakly compact; this needs `E ⊆ E''` to be an ideal/band, i.e. Nakano's theorem).
+  need not have weak* null moduli (`E = ℓ∞`, Josefson–Nissenzweig). The formal proof avoids
+  moduli of the whole sequence:
+  1. Seever's argument in the form of Polyrakis–Xanthos (Proc. AMS 2013, Theorem 6) needs no order
+     unit: with `φ = Σ 2⁻ⁱ |bᵢ|`, `φ`-minimal upper bounds exist by countable interpolation, all
+     `bᵢ` agree on them, and they make `S ↦ bᵢ(u_S)` finitely additive, so Phillips' lemma
+     applies. Consequence: `fₙ → 0` uniformly on positive sequences with bounded partial sums.
+  2. Disjoint positive `d_k ≤ |f_{n_k}|` are weak* null (Proposition 2.33 and 1). This is where
+     the hypothesis on positive disjoint sequences enters.
+  3. Dodds: `Ψ(fₙ) → 0` when `|Ψ| ≤ C |·|(x)` (on `E_x ≅ C(K)` the criterion 2.24 holds by 1).
+  4. Order continuity of `E'` makes `E` order dense in `E''`: `(Ψ - j x)⁺(G)` is small for some
+     `x` (a decreasing sequence argument; no weak compactness of order intervals needed).
+  5. With 4, a Dunford–Pettis disjointification of pieces of `|fₙ|` and 2 give
+     `(Ψ - j x)⁺(|fₙ|) ≤ ε` uniformly in `n`; split `Ψ = Ψ ⊓ j x + (Ψ - j x)⁺` and use 3.
 
 ## Theorem 3.25 and Lemma 3.26 without Proposition 3.24
 

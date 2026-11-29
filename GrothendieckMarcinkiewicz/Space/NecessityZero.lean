@@ -422,12 +422,11 @@ theorem thesis_theorem_5_5_i_necessity (hψ : IsGauge ψ)
 
 /-- **Thesis, Theorem 5.5 (i)**: the characterization for finite `γ`. -/
 theorem thesis_theorem_5_5_i_iff
-    (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (hψ : IsGauge ψ) :
     IsGrothendieck (MSp (μγ (ENNReal.ofReal γr)) ψ) ↔ ∃ s > 1, LowerGapAtZero ψ s := by
   constructor
   · exact thesis_theorem_5_5_i_necessity hγr hψ
   · rintro ⟨s, hs, h0⟩
-    exact thesis_theorem_5_5_i hγr hK hψ hs h0
+    exact thesis_theorem_5_5_i hγr hψ hs h0
 
 end GM

@@ -21,10 +21,9 @@ variable {ψ : ℝ → ℝ}
 
 /-- **Thesis, Theorem 5.5 (ii), sufficiency.** -/
 theorem thesis_theorem_5_5_ii
-    (hK : Imported.KuehnSufficiency (MSp (μγ ∞) ψ)) 
     (hψ : IsGauge ψ) {s : ℝ} (hs : 1 < s)
     (h0 : LowerGapAtZero ψ s) (htop : LowerGapAtTop ψ s) : IsGrothendieck (MSp (μγ ∞) ψ) :=
-  thesis_theorem_5_5_sufficiency ∞ hK hψ
+  thesis_theorem_5_5_sufficiency ∞ hψ
     ⟨s, hs, (hψ.thesis_lemma_3_32 hs).2 ⟨h0, htop⟩⟩
 
 /-! ### Weak `Lᵖ` -/
@@ -40,10 +39,9 @@ theorem lowerGap_rpow {p : ℝ} (hp : 1 < p) : LowerGap (fun t => t ^ (1 / p)) 2
   rw [Real.mul_rpow (by norm_num) ht.le]
 
 /-- **Thesis, Theorem 4.3** (Lotz): weak `Lᵖ(0, γ)` is Grothendieck, for every `γ ∈ (0, ∞]`. -/
-theorem thesis_theorem_4_3 (γ : ℝ≥0∞) {p : ℝ} (hp : 1 < p)
-    (hK : Imported.KuehnSufficiency (MSp (μγ γ) fun t => t ^ (1 / p))) :
+theorem thesis_theorem_4_3 (γ : ℝ≥0∞) {p : ℝ} (hp : 1 < p) :
     IsGrothendieck (MSp (μγ γ) fun t => t ^ (1 / p)) :=
-  thesis_theorem_5_5_sufficiency γ hK (isGauge_rpow hp)
+  thesis_theorem_5_5_sufficiency γ (isGauge_rpow hp)
     ⟨2, one_lt_two, lowerGap_rpow hp⟩
 
 /-! ### Finite `γ` -/
@@ -164,12 +162,11 @@ noncomputable def MSp.equivOfComparable {ψ₁ ψ₂ : ℝ → ℝ} (h₁ : IsGa
 end Finite
 
 /-- **Thesis, Theorem 5.5 (i), sufficiency.** For finite `γ`, condition (23) at `0` suffices.
-(The imported statements are needed for the space of the auxiliary gauge `ψ(t) + t`.) -/
+-/
 theorem thesis_theorem_5_5_i {γr : ℝ} (hγr : 0 < γr)
-    (hK : Imported.KuehnSufficiency (MSp (μγ (ENNReal.ofReal γr)) fun t => ψ t + t))
     (hψ : IsGauge ψ) {s : ℝ} (hs : 1 < s) (h0 : LowerGapAtZero ψ s) :
     IsGrothendieck (MSp (μγ (ENNReal.ofReal γr)) ψ) := by
-  have hG := thesis_theorem_5_5_sufficiency (ENNReal.ofReal γr) hK hψ.add_id
+  have hG := thesis_theorem_5_5_sufficiency (ENNReal.ofReal γr) hψ.add_id
     ⟨s, hs, hψ.lowerGap_add_id hs h0⟩
   have hμ : (μγ (ENNReal.ofReal γr)) univ = ENNReal.ofReal γr := by
     rw [Measure.restrict_apply_univ, volume_Iγ]

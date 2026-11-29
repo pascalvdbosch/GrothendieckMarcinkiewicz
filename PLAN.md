@@ -205,3 +205,11 @@ keeping the current proofs as alternatives (`*_via_*` names for the thesis route
    isomorphism, averaging retract on `X × (0,1]`). The thesis route needs Definition 6.1, Lemma
    6.2 (moderate), Theorem 6.4 (Carathéodory–Halmos–von Neumann, deep), Lemma 6.5 (moderate),
    Lemma 6.6 (conditional expectation; the product case is `Space/Product`).
+
+### Stage 14 – last imported theorem (2026-11-29)
+
+Theorem 2.21 (Kühn) proved (`Lattice/EquiL1`, `Lattice/KuehnLemmas`, `Lattice/Kuehn`), and
+Theorem 2.34 is used unconditionally (`Lattice/LotzComplete`). Theorems 4.3, 5.5, 6.8 and
+Corollary 6.9 no longer take any hypothesis beyond the thesis's. Remaining background items:
+Definition 2.16 / Lemma 2.17 (`ca(Σ)` is an L-space), Theorem 2.15 (Kakutani–Bohnenblust–Nakano),
+Lemmas 6.5, 6.6 and Theorem 6.4 in measure-algebra form.

@@ -1,6 +1,6 @@
 # Status
 
-Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and no `axiom`; literature theorems enter as explicit hypotheses (below).
+Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and no `axiom`, and (since 2026-11-29) no imported hypotheses: every result about the thesis's spaces (Theorems 4.3, 5.5, 6.8, Corollary 6.9) is unconditional.
 
 ## Proved
 
@@ -113,14 +113,19 @@ Lean 4.36.0, Mathlib v4.36.0. Build: `lake build` in this folder. No `sorry` and
 | **Proposition 2.33**, every Banach lattice; replaces the former import | `GM.thesis_prop_2_33` | Lattice/Prop233 |
 | **Lemma 2.32 (thesis form)**: an `ℓ¹`-basic sequence in `E'` has uniform norming vectors on finite sets (coefficient-sum functional, Hahn–Banach, Goldstine); **Theorem 2.34 by the thesis's proof** (Lemma 2.31 in `LDual E`, Lemma 2.32, Proposition 2.33); used downstream (Theorem 5.5) | `GM.thesis_lemma_2_32`, `thesis_theorem_2_34_via_lemma_2_31`, `lotz_core` | Lattice/LotzThesis, Lattice/Lotz |
 | **Theorem 2.34 (Lotz)**, assuming Kühn's theorem (Proposition 2.33 is proved) | `GM.thesis_theorem_2_34` | Lattice/Lotz |
+| Seever / Polyrakis–Xanthos: under countable interpolation a bounded weak* null sequence tends to `0` uniformly on positive sequences with bounded partial sums (`φ`-minimal upper bounds, Phillips' lemma) | `GM.eventually_abs_lt_of_cip`, `exists_min_ub` | Lattice/EquiL1 |
+| Disjoint positive `d_k ≤ |f_{n_k}|` are weak* null (Proposition 2.33 + Riesz–Kantorovich); **Dodds' theorem** for functionals dominated by `|·|(x)` (Kakutani, Grothendieck's criterion 2.24, Mazur) | `GM.tendsto_zero_of_disjoint_le_abs`, `tendsto_of_le_mul_abs_apply` | Lattice/KuehnLemmas |
+| **Theorem 2.21 (Kühn)**: countable interpolation, order continuous dual, and weak* null positive disjoint sequences weakly null ⇒ Grothendieck (order density of `E` in `E''` from order continuity; uniform tails by Dunford–Pettis disjointification; Dodds); replaces the former import | `GM.thesis_theorem_2_21`, `kuehnSufficiency`, `exists_posPart_sub_jj_lt`, `exists_uniform_tail` | Lattice/Kuehn |
+| **Theorem 2.34 (Lotz)** with no hypotheses beyond the thesis's; used by Theorem 5.5 and everything after it | `GM.thesis_theorem_2_34_complete` | Lattice/LotzComplete |
 
 ## Imported (assumed, with reference)
 
 Imported results are `Prop`-valued definitions in `Imported/`, passed as explicit hypotheses.
 
-| Statement | Lean | Used by |
-|---|---|---|
-| Kühn's theorem, sufficiency (thesis Theorem 2.21) | `GM.Imported.KuehnSufficiency` | Theorem 2.34 |
+None. `Imported/Lattice.lean` keeps the statements `KuehnSufficiency` and `Prop233` as
+definitions; both are proved (`GM.kuehnSufficiency`, `GM.thesis_prop_2_33`,
+`GM.thesis_prop_2_33_via_criterion`), and no theorem about the thesis's spaces takes them as
+hypotheses any more.
 
 ## Deviations from the thesis
 
